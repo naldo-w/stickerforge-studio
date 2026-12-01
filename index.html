@@ -4241,11 +4241,35 @@ input[type="range"] { min-height: 48px; height: 48px; padding: 0 16px; }
 	   canvas.toBlob(); the rest are already cheap or a one-time cost per file). */
 	let _encWorkers = null;
 	let _encWorkerSeq = 0;
+	/* Worker pool health. Some environments (Safari on file://, strict CSPs, browser
+	   extensions) block or silently never start a Blob-URL worker; an encode posted to
+	   such a worker would wait forever and the cell would never build or export. So the
+	   pool must answer a ping before it's trusted, and any infrastructure failure flips
+	   every APNG encode onto the main thread (same pipeline, just not off-thread). */
+	let _encWorkersBroken = false;
+	let _encWorkersReady = null; // Promise<boolean>
+	function _apngEncodeMain(frames, params) {
+		let src = C.quantizeFrames(frames, params.colors);
+		if (params.fit3s) src = C.fit3sDelays(src);
+		const out = src.map(f => ({
+			rgba: C.scaleAndCenter(f.rgba, params.width, params.height, params.scale, params.canvasSize),
+			delayMs: f.delayMs,
+		}));
+		return C.encodeApng(out, params.canvasSize, params.canvasSize, params.loops);
+	}
+	function _markEncWorkersBroken(reason) {
+		if (_encWorkersBroken) return;
+		_encWorkersBroken = true;
+		reportDiagnostic("ENC_WORKER_FALLBACK", new Error(String(reason || 'worker unavailable')), { note: 'APNG encoding moved to main thread' }, "warn");
+		if (_encWorkers) for (const w of _encWorkers) { try { w.terminate(); } catch (e) {} }
+	}
 	function _ensureEncWorkers() {
-		if (_encWorkers) return _encWorkers;
+		if (_encWorkers || _encWorkersBroken) return _encWorkers;
+		try {
 		const coreSrc = document.getElementById('pixelcore-src').textContent;
 		const epilogue = `
 			self.onmessage = async (ev) => {
+				if (ev.data === 'ping') { self.postMessage('pong'); return; }
 				const { id, frames, params } = ev.data;
 				try {
 					let src = PixelCore.quantizeFrames(frames, params.colors);
@@ -4263,22 +4287,41 @@ input[type="range"] { min-height: 48px; height: 48px; padding: 0 16px; }
 		`;
 		const blob = new Blob([coreSrc, epilogue], { type: 'text/javascript' });
 		const url = URL.createObjectURL(blob);
+		const pongs = [];
 		_encWorkers = Array.from({ length: ENC_POOL_SIZE }, () => {
 			const w = new Worker(url);
 			w._pending = new Map();
+			pongs.push(new Promise(res => { w._pong = res; }));
 			w.onmessage = (ev) => {
+				if (ev.data === 'pong') { w._pong(true); return; }
 				const { id, ok, data, error } = ev.data;
 				const p = w._pending.get(id);
 				if (!p) return;
 				w._pending.delete(id);
 				if (ok) p.resolve(data); else p.reject(new Error(error));
 			};
-			w.onerror = (ev) => {
-				for (const [, p] of w._pending) p.reject(new Error(ev.message || 'APNG encode worker error'));
+			// infrastructure failure (script blocked / crashed), not an encode error:
+			// tagged so the caller retries on the main thread instead of failing the cell
+			const fail = (ev) => {
+				const err = Object.assign(new Error((ev && ev.message) || 'APNG encode worker error'), { workerInfra: true });
+				for (const [, p] of w._pending) p.reject(err);
 				w._pending.clear();
+				w._pong(false);
+				_markEncWorkersBroken(err.message);
 			};
+			w.onerror = fail;
+			w.onmessageerror = fail;
+			w.postMessage('ping');
 			return w;
 		});
+		_encWorkersReady = Promise.race([
+			Promise.all(pongs).then(r => r.every(Boolean)),
+			new Promise(res => setTimeout(() => res(false), 4000)),
+		]).then(ok => { if (!ok) _markEncWorkersBroken('worker did not start'); return ok; });
+		} catch (e) {
+			_markEncWorkersBroken(e && e.message);
+			return null;
+		}
 		return _encWorkers;
 	}
 	/** Runs the quantize→fit3s→scaleAndCenter→encodeApng step in whichever pool worker
@@ -4286,15 +4329,22 @@ input[type="range"] { min-height: 48px; height: 48px; padding: 0 16px; }
 	 *  in, since the same cached frame array can be read again concurrently by another
 	 *  format's build; the encoded output bytes are transferred back (freshly allocated
 	 *  per call, safe to move). */
-	function _apngEncodeInWorker(frames, params) {
+	async function _apngEncodeInWorker(frames, params) {
 		const pool = _ensureEncWorkers();
-		let w = pool[0];
-		for (const cand of pool) if (cand._pending.size < w._pending.size) w = cand;
-		const id = ++_encWorkerSeq;
-		return new Promise((resolve, reject) => {
-			w._pending.set(id, { resolve, reject });
-			w.postMessage({ id, frames, params });
-		});
+		if (pool && !_encWorkersBroken && await _encWorkersReady && !_encWorkersBroken) {
+			let w = pool[0];
+			for (const cand of pool) if (cand._pending.size < w._pending.size) w = cand;
+			const id = ++_encWorkerSeq;
+			try {
+				return await new Promise((resolve, reject) => {
+					w._pending.set(id, { resolve, reject });
+					w.postMessage({ id, frames, params });
+				});
+			} catch (e) {
+				if (!e || !e.workerInfra) throw e; // a real encode error — surface it on the cell
+			}
+		}
+		return _apngEncodeMain(frames, params); // pool unavailable → same pipeline, main thread
 	}
 	function _encScope(meta) {
 		if (meta?.scope) return meta.scope;
@@ -4685,28 +4735,28 @@ input[type="range"] { min-height: 48px; height: 48px; padding: 0 16px; }
 			const data = it.lastApng || await buildApng512(it);
 			it.lastApng = data;
 			_setOutputState(it, 'apng', 'built', { size: data.length });
-			download(data, it.base + ".apng", "image/apng");
+			download(data, it.base + ".png", "image/png");
 		}));
 		r.expDc.addEventListener("click", () => busy(r.expDc, async () => {
 			_setOutputState(it, 'discord', it.lastDc ? 'built' : 'processing', it.lastDc ? { size: it.lastDc.length } : null);
 			const data = it.lastDc || await buildApng320(it);
 			it.lastDc = data;
 			_setOutputState(it, 'discord', 'built', { size: data.length });
-			download(data, it.base + ".apng", "image/apng");
+			download(data, it.base + "_320.png", "image/png");
 		}));
 		r.expLine.addEventListener("click", () => busy(r.expLine, async () => {
 			_setOutputState(it, 'line', it.lastLine ? 'built' : 'processing', it.lastLine ? { size: it.lastLine.length } : null);
 			const data = it.lastLine || await buildApngLine(it);
 			it.lastLine = data;
 			_setOutputState(it, 'line', 'built', { size: data.length });
-			download(data, it.base + "_line.apng", "image/apng");
+			download(data, it.base + "_line.png", "image/png");
 		}));
 		r.expImessage.addEventListener("click", () => busy(r.expImessage, async () => {
 			_setOutputState(it, 'imessage', it.lastIMessage ? 'built' : 'processing', it.lastIMessage ? { size: it.lastIMessage.length } : null);
 			const data = it.lastIMessage || await buildImessage(it);
 			it.lastIMessage = data;
 			_setOutputState(it, 'imessage', 'built', { size: data.length });
-			download(data, it.base + "_imessage.apng", "image/apng");
+			download(data, it.base + "_imessage.png", "image/png");
 		}));
 		r.expFrame.addEventListener("click", () => busy(r.expFrame, async () => {
 			_setOutputState(it, 'frame', 'processing');
@@ -5418,7 +5468,7 @@ input[type="range"] { min-height: 48px; height: 48px; padding: 0 16px; }
 			const loops = intVal(div.querySelector('[data-t="loops"]'), 0, 99, 0);
 			const w = gif.width * sc, h = gif.height * sc;
 			const frames = gif.frames.map(fr => ({ rgba: sc === 1 ? fr.rgba : nnResize(fr.rgba, gif.width, gif.height, w, h), delayMs: fr.delayMs }));
-			return [{ name: gifBase(f.name) + ".apng", data: await C.encodeApng(frames, w, h, loops), type: "image/apng" }];
+			return [{ name: gifBase(f.name) + ".png", data: await C.encodeApng(frames, w, h, loops), type: "image/png" }];
 		},
 	});
 
@@ -6370,19 +6420,19 @@ input[type="range"] { min-height: 48px; height: 48px; padding: 0 16px; }
 		});
 		it.refs.expApng.addEventListener('click', () => busy(it.refs.expApng, async () => {
 			const entries = await _collectTgsEntries(it, ['apng']);
-			if (entries[0]) download(entries[0].data, `${it.base}.apng`, 'image/apng');
+			if (entries[0]) download(entries[0].data, `${it.base}.png`, 'image/png');
 		}));
 		it.refs.expDc.addEventListener('click', () => busy(it.refs.expDc, async () => {
 			const entries = await _collectTgsEntries(it, ['discord']);
-			if (entries[0]) download(entries[0].data, `${it.base}_320.apng`, 'image/apng');
+			if (entries[0]) download(entries[0].data, `${it.base}_320.png`, 'image/png');
 		}));
 		it.refs.expLine.addEventListener('click', () => busy(it.refs.expLine, async () => {
 			const entries = await _collectTgsEntries(it, ['line']);
-			if (entries[0]) download(entries[0].data, `${it.base}_line.apng`, 'image/apng');
+			if (entries[0]) download(entries[0].data, `${it.base}_line.png`, 'image/png');
 		}));
 		it.refs.expImessage.addEventListener('click', () => busy(it.refs.expImessage, async () => {
 			const entries = await _collectTgsEntries(it, ['imessage']);
-			if (entries[0]) download(entries[0].data, `${it.base}_imessage.apng`, 'image/apng');
+			if (entries[0]) download(entries[0].data, `${it.base}_imessage.png`, 'image/png');
 		}));
 		it.refs.expLottie.addEventListener('click', () => busy(it.refs.expLottie, async () => {
 			const entries = await _collectTgsEntries(it, ['lottie']);
@@ -6644,13 +6694,13 @@ input[type="range"] { min-height: 48px; height: 48px; padding: 0 16px; }
 
 	function _tgsEntryName(it, key) {
 		const n = _tgsFrameIndex(it) + 1;
-		if (key === 'apng') return `${_tgsFolder('apng')}${it.base}.apng`;
-		if (key === 'discord') return `${_tgsFolder('discord')}${it.base}_320.apng`;
+		if (key === 'apng') return `${_tgsFolder('apng')}${it.base}.png`;
+		if (key === 'discord') return `${_tgsFolder('discord')}${it.base}_320.png`;
 		if (key === 'webp') return `${_tgsFolder('webp')}${it.base}.webp`;
 		if (key === 'frame') return `${_tgsFolder('frame')}${it.base}_frame${n}.png`;
-		if (key === 'line') return `${_tgsFolder('line')}${it.base}_line.apng`;
+		if (key === 'line') return `${_tgsFolder('line')}${it.base}_line.png`;
 		if (key === 'lottie') return `${_tgsFolder('lottie')}${it.base}.json`;
-		if (key === 'imessage') return `${_tgsFolder('imessage')}${it.base}_imessage.apng`;
+		if (key === 'imessage') return `${_tgsFolder('imessage')}${it.base}_imessage.png`;
 		return `${_tgsFolder('pad')}${it.base}_frame${n}_nopadding.png`;
 	}
 
@@ -6816,7 +6866,7 @@ input[type="range"] { min-height: 48px; height: 48px; padding: 0 16px; }
 			const { frames } = await _renderLottieFrames(lottieData, CS);
 			const loops = parseInt(div.querySelector('[data-t="loops"]').value) || 0;
 			const data = await C.encodeApng(frames, CS, CS, loops);
-			return [{ name: file.name.replace(/\.tgs$/i, '.apng'), data, type: 'image/apng' }];
+			return [{ name: file.name.replace(/\.tgs$/i, '.png'), data, type: 'image/png' }];
 		},
 	});
 	toolCard({
@@ -6848,8 +6898,8 @@ input[type="range"] { min-height: 48px; height: 48px; padding: 0 16px; }
 			const box = C.boundingBox(r512.frames[0].rgba, CS, CS);
 			const pngCrop = box ? await C.encodePng(C.cropRgba(r512.frames[0].rgba, CS, CS, box), box.w, box.h) : png512;
 			return [
-					{ name: '512APNG/' + base + '.apng', data: apng512, type: 'image/apng' },
-					{ name: '320APNG/' + base + '_320.apng', data: apng320, type: 'image/apng' },
+					{ name: '512APNG/' + base + '.png', data: apng512, type: 'image/png' },
+					{ name: '320APNG/' + base + '_320.png', data: apng320, type: 'image/png' },
 				{ name: 'WEBP/' + base + '.webp', data: webp, type: 'image/webp' },
 				{ name: '512PNG/' + base + '.png', data: png512, type: 'image/png' },
 				{ name: '512PNGNOPADDING/' + base + '_crop.png', data: pngCrop, type: 'image/png' },
@@ -6917,7 +6967,7 @@ input[type="range"] { min-height: 48px; height: 48px; padding: 0 16px; }
 			const loops = intVal(div.querySelector('[data-t="loops"]'), 0, 999, 0);
 			const frames = [];
 			for (const f of files) { const { rgba, w, h } = await decodePngFile(f); frames.push({ rgba, w, h, delay }); }
-			return [{ name: files[0].name.replace(/\.png$/i,'') + '_seq.apng', data: await C.encodeApng(frames, frames[0].w, frames[0].h, loops), type: 'image/apng' }];
+			return [{ name: files[0].name.replace(/\.png$/i,'') + '_seq.png', data: await C.encodeApng(frames, frames[0].w, frames[0].h, loops), type: 'image/png' }];
 		},
 	});
 	/* 13 · PNG SEQUENCE → WEBP */
@@ -6950,7 +7000,7 @@ input[type="range"] { min-height: 48px; height: 48px; padding: 0 16px; }
 				frames.push({ rgba: C.cropRgba(rgba, w, h, { x: c*cw, y: r2*ch, w: cw, h: ch }), w: cw, h: ch, delay });
 			if (fmt === 'frames') return Promise.all(frames.map((fr, i) => C.encodePng(fr.rgba, fr.w, fr.h).then(data => ({ name: base + '/' + pad2(i+1) + '.png', data, type: 'image/png' }))));
 			if (fmt === 'webp') return [{ name: base + '_sheet.webp', data: await C.muxAnimatedWebp(frames, 0, 90, true), type: 'image/webp' }];
-			return [{ name: base + '_sheet.apng', data: await C.encodeApng(frames, cw, ch, 0), type: 'image/apng' }];
+			return [{ name: base + '_sheet.png', data: await C.encodeApng(frames, cw, ch, 0), type: 'image/png' }];
 		},
 	});
 	/* 15 · TGS → JSON */
@@ -7395,28 +7445,28 @@ input[type="range"] { min-height: 48px; height: 48px; padding: 0 16px; }
 				const data = it.lastApng || await buildApng512(it);
 				it.lastApng = data;
 				_setOutputState(it, key, 'built', { size: data.length });
-				return [{ name: `${fd('apng')}${it.base}.apng`, data }];
+				return [{ name: `${fd('apng')}${it.base}.png`, data }];
 			}
 			if (key === 'discord') {
 				_setOutputState(it, key, it.lastDc ? 'built' : 'processing', it.lastDc ? { size: it.lastDc.length } : null);
 				const data = it.lastDc || await buildApng320(it);
 				it.lastDc = data;
 				_setOutputState(it, key, 'built', { size: data.length });
-				return [{ name: `${fd('discord')}${it.base}.apng`, data }];
+				return [{ name: `${fd('discord')}${it.base}_320.png`, data }];
 			}
 			if (key === 'line') {
 				_setOutputState(it, key, it.lastLine ? 'built' : 'processing', it.lastLine ? { size: it.lastLine.length } : null);
 				const data = it.lastLine || await buildApngLine(it);
 				it.lastLine = data;
 				_setOutputState(it, key, 'built', { size: data.length });
-				return [{ name: `${fd('line')}${it.base}_line.apng`, data }];
+				return [{ name: `${fd('line')}${it.base}_line.png`, data }];
 			}
 			if (key === 'imessage') {
 				_setOutputState(it, key, it.lastIMessage ? 'built' : 'processing', it.lastIMessage ? { size: it.lastIMessage.length } : null);
 				const data = it.lastIMessage || await buildImessage(it);
 				it.lastIMessage = data;
 				_setOutputState(it, key, 'built', { size: data.length });
-				return [{ name: `${fd('imessage')}${it.base}_imessage.apng`, data }];
+				return [{ name: `${fd('imessage')}${it.base}_imessage.png`, data }];
 			}
 			if (key === 'webp') {
 				_setOutputState(it, key, it.lastWebp ? 'built' : 'processing', it.lastWebp ? { size: it.lastWebp.length } : null);
