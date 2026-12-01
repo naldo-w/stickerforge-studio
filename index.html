@@ -617,6 +617,7 @@ input[type="range"] { width: 100%; height: 22px; accent-color: var(--accent); cu
 /* JSON → TGS uploader + export panel — mirrors the toolbox modal's structure + .stats-card language */
 .modal-panel--j2t { max-width: 560px; padding: 0 0 20px; gap: 0; }
 #json2tgsModal .modal-h { padding: 16px 20px; border-bottom: 1px solid var(--line); margin-bottom: 16px; min-height: 0; }
+.out-of-scope { display: none !important; }
 .j2t-body { padding: 0 20px; display: flex; flex-direction: column; gap: 14px; }
 /* the whole modal is the drop target — a full-screen cue shows only while dragging (no permanent box) */
 .j2t-dropcue {
@@ -1655,7 +1656,7 @@ input[type="range"] { min-height: 48px; height: 48px; padding: 0 16px; }
 					<div class="s-acc gb-section" data-section="discord">
 						<div class="s-acc-h">
 							<span class="s-acc-title">DISCORD・320APNG</span>
-							<span class="s-acc-actions"><label class="s-toggle"><span class="bf-switch"><input type="checkbox" data-cell="discord" checked /><span class="track"></span></span></label></span>
+							<span class="s-acc-actions"><label class="s-toggle"><span class="bf-switch"><input type="checkbox" data-cell="discord" /><span class="track"></span></span></label></span>
 						</div>
 					</div>
 					<div class="s-acc gb-section" data-section="line">
@@ -1677,13 +1678,13 @@ input[type="range"] { min-height: 48px; height: 48px; padding: 0 16px; }
 					<div class="s-acc gb-section" data-section="frame">
 						<div class="s-acc-h">
 							<span class="s-acc-title">STATIC・512PNG</span>
-							<span class="s-acc-actions"><label class="s-toggle"><span class="bf-switch"><input type="checkbox" data-cell="frame" /><span class="track"></span></span></label></span>
+							<span class="s-acc-actions"><label class="s-toggle"><span class="bf-switch"><input type="checkbox" data-cell="frame" checked /><span class="track"></span></span></label></span>
 						</div>
 					</div>
 					<div class="s-acc gb-section" data-section="pad">
 						<div class="s-acc-h">
 							<span class="s-acc-title">STATIC・512PNGNOPADDING</span>
-							<span class="s-acc-actions"><label class="s-toggle"><span class="bf-switch"><input type="checkbox" data-cell="pad" /><span class="track"></span></span></label></span>
+							<span class="s-acc-actions"><label class="s-toggle"><span class="bf-switch"><input type="checkbox" data-cell="pad" checked /><span class="track"></span></span></label></span>
 						</div>
 					</div>
 					<div class="s-acc gb-section" data-section="lottie">
@@ -1704,7 +1705,7 @@ input[type="range"] { min-height: 48px; height: 48px; padding: 0 16px; }
 					<div class="s-acc gb-section" data-section="webp">
 						<div class="s-acc-h">
 							<span class="s-acc-title">WHATSAPP・WEBP</span>
-							<span class="s-acc-actions"><label class="s-toggle"><span class="bf-switch"><input type="checkbox" data-cell="webp" checked /><span class="track"></span></span></label><span class="s-acc-caret" aria-hidden="true">▾</span></span>
+							<span class="s-acc-actions"><label class="s-toggle"><span class="bf-switch"><input type="checkbox" data-cell="webp" /><span class="track"></span></span></label><span class="s-acc-caret" aria-hidden="true">▾</span></span>
 						</div>
 						<div class="s-acc-b">
 							<div class="s-item"><span class="s-item-lbl">MODE</span><span class="s-item-ctl"><span class="bf-seg" id="gWebpSeg"><button type="button" class="bf-seg-btn bf-on" data-v="lossless">Lossless</button><button type="button" class="bf-seg-btn" data-v="lossy">Lossy</button></span></span></div>
@@ -1731,7 +1732,7 @@ input[type="range"] { min-height: 48px; height: 48px; padding: 0 16px; }
 					<div class="s-acc gb-section" data-tgssection="discord">
 						<div class="s-acc-h">
 							<span class="s-acc-title">DISCORD・320APNG</span>
-							<span class="s-acc-actions"><label class="s-toggle"><span class="bf-switch"><input type="checkbox" data-tgscell="discord" checked /><span class="track"></span></span></label><span class="s-acc-caret" aria-hidden="true">▾</span></span>
+							<span class="s-acc-actions"><label class="s-toggle"><span class="bf-switch"><input type="checkbox" data-tgscell="discord" /><span class="track"></span></span></label><span class="s-acc-caret" aria-hidden="true">▾</span></span>
 						</div>
 						<div class="s-acc-b">
 							<div class="s-item"><span class="s-item-lbl">SIZE</span><span class="s-item-ctl"><input class="bf-field" type="number" min="64" max="512" step="8" value="320" id="gtApng320Size" /></span></div>
@@ -1773,13 +1774,13 @@ input[type="range"] { min-height: 48px; height: 48px; padding: 0 16px; }
 					<div class="s-acc gb-section" data-tgssection="lottie">
 						<div class="s-acc-h">
 							<span class="s-acc-title">TELEGRAM・LOTTIE JSON</span>
-							<span class="s-acc-actions"><label class="s-toggle"><span class="bf-switch"><input type="checkbox" data-tgscell="lottie" checked /><span class="track"></span></span></label></span>
+							<span class="s-acc-actions"><label class="s-toggle"><span class="bf-switch"><input type="checkbox" data-tgscell="lottie" /><span class="track"></span></span></label></span>
 						</div>
 					</div>
 					<div class="s-acc gb-section" data-tgssection="webp">
 						<div class="s-acc-h">
 							<span class="s-acc-title">WHATSAPP・WEBP</span>
-							<span class="s-acc-actions"><label class="s-toggle"><span class="bf-switch"><input type="checkbox" data-tgscell="webp" checked /><span class="track"></span></span></label><span class="s-acc-caret" aria-hidden="true">▾</span></span>
+							<span class="s-acc-actions"><label class="s-toggle"><span class="bf-switch"><input type="checkbox" data-tgscell="webp" /><span class="track"></span></span></label><span class="s-acc-caret" aria-hidden="true">▾</span></span>
 						</div>
 						<div class="s-acc-b">
 							<div class="s-item"><span class="s-item-lbl">MODE</span><span class="s-item-ctl"><span class="bf-seg" id="gtWebpSeg"><button type="button" class="bf-seg-btn bf-on" data-v="lossless">Lossless</button><button type="button" class="bf-seg-btn" data-v="lossy">Lossy</button></span></span></div>
@@ -2860,8 +2861,8 @@ input[type="range"] { min-height: 48px; height: 48px; padding: 0 16px; }
 		webpLossless: true, webpQuality: 90, webpLoops: 0, webpAutoFit: true,
 		imessageLoops: 0, imessageSize: 408,
 		frameTag: false, frameTagPos: "suffix", jobPanelsExpanded: false,
-		cells: { apng: true, discord: true, frame: false, pad: false, tgs: true, lottie: false, webp: true, line: false, imessage: false },
-		tgsCells: { apng: true, discord: true, webp: true, frame: true, pad: true, line: false, lottie: true, imessage: false },
+		cells: { apng: true, discord: false, frame: true, pad: true, tgs: true, lottie: false, webp: false, line: false, imessage: false },
+		tgsCells: { apng: true, discord: false, webp: false, frame: true, pad: true, line: false, lottie: false, imessage: false },
 		/* autoFit: shrink until under the format's byte budget (fps ladder, then colours).
 		   fps: null = the lottie's native rate. Both are per-file overridable in the panel. */
 		tgsSettings: {
@@ -2875,6 +2876,17 @@ input[type="range"] { min-height: 48px; height: 48px; padding: 0 16px; }
 			imessage: { loops: 0, size: 408, folder: 'IMESSAGE' },
 		},
 	};
+	/* Product scope — the only outputs the app currently offers. Every other format's
+	   encoder is still in the file but is never scheduled, shown, persisted as on, or
+	   exported: _enforceFormatScope() pins its cell flag to false wherever G.cells /
+	   G.tgsCells can change (defaults, localStorage load, settings import, reset, toggles).
+	   To bring a format back, add its key here (and un-hide its Settings section). */
+	const GIF_FORMATS = ['tgs', 'apng', 'frame', 'pad'];
+	const TGS_FORMATS = ['apng', 'frame', 'pad'];
+	function _enforceFormatScope() {
+		for (const k of Object.keys(G.cells)) if (!GIF_FORMATS.includes(k)) G.cells[k] = false;
+		for (const k of Object.keys(G.tgsCells)) if (!TGS_FORMATS.includes(k)) G.tgsCells[k] = false;
+	}
 	let viewMode = "convert";
 
 	/* ── helpers ── */
@@ -3012,10 +3024,14 @@ input[type="range"] { min-height: 48px; height: 48px; padding: 0 16px; }
 		return f ? f + "/" : "";
 	}
 	/* v7 — exports keep the original filename; optional frameN tag for single-frame pngs */
-	function tagged(it, ext) {
-		if (!G.frameTag) return `${it.base}.${ext}`;
-		const t = `frame${it.settings.frameIndex}`;
-		return G.frameTagPos === "prefix" ? `${t}_${it.base}.${ext}` : `${it.base}_${t}.${ext}`;
+	/* Static PNG filename (512PNG / 512PNGNOPADDING). Always distinct from the APNG
+	   (which is also .png): `_frame`, plus `_nopadding` for the cropped one. FRAME TAG
+	   adds the 1-based frame number shown in the UI (matching the TGS side's `_frame{n}`). */
+	function tagged(it, ext, noPad) {
+		const np = noPad ? '_nopadding' : '';
+		if (!G.frameTag) return `${it.base}_frame${np}.${ext}`;
+		const t = `frame${it.settings.frameIndex + 1}`;
+		return G.frameTagPos === "prefix" ? `${t}_${it.base}${np}.${ext}` : `${it.base}_${t}${np}.${ext}`;
 	}
 	/* discord 320 canvas outline, in 512-preview coordinates */
 	const DC_BOX = { x: (CS - 320) / 2, y: (CS - 320) / 2, w: 320, h: 320 };
@@ -3252,7 +3268,9 @@ input[type="range"] { min-height: 48px; height: 48px; padding: 0 16px; }
 			srcCell.classList.add('ws-src');
 			const rest = cells.slice(1);
 			const WS_ORDER = ['apng', 'discord', 'line', 'imessage', 'tgs', 'lottie', 'webp', 'frame', 'pad'];
-			const fmtCells = rest.filter(c => c.hasAttribute('data-cell')).sort((a, b) => WS_ORDER.indexOf(a.dataset.cell) - WS_ORDER.indexOf(b.dataset.cell));
+			const inScope = scope === 'tgs' ? TGS_FORMATS : GIF_FORMATS;
+			rest.filter(c => c.hasAttribute('data-cell') && !inScope.includes(c.dataset.cell)).forEach(c => c.classList.add('out-of-scope'));
+			const fmtCells = rest.filter(c => c.hasAttribute('data-cell') && inScope.includes(c.dataset.cell)).sort((a, b) => WS_ORDER.indexOf(a.dataset.cell) - WS_ORDER.indexOf(b.dataset.cell));
 			const plainCells = rest.filter(c => !c.hasAttribute('data-cell'));
 			const titleOf = cell => { const sp = cell.querySelector('.cell-h span'); return (sp ? sp.textContent : '').trim(); };
 			const SHORT = { discord: 'DISCORD', line: 'LINE', apng: 'SIGNAL', imessage: 'IMESSAGE', tgs: 'TELEGRAM', lottie: 'TELEGRAM', webp: 'WHATSAPP', frame: 'STATIC 512', pad: 'NO PADDING' };
@@ -4002,9 +4020,9 @@ input[type="range"] { min-height: 48px; height: 48px; padding: 0 16px; }
 	}
 	function _scheduleAllGifOutputs(it) {
 		scheduleTgs(it);
-		scheduleWebp(it);
-		scheduleApng(it);
-		scheduleDc(it);
+		if (G.cells.webp) scheduleWebp(it);
+		if (G.cells.apng) scheduleApng(it);
+		if (G.cells.discord) scheduleDc(it);
 		if (G.cells.line) scheduleLine(it);
 		if (G.cells.imessage) scheduleImessage(it);
 	}
@@ -4779,7 +4797,7 @@ input[type="range"] { min-height: 48px; height: 48px; padding: 0 16px; }
 			const png = await C.encodePng(C.cropRgba(rgba, CS, CS, box), box.w, box.h);
 			it.lastPadPng = png;
 			_setOutputState(it, 'pad', 'built', { size: png.length });
-			download(png, tagged(it, "png"), "image/png");
+			download(png, tagged(it, "png", true), "image/png");
 		}));
 		r.expTgs.addEventListener("click", () => busy(r.expTgs, async () => {
 			const enc = it.lastTgs || await buildGifTgs(it);
@@ -4880,8 +4898,8 @@ input[type="range"] { min-height: 48px; height: 48px; padding: 0 16px; }
 				if (k === "loop") { it.animStart = performance.now(); return; }
 				if (k === "fit3s") { scheduleApng(it); return; }
 				if (k === "apngAutoFit") { scheduleApng(it); return; }
-				if (k === "dcAutoFit") { scheduleDc(it); return; }
-				if (k === "webpAutoFit") { scheduleWebp(it); return; }
+				if (k === "dcAutoFit") { if (G.cells.discord) scheduleDc(it); return; }
+				if (k === "webpAutoFit") { if (G.cells.webp) scheduleWebp(it); return; }
 				if (k === "offsetEnabled") { r.offsetSlider.disabled = !s.offsetEnabled; it.lastAnimIdx = -1; }
 				scheduleTgs(it);
 			});
@@ -5150,6 +5168,8 @@ input[type="range"] { min-height: 48px; height: 48px; padding: 0 16px; }
 	g.offsetNum.addEventListener("change", () => applyGlobal({ offsetPx: clamp(Math.round(+g.offsetNum.value * 10) / 10 || 0.4, 0.1, 1) }));
 	function applyCellToggles() {
 		g.toggles.querySelectorAll("input[data-cell]").forEach(cb => { G.cells[cb.dataset.cell] = cb.checked; });
+		_enforceFormatScope();
+		g.toggles.querySelectorAll("input[data-cell]").forEach(cb => { cb.checked = !!G.cells[cb.dataset.cell]; });
 		const vis = 2 + Object.entries(G.cells).filter(([k, v]) => v && k !== "lottie").length; // SOURCE + SETTING always on · lottie lives inside the TGS cell
 		document.documentElement.style.setProperty("--cells", vis);
 		document.querySelectorAll(".panel:not(.tgs-panel) .cell[data-cell]").forEach(c => c.classList.toggle("off", !G.cells[c.dataset.cell]));
@@ -5216,8 +5236,8 @@ input[type="range"] { min-height: 48px; height: 48px; padding: 0 16px; }
 			frameTag: false, frameTagPos: "suffix", jobPanelsExpanded: false,
 			folderMode: "platform",
 		});
-		Object.keys(G.cells).forEach(k => { G.cells[k] = k !== "lottie" && k !== "frame" && k !== "pad" && k !== "line"; });
-		g.toggles.querySelectorAll("input[data-cell]").forEach(cb => { cb.checked = cb.dataset.cell !== "lottie" && cb.dataset.cell !== "frame" && cb.dataset.cell !== "pad" && cb.dataset.cell !== "line"; });
+		Object.keys(G.cells).forEach(k => { G.cells[k] = GIF_FORMATS.includes(k); });
+		g.toggles.querySelectorAll("input[data-cell]").forEach(cb => { cb.checked = GIF_FORMATS.includes(cb.dataset.cell); });
 		applyCellToggles();
 		syncFrameTagUI();
 		for (const it of items) {
@@ -5615,6 +5635,7 @@ input[type="range"] { min-height: 48px; height: 48px; padding: 0 16px; }
 				cells: Object.assign({}, G.cells),
 				tgsCells: Object.assign({}, G.tgsCells),
 				tgsSettings: JSON.parse(JSON.stringify(G.tgsSettings)),
+				formatScopeV: 1,
 			}));
 		} catch (e) {}
 	}
@@ -5634,6 +5655,29 @@ input[type="range"] { min-height: 48px; height: 48px; padding: 0 16px; }
 		} catch (e) {}
 	}
 	loadSettings();
+	_enforceFormatScope(); // saved settings from before the scope cut may still have Discord/WebP/… on
+	// the folder preset (Platform/Format) drives BOTH converters, but was only pushed into
+	// G.tgsSettings on a click — so on load TGS zips used format names under a Platform preset
+	if (G.folderMode !== 'custom') applyTgsFolderPreset(G.folderMode);
+	/* One-time migration: settings saved before the format scope (formatScopeV) typically had
+	   GIF 512PNG / NO PADDING off (the old default). They're core outputs now, so switch every
+	   in-scope format on once; after that the user's own toggles are respected. */
+	try {
+		const raw = localStorage.getItem(SETTINGS_KEY);
+		const saved = raw && JSON.parse(raw);
+		if (saved && saved.formatScopeV !== 1) {
+			GIF_FORMATS.forEach(k => { G.cells[k] = true; });
+			TGS_FORMATS.forEach(k => { G.tgsCells[k] = true; });
+			saveSettings();
+		}
+	} catch (e) {}
+	/* Out-of-scope formats: hide their Settings sections and custom-folder rows. */
+	document.querySelectorAll('#outToggles [data-section]').forEach(sec => sec.classList.toggle('out-of-scope', !GIF_FORMATS.includes(sec.dataset.section)));
+	document.querySelectorAll('#tgsOutToggles [data-tgssection]').forEach(sec => sec.classList.toggle('out-of-scope', !TGS_FORMATS.includes(sec.dataset.tgssection)));
+	FOLDER_KEYS.forEach(k => {
+		if (GIF_FORMATS.includes(k) || TGS_FORMATS.includes(k)) return;
+		document.getElementById('gFd' + k[0].toUpperCase() + k.slice(1))?.closest('.s-item')?.classList.add('out-of-scope');
+	});
 
 	/* ── v9: settings sections conditional visibility ── */
 	function updateSettingsSections() { if (typeof updateTgsSettingsSections === "function") updateTgsSettingsSections();
@@ -5677,7 +5721,7 @@ input[type="range"] { min-height: 48px; height: 48px; padding: 0 16px; }
 					imessageLoops: 0, imessageSize: 408,
 					frameTag: false, frameTagPos: 'suffix', jobPanelsExpanded: false, folderMode: 'platform',
 				});
-				Object.keys(G.cells).forEach(k => { G.cells[k] = k !== 'lottie' && k !== 'frame' && k !== 'pad' && k !== 'line' && k !== 'imessage'; });
+				Object.keys(G.cells).forEach(k => { G.cells[k] = GIF_FORMATS.includes(k); });
 				if (g.toggles) g.toggles.querySelectorAll('input[data-cell]').forEach(cb => { cb.checked = !!G.cells[cb.dataset.cell]; });
 				applyCellToggles();
 				syncFrameTagUI();
@@ -5709,7 +5753,7 @@ input[type="range"] { min-height: 48px; height: 48px; padding: 0 16px; }
 				updateSettingsSections();
 				/* reset TGS settings */
 				if (typeof G.tgsCells !== 'undefined') {
-					Object.assign(G.tgsCells, { apng: true, discord: true, webp: true, frame: true, pad: true, line: false, lottie: true, imessage: false });
+					Object.keys(G.tgsCells).forEach(k => { G.tgsCells[k] = TGS_FORMATS.includes(k); });
 					const tog = document.getElementById('tgsOutToggles');
 					if (tog) tog.querySelectorAll('input[data-tgscell]').forEach(cb => { cb.checked = !!G.tgsCells[cb.dataset.tgscell]; });
 					tgsItems.forEach(it => { if (typeof _refreshTgsPanel === 'function') _refreshTgsPanel(it); });
@@ -5820,10 +5864,15 @@ input[type="range"] { min-height: 48px; height: 48px; padding: 0 16px; }
 					if (s.folderNames) Object.assign(G.folderNames, s.folderNames);
 					if (s.cells) Object.assign(G.cells, s.cells);
 			if (s.tgsCells) Object.assign(G.tgsCells, s.tgsCells);
+					_enforceFormatScope(); // an exported settings file may predate the format scope
 					if (s.tgsSettings) { Object.keys(G.tgsSettings).forEach(k => { if (s.tgsSettings[k]) Object.assign(G.tgsSettings[k], s.tgsSettings[k]); }); }
 					if (g.toggles) g.toggles.querySelectorAll('input[data-cell]').forEach(cb => { cb.checked = !!G.cells[cb.dataset.cell]; });
 					refreshGlobalUI(); syncFrameTagUI(); syncFolderInputs(); applyCellToggles(); updateSettingsSections(); saveSettings();
 					if (typeof syncTgsSettingsUI === 'function') syncTgsSettingsUI();
+					// TGS toggles + open TGS panels were never re-synced after an import
+					document.querySelectorAll('#tgsOutToggles input[data-tgscell]').forEach(cb => { cb.checked = !!G.tgsCells[cb.dataset.tgscell]; });
+					if (typeof updateTgsSettingsSections === 'function') updateTgsSettingsSections();
+					if (typeof _refreshTgsPanel === 'function') tgsItems.forEach(_refreshTgsPanel);
 				} catch (e) { alert('IMPORT FAILED: ' + e.message); }
 				importFile.value = '';
 			});
@@ -7503,7 +7552,7 @@ input[type="range"] { min-height: 48px; height: 48px; padding: 0 16px; }
 				const data = await C.encodePng(C.cropRgba(frameRgba, CS, CS, box), box.w, box.h);
 				it.lastPadPng = data;
 				_setOutputState(it, key, 'built', { size: data.length });
-				return [{ name: `${fd('pad')}${tagged(it, 'png')}`, data }];
+				return [{ name: `${fd('pad')}${tagged(it, 'png', true)}`, data }];
 			}
 			return [];
 		} catch (e) {
