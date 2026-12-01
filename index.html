@@ -617,6 +617,7 @@ input[type="range"] { width: 100%; height: 22px; accent-color: var(--accent); cu
 /* JSON → TGS uploader + export panel — mirrors the toolbox modal's structure + .stats-card language */
 .modal-panel--j2t { max-width: 560px; padding: 0 0 20px; gap: 0; }
 #json2tgsModal .modal-h { padding: 16px 20px; border-bottom: 1px solid var(--line); margin-bottom: 16px; min-height: 0; }
+.out-of-scope { display: none !important; }
 .j2t-body { padding: 0 20px; display: flex; flex-direction: column; gap: 14px; }
 /* the whole modal is the drop target — a full-screen cue shows only while dragging (no permanent box) */
 .j2t-dropcue {
@@ -1655,7 +1656,7 @@ input[type="range"] { min-height: 48px; height: 48px; padding: 0 16px; }
 					<div class="s-acc gb-section" data-section="discord">
 						<div class="s-acc-h">
 							<span class="s-acc-title">DISCORD・320APNG</span>
-							<span class="s-acc-actions"><label class="s-toggle"><span class="bf-switch"><input type="checkbox" data-cell="discord" checked /><span class="track"></span></span></label></span>
+							<span class="s-acc-actions"><label class="s-toggle"><span class="bf-switch"><input type="checkbox" data-cell="discord" /><span class="track"></span></span></label></span>
 						</div>
 					</div>
 					<div class="s-acc gb-section" data-section="line">
@@ -1677,13 +1678,13 @@ input[type="range"] { min-height: 48px; height: 48px; padding: 0 16px; }
 					<div class="s-acc gb-section" data-section="frame">
 						<div class="s-acc-h">
 							<span class="s-acc-title">STATIC・512PNG</span>
-							<span class="s-acc-actions"><label class="s-toggle"><span class="bf-switch"><input type="checkbox" data-cell="frame" /><span class="track"></span></span></label></span>
+							<span class="s-acc-actions"><label class="s-toggle"><span class="bf-switch"><input type="checkbox" data-cell="frame" checked /><span class="track"></span></span></label></span>
 						</div>
 					</div>
 					<div class="s-acc gb-section" data-section="pad">
 						<div class="s-acc-h">
 							<span class="s-acc-title">STATIC・512PNGNOPADDING</span>
-							<span class="s-acc-actions"><label class="s-toggle"><span class="bf-switch"><input type="checkbox" data-cell="pad" /><span class="track"></span></span></label></span>
+							<span class="s-acc-actions"><label class="s-toggle"><span class="bf-switch"><input type="checkbox" data-cell="pad" checked /><span class="track"></span></span></label></span>
 						</div>
 					</div>
 					<div class="s-acc gb-section" data-section="lottie">
@@ -1704,7 +1705,7 @@ input[type="range"] { min-height: 48px; height: 48px; padding: 0 16px; }
 					<div class="s-acc gb-section" data-section="webp">
 						<div class="s-acc-h">
 							<span class="s-acc-title">WHATSAPP・WEBP</span>
-							<span class="s-acc-actions"><label class="s-toggle"><span class="bf-switch"><input type="checkbox" data-cell="webp" checked /><span class="track"></span></span></label><span class="s-acc-caret" aria-hidden="true">▾</span></span>
+							<span class="s-acc-actions"><label class="s-toggle"><span class="bf-switch"><input type="checkbox" data-cell="webp" /><span class="track"></span></span></label><span class="s-acc-caret" aria-hidden="true">▾</span></span>
 						</div>
 						<div class="s-acc-b">
 							<div class="s-item"><span class="s-item-lbl">MODE</span><span class="s-item-ctl"><span class="bf-seg" id="gWebpSeg"><button type="button" class="bf-seg-btn bf-on" data-v="lossless">Lossless</button><button type="button" class="bf-seg-btn" data-v="lossy">Lossy</button></span></span></div>
@@ -1731,7 +1732,7 @@ input[type="range"] { min-height: 48px; height: 48px; padding: 0 16px; }
 					<div class="s-acc gb-section" data-tgssection="discord">
 						<div class="s-acc-h">
 							<span class="s-acc-title">DISCORD・320APNG</span>
-							<span class="s-acc-actions"><label class="s-toggle"><span class="bf-switch"><input type="checkbox" data-tgscell="discord" checked /><span class="track"></span></span></label><span class="s-acc-caret" aria-hidden="true">▾</span></span>
+							<span class="s-acc-actions"><label class="s-toggle"><span class="bf-switch"><input type="checkbox" data-tgscell="discord" /><span class="track"></span></span></label><span class="s-acc-caret" aria-hidden="true">▾</span></span>
 						</div>
 						<div class="s-acc-b">
 							<div class="s-item"><span class="s-item-lbl">SIZE</span><span class="s-item-ctl"><input class="bf-field" type="number" min="64" max="512" step="8" value="320" id="gtApng320Size" /></span></div>
@@ -1773,13 +1774,13 @@ input[type="range"] { min-height: 48px; height: 48px; padding: 0 16px; }
 					<div class="s-acc gb-section" data-tgssection="lottie">
 						<div class="s-acc-h">
 							<span class="s-acc-title">TELEGRAM・LOTTIE JSON</span>
-							<span class="s-acc-actions"><label class="s-toggle"><span class="bf-switch"><input type="checkbox" data-tgscell="lottie" checked /><span class="track"></span></span></label></span>
+							<span class="s-acc-actions"><label class="s-toggle"><span class="bf-switch"><input type="checkbox" data-tgscell="lottie" /><span class="track"></span></span></label></span>
 						</div>
 					</div>
 					<div class="s-acc gb-section" data-tgssection="webp">
 						<div class="s-acc-h">
 							<span class="s-acc-title">WHATSAPP・WEBP</span>
-							<span class="s-acc-actions"><label class="s-toggle"><span class="bf-switch"><input type="checkbox" data-tgscell="webp" checked /><span class="track"></span></span></label><span class="s-acc-caret" aria-hidden="true">▾</span></span>
+							<span class="s-acc-actions"><label class="s-toggle"><span class="bf-switch"><input type="checkbox" data-tgscell="webp" /><span class="track"></span></span></label><span class="s-acc-caret" aria-hidden="true">▾</span></span>
 						</div>
 						<div class="s-acc-b">
 							<div class="s-item"><span class="s-item-lbl">MODE</span><span class="s-item-ctl"><span class="bf-seg" id="gtWebpSeg"><button type="button" class="bf-seg-btn bf-on" data-v="lossless">Lossless</button><button type="button" class="bf-seg-btn" data-v="lossy">Lossy</button></span></span></div>
@@ -2860,8 +2861,8 @@ input[type="range"] { min-height: 48px; height: 48px; padding: 0 16px; }
 		webpLossless: true, webpQuality: 90, webpLoops: 0, webpAutoFit: true,
 		imessageLoops: 0, imessageSize: 408,
 		frameTag: false, frameTagPos: "suffix", jobPanelsExpanded: false,
-		cells: { apng: true, discord: true, frame: false, pad: false, tgs: true, lottie: false, webp: true, line: false, imessage: false },
-		tgsCells: { apng: true, discord: true, webp: true, frame: true, pad: true, line: false, lottie: true, imessage: false },
+		cells: { apng: true, discord: false, frame: true, pad: true, tgs: true, lottie: false, webp: false, line: false, imessage: false },
+		tgsCells: { apng: true, discord: false, webp: false, frame: true, pad: true, line: false, lottie: false, imessage: false },
 		/* autoFit: shrink until under the format's byte budget (fps ladder, then colours).
 		   fps: null = the lottie's native rate. Both are per-file overridable in the panel. */
 		tgsSettings: {
@@ -2875,6 +2876,17 @@ input[type="range"] { min-height: 48px; height: 48px; padding: 0 16px; }
 			imessage: { loops: 0, size: 408, folder: 'IMESSAGE' },
 		},
 	};
+	/* Product scope — the only outputs the app currently offers. Every other format's
+	   encoder is still in the file but is never scheduled, shown, persisted as on, or
+	   exported: _enforceFormatScope() pins its cell flag to false wherever G.cells /
+	   G.tgsCells can change (defaults, localStorage load, settings import, reset, toggles).
+	   To bring a format back, add its key here (and un-hide its Settings section). */
+	const GIF_FORMATS = ['tgs', 'apng', 'frame', 'pad'];
+	const TGS_FORMATS = ['apng', 'frame', 'pad'];
+	function _enforceFormatScope() {
+		for (const k of Object.keys(G.cells)) if (!GIF_FORMATS.includes(k)) G.cells[k] = false;
+		for (const k of Object.keys(G.tgsCells)) if (!TGS_FORMATS.includes(k)) G.tgsCells[k] = false;
+	}
 	let viewMode = "convert";
 
 	/* ── helpers ── */
@@ -3012,10 +3024,14 @@ input[type="range"] { min-height: 48px; height: 48px; padding: 0 16px; }
 		return f ? f + "/" : "";
 	}
 	/* v7 — exports keep the original filename; optional frameN tag for single-frame pngs */
-	function tagged(it, ext) {
-		if (!G.frameTag) return `${it.base}.${ext}`;
-		const t = `frame${it.settings.frameIndex}`;
-		return G.frameTagPos === "prefix" ? `${t}_${it.base}.${ext}` : `${it.base}_${t}.${ext}`;
+	/* Static PNG filename (512PNG / 512PNGNOPADDING). Always distinct from the APNG
+	   (which is also .png): `_frame`, plus `_nopadding` for the cropped one. FRAME TAG
+	   adds the 1-based frame number shown in the UI (matching the TGS side's `_frame{n}`). */
+	function tagged(it, ext, noPad) {
+		const np = noPad ? '_nopadding' : '';
+		if (!G.frameTag) return `${it.base}_frame${np}.${ext}`;
+		const t = `frame${it.settings.frameIndex + 1}`;
+		return G.frameTagPos === "prefix" ? `${t}_${it.base}${np}.${ext}` : `${it.base}_${t}${np}.${ext}`;
 	}
 	/* discord 320 canvas outline, in 512-preview coordinates */
 	const DC_BOX = { x: (CS - 320) / 2, y: (CS - 320) / 2, w: 320, h: 320 };
@@ -3252,7 +3268,9 @@ input[type="range"] { min-height: 48px; height: 48px; padding: 0 16px; }
 			srcCell.classList.add('ws-src');
 			const rest = cells.slice(1);
 			const WS_ORDER = ['apng', 'discord', 'line', 'imessage', 'tgs', 'lottie', 'webp', 'frame', 'pad'];
-			const fmtCells = rest.filter(c => c.hasAttribute('data-cell')).sort((a, b) => WS_ORDER.indexOf(a.dataset.cell) - WS_ORDER.indexOf(b.dataset.cell));
+			const inScope = scope === 'tgs' ? TGS_FORMATS : GIF_FORMATS;
+			rest.filter(c => c.hasAttribute('data-cell') && !inScope.includes(c.dataset.cell)).forEach(c => c.classList.add('out-of-scope'));
+			const fmtCells = rest.filter(c => c.hasAttribute('data-cell') && inScope.includes(c.dataset.cell)).sort((a, b) => WS_ORDER.indexOf(a.dataset.cell) - WS_ORDER.indexOf(b.dataset.cell));
 			const plainCells = rest.filter(c => !c.hasAttribute('data-cell'));
 			const titleOf = cell => { const sp = cell.querySelector('.cell-h span'); return (sp ? sp.textContent : '').trim(); };
 			const SHORT = { discord: 'DISCORD', line: 'LINE', apng: 'SIGNAL', imessage: 'IMESSAGE', tgs: 'TELEGRAM', lottie: 'TELEGRAM', webp: 'WHATSAPP', frame: 'STATIC 512', pad: 'NO PADDING' };
@@ -4002,9 +4020,9 @@ input[type="range"] { min-height: 48px; height: 48px; padding: 0 16px; }
 	}
 	function _scheduleAllGifOutputs(it) {
 		scheduleTgs(it);
-		scheduleWebp(it);
-		scheduleApng(it);
-		scheduleDc(it);
+		if (G.cells.webp) scheduleWebp(it);
+		if (G.cells.apng) scheduleApng(it);
+		if (G.cells.discord) scheduleDc(it);
 		if (G.cells.line) scheduleLine(it);
 		if (G.cells.imessage) scheduleImessage(it);
 	}
@@ -4241,11 +4259,35 @@ input[type="range"] { min-height: 48px; height: 48px; padding: 0 16px; }
 	   canvas.toBlob(); the rest are already cheap or a one-time cost per file). */
 	let _encWorkers = null;
 	let _encWorkerSeq = 0;
+	/* Worker pool health. Some environments (Safari on file://, strict CSPs, browser
+	   extensions) block or silently never start a Blob-URL worker; an encode posted to
+	   such a worker would wait forever and the cell would never build or export. So the
+	   pool must answer a ping before it's trusted, and any infrastructure failure flips
+	   every APNG encode onto the main thread (same pipeline, just not off-thread). */
+	let _encWorkersBroken = false;
+	let _encWorkersReady = null; // Promise<boolean>
+	function _apngEncodeMain(frames, params) {
+		let src = C.quantizeFrames(frames, params.colors);
+		if (params.fit3s) src = C.fit3sDelays(src);
+		const out = src.map(f => ({
+			rgba: C.scaleAndCenter(f.rgba, params.width, params.height, params.scale, params.canvasSize),
+			delayMs: f.delayMs,
+		}));
+		return C.encodeApng(out, params.canvasSize, params.canvasSize, params.loops);
+	}
+	function _markEncWorkersBroken(reason) {
+		if (_encWorkersBroken) return;
+		_encWorkersBroken = true;
+		reportDiagnostic("ENC_WORKER_FALLBACK", new Error(String(reason || 'worker unavailable')), { note: 'APNG encoding moved to main thread' }, "warn");
+		if (_encWorkers) for (const w of _encWorkers) { try { w.terminate(); } catch (e) {} }
+	}
 	function _ensureEncWorkers() {
-		if (_encWorkers) return _encWorkers;
+		if (_encWorkers || _encWorkersBroken) return _encWorkers;
+		try {
 		const coreSrc = document.getElementById('pixelcore-src').textContent;
 		const epilogue = `
 			self.onmessage = async (ev) => {
+				if (ev.data === 'ping') { self.postMessage('pong'); return; }
 				const { id, frames, params } = ev.data;
 				try {
 					let src = PixelCore.quantizeFrames(frames, params.colors);
@@ -4263,22 +4305,41 @@ input[type="range"] { min-height: 48px; height: 48px; padding: 0 16px; }
 		`;
 		const blob = new Blob([coreSrc, epilogue], { type: 'text/javascript' });
 		const url = URL.createObjectURL(blob);
+		const pongs = [];
 		_encWorkers = Array.from({ length: ENC_POOL_SIZE }, () => {
 			const w = new Worker(url);
 			w._pending = new Map();
+			pongs.push(new Promise(res => { w._pong = res; }));
 			w.onmessage = (ev) => {
+				if (ev.data === 'pong') { w._pong(true); return; }
 				const { id, ok, data, error } = ev.data;
 				const p = w._pending.get(id);
 				if (!p) return;
 				w._pending.delete(id);
 				if (ok) p.resolve(data); else p.reject(new Error(error));
 			};
-			w.onerror = (ev) => {
-				for (const [, p] of w._pending) p.reject(new Error(ev.message || 'APNG encode worker error'));
+			// infrastructure failure (script blocked / crashed), not an encode error:
+			// tagged so the caller retries on the main thread instead of failing the cell
+			const fail = (ev) => {
+				const err = Object.assign(new Error((ev && ev.message) || 'APNG encode worker error'), { workerInfra: true });
+				for (const [, p] of w._pending) p.reject(err);
 				w._pending.clear();
+				w._pong(false);
+				_markEncWorkersBroken(err.message);
 			};
+			w.onerror = fail;
+			w.onmessageerror = fail;
+			w.postMessage('ping');
 			return w;
 		});
+		_encWorkersReady = Promise.race([
+			Promise.all(pongs).then(r => r.every(Boolean)),
+			new Promise(res => setTimeout(() => res(false), 4000)),
+		]).then(ok => { if (!ok) _markEncWorkersBroken('worker did not start'); return ok; });
+		} catch (e) {
+			_markEncWorkersBroken(e && e.message);
+			return null;
+		}
 		return _encWorkers;
 	}
 	/** Runs the quantize→fit3s→scaleAndCenter→encodeApng step in whichever pool worker
@@ -4286,15 +4347,22 @@ input[type="range"] { min-height: 48px; height: 48px; padding: 0 16px; }
 	 *  in, since the same cached frame array can be read again concurrently by another
 	 *  format's build; the encoded output bytes are transferred back (freshly allocated
 	 *  per call, safe to move). */
-	function _apngEncodeInWorker(frames, params) {
+	async function _apngEncodeInWorker(frames, params) {
 		const pool = _ensureEncWorkers();
-		let w = pool[0];
-		for (const cand of pool) if (cand._pending.size < w._pending.size) w = cand;
-		const id = ++_encWorkerSeq;
-		return new Promise((resolve, reject) => {
-			w._pending.set(id, { resolve, reject });
-			w.postMessage({ id, frames, params });
-		});
+		if (pool && !_encWorkersBroken && await _encWorkersReady && !_encWorkersBroken) {
+			let w = pool[0];
+			for (const cand of pool) if (cand._pending.size < w._pending.size) w = cand;
+			const id = ++_encWorkerSeq;
+			try {
+				return await new Promise((resolve, reject) => {
+					w._pending.set(id, { resolve, reject });
+					w.postMessage({ id, frames, params });
+				});
+			} catch (e) {
+				if (!e || !e.workerInfra) throw e; // a real encode error — surface it on the cell
+			}
+		}
+		return _apngEncodeMain(frames, params); // pool unavailable → same pipeline, main thread
 	}
 	function _encScope(meta) {
 		if (meta?.scope) return meta.scope;
@@ -4685,28 +4753,28 @@ input[type="range"] { min-height: 48px; height: 48px; padding: 0 16px; }
 			const data = it.lastApng || await buildApng512(it);
 			it.lastApng = data;
 			_setOutputState(it, 'apng', 'built', { size: data.length });
-			download(data, it.base + ".apng", "image/apng");
+			download(data, it.base + ".png", "image/png");
 		}));
 		r.expDc.addEventListener("click", () => busy(r.expDc, async () => {
 			_setOutputState(it, 'discord', it.lastDc ? 'built' : 'processing', it.lastDc ? { size: it.lastDc.length } : null);
 			const data = it.lastDc || await buildApng320(it);
 			it.lastDc = data;
 			_setOutputState(it, 'discord', 'built', { size: data.length });
-			download(data, it.base + ".apng", "image/apng");
+			download(data, it.base + "_320.png", "image/png");
 		}));
 		r.expLine.addEventListener("click", () => busy(r.expLine, async () => {
 			_setOutputState(it, 'line', it.lastLine ? 'built' : 'processing', it.lastLine ? { size: it.lastLine.length } : null);
 			const data = it.lastLine || await buildApngLine(it);
 			it.lastLine = data;
 			_setOutputState(it, 'line', 'built', { size: data.length });
-			download(data, it.base + "_line.apng", "image/apng");
+			download(data, it.base + "_line.png", "image/png");
 		}));
 		r.expImessage.addEventListener("click", () => busy(r.expImessage, async () => {
 			_setOutputState(it, 'imessage', it.lastIMessage ? 'built' : 'processing', it.lastIMessage ? { size: it.lastIMessage.length } : null);
 			const data = it.lastIMessage || await buildImessage(it);
 			it.lastIMessage = data;
 			_setOutputState(it, 'imessage', 'built', { size: data.length });
-			download(data, it.base + "_imessage.apng", "image/apng");
+			download(data, it.base + "_imessage.png", "image/png");
 		}));
 		r.expFrame.addEventListener("click", () => busy(r.expFrame, async () => {
 			_setOutputState(it, 'frame', 'processing');
@@ -4729,7 +4797,7 @@ input[type="range"] { min-height: 48px; height: 48px; padding: 0 16px; }
 			const png = await C.encodePng(C.cropRgba(rgba, CS, CS, box), box.w, box.h);
 			it.lastPadPng = png;
 			_setOutputState(it, 'pad', 'built', { size: png.length });
-			download(png, tagged(it, "png"), "image/png");
+			download(png, tagged(it, "png", true), "image/png");
 		}));
 		r.expTgs.addEventListener("click", () => busy(r.expTgs, async () => {
 			const enc = it.lastTgs || await buildGifTgs(it);
@@ -4830,8 +4898,8 @@ input[type="range"] { min-height: 48px; height: 48px; padding: 0 16px; }
 				if (k === "loop") { it.animStart = performance.now(); return; }
 				if (k === "fit3s") { scheduleApng(it); return; }
 				if (k === "apngAutoFit") { scheduleApng(it); return; }
-				if (k === "dcAutoFit") { scheduleDc(it); return; }
-				if (k === "webpAutoFit") { scheduleWebp(it); return; }
+				if (k === "dcAutoFit") { if (G.cells.discord) scheduleDc(it); return; }
+				if (k === "webpAutoFit") { if (G.cells.webp) scheduleWebp(it); return; }
 				if (k === "offsetEnabled") { r.offsetSlider.disabled = !s.offsetEnabled; it.lastAnimIdx = -1; }
 				scheduleTgs(it);
 			});
@@ -5100,6 +5168,8 @@ input[type="range"] { min-height: 48px; height: 48px; padding: 0 16px; }
 	g.offsetNum.addEventListener("change", () => applyGlobal({ offsetPx: clamp(Math.round(+g.offsetNum.value * 10) / 10 || 0.4, 0.1, 1) }));
 	function applyCellToggles() {
 		g.toggles.querySelectorAll("input[data-cell]").forEach(cb => { G.cells[cb.dataset.cell] = cb.checked; });
+		_enforceFormatScope();
+		g.toggles.querySelectorAll("input[data-cell]").forEach(cb => { cb.checked = !!G.cells[cb.dataset.cell]; });
 		const vis = 2 + Object.entries(G.cells).filter(([k, v]) => v && k !== "lottie").length; // SOURCE + SETTING always on · lottie lives inside the TGS cell
 		document.documentElement.style.setProperty("--cells", vis);
 		document.querySelectorAll(".panel:not(.tgs-panel) .cell[data-cell]").forEach(c => c.classList.toggle("off", !G.cells[c.dataset.cell]));
@@ -5166,8 +5236,8 @@ input[type="range"] { min-height: 48px; height: 48px; padding: 0 16px; }
 			frameTag: false, frameTagPos: "suffix", jobPanelsExpanded: false,
 			folderMode: "platform",
 		});
-		Object.keys(G.cells).forEach(k => { G.cells[k] = k !== "lottie" && k !== "frame" && k !== "pad" && k !== "line"; });
-		g.toggles.querySelectorAll("input[data-cell]").forEach(cb => { cb.checked = cb.dataset.cell !== "lottie" && cb.dataset.cell !== "frame" && cb.dataset.cell !== "pad" && cb.dataset.cell !== "line"; });
+		Object.keys(G.cells).forEach(k => { G.cells[k] = GIF_FORMATS.includes(k); });
+		g.toggles.querySelectorAll("input[data-cell]").forEach(cb => { cb.checked = GIF_FORMATS.includes(cb.dataset.cell); });
 		applyCellToggles();
 		syncFrameTagUI();
 		for (const it of items) {
@@ -5418,7 +5488,7 @@ input[type="range"] { min-height: 48px; height: 48px; padding: 0 16px; }
 			const loops = intVal(div.querySelector('[data-t="loops"]'), 0, 99, 0);
 			const w = gif.width * sc, h = gif.height * sc;
 			const frames = gif.frames.map(fr => ({ rgba: sc === 1 ? fr.rgba : nnResize(fr.rgba, gif.width, gif.height, w, h), delayMs: fr.delayMs }));
-			return [{ name: gifBase(f.name) + ".apng", data: await C.encodeApng(frames, w, h, loops), type: "image/apng" }];
+			return [{ name: gifBase(f.name) + ".png", data: await C.encodeApng(frames, w, h, loops), type: "image/png" }];
 		},
 	});
 
@@ -5565,6 +5635,7 @@ input[type="range"] { min-height: 48px; height: 48px; padding: 0 16px; }
 				cells: Object.assign({}, G.cells),
 				tgsCells: Object.assign({}, G.tgsCells),
 				tgsSettings: JSON.parse(JSON.stringify(G.tgsSettings)),
+				formatScopeV: 1,
 			}));
 		} catch (e) {}
 	}
@@ -5584,6 +5655,29 @@ input[type="range"] { min-height: 48px; height: 48px; padding: 0 16px; }
 		} catch (e) {}
 	}
 	loadSettings();
+	_enforceFormatScope(); // saved settings from before the scope cut may still have Discord/WebP/… on
+	// the folder preset (Platform/Format) drives BOTH converters, but was only pushed into
+	// G.tgsSettings on a click — so on load TGS zips used format names under a Platform preset
+	if (G.folderMode !== 'custom') applyTgsFolderPreset(G.folderMode);
+	/* One-time migration: settings saved before the format scope (formatScopeV) typically had
+	   GIF 512PNG / NO PADDING off (the old default). They're core outputs now, so switch every
+	   in-scope format on once; after that the user's own toggles are respected. */
+	try {
+		const raw = localStorage.getItem(SETTINGS_KEY);
+		const saved = raw && JSON.parse(raw);
+		if (saved && saved.formatScopeV !== 1) {
+			GIF_FORMATS.forEach(k => { G.cells[k] = true; });
+			TGS_FORMATS.forEach(k => { G.tgsCells[k] = true; });
+			saveSettings();
+		}
+	} catch (e) {}
+	/* Out-of-scope formats: hide their Settings sections and custom-folder rows. */
+	document.querySelectorAll('#outToggles [data-section]').forEach(sec => sec.classList.toggle('out-of-scope', !GIF_FORMATS.includes(sec.dataset.section)));
+	document.querySelectorAll('#tgsOutToggles [data-tgssection]').forEach(sec => sec.classList.toggle('out-of-scope', !TGS_FORMATS.includes(sec.dataset.tgssection)));
+	FOLDER_KEYS.forEach(k => {
+		if (GIF_FORMATS.includes(k) || TGS_FORMATS.includes(k)) return;
+		document.getElementById('gFd' + k[0].toUpperCase() + k.slice(1))?.closest('.s-item')?.classList.add('out-of-scope');
+	});
 
 	/* ── v9: settings sections conditional visibility ── */
 	function updateSettingsSections() { if (typeof updateTgsSettingsSections === "function") updateTgsSettingsSections();
@@ -5627,7 +5721,7 @@ input[type="range"] { min-height: 48px; height: 48px; padding: 0 16px; }
 					imessageLoops: 0, imessageSize: 408,
 					frameTag: false, frameTagPos: 'suffix', jobPanelsExpanded: false, folderMode: 'platform',
 				});
-				Object.keys(G.cells).forEach(k => { G.cells[k] = k !== 'lottie' && k !== 'frame' && k !== 'pad' && k !== 'line' && k !== 'imessage'; });
+				Object.keys(G.cells).forEach(k => { G.cells[k] = GIF_FORMATS.includes(k); });
 				if (g.toggles) g.toggles.querySelectorAll('input[data-cell]').forEach(cb => { cb.checked = !!G.cells[cb.dataset.cell]; });
 				applyCellToggles();
 				syncFrameTagUI();
@@ -5659,7 +5753,7 @@ input[type="range"] { min-height: 48px; height: 48px; padding: 0 16px; }
 				updateSettingsSections();
 				/* reset TGS settings */
 				if (typeof G.tgsCells !== 'undefined') {
-					Object.assign(G.tgsCells, { apng: true, discord: true, webp: true, frame: true, pad: true, line: false, lottie: true, imessage: false });
+					Object.keys(G.tgsCells).forEach(k => { G.tgsCells[k] = TGS_FORMATS.includes(k); });
 					const tog = document.getElementById('tgsOutToggles');
 					if (tog) tog.querySelectorAll('input[data-tgscell]').forEach(cb => { cb.checked = !!G.tgsCells[cb.dataset.tgscell]; });
 					tgsItems.forEach(it => { if (typeof _refreshTgsPanel === 'function') _refreshTgsPanel(it); });
@@ -5770,10 +5864,15 @@ input[type="range"] { min-height: 48px; height: 48px; padding: 0 16px; }
 					if (s.folderNames) Object.assign(G.folderNames, s.folderNames);
 					if (s.cells) Object.assign(G.cells, s.cells);
 			if (s.tgsCells) Object.assign(G.tgsCells, s.tgsCells);
+					_enforceFormatScope(); // an exported settings file may predate the format scope
 					if (s.tgsSettings) { Object.keys(G.tgsSettings).forEach(k => { if (s.tgsSettings[k]) Object.assign(G.tgsSettings[k], s.tgsSettings[k]); }); }
 					if (g.toggles) g.toggles.querySelectorAll('input[data-cell]').forEach(cb => { cb.checked = !!G.cells[cb.dataset.cell]; });
 					refreshGlobalUI(); syncFrameTagUI(); syncFolderInputs(); applyCellToggles(); updateSettingsSections(); saveSettings();
 					if (typeof syncTgsSettingsUI === 'function') syncTgsSettingsUI();
+					// TGS toggles + open TGS panels were never re-synced after an import
+					document.querySelectorAll('#tgsOutToggles input[data-tgscell]').forEach(cb => { cb.checked = !!G.tgsCells[cb.dataset.tgscell]; });
+					if (typeof updateTgsSettingsSections === 'function') updateTgsSettingsSections();
+					if (typeof _refreshTgsPanel === 'function') tgsItems.forEach(_refreshTgsPanel);
 				} catch (e) { alert('IMPORT FAILED: ' + e.message); }
 				importFile.value = '';
 			});
@@ -6370,19 +6469,19 @@ input[type="range"] { min-height: 48px; height: 48px; padding: 0 16px; }
 		});
 		it.refs.expApng.addEventListener('click', () => busy(it.refs.expApng, async () => {
 			const entries = await _collectTgsEntries(it, ['apng']);
-			if (entries[0]) download(entries[0].data, `${it.base}.apng`, 'image/apng');
+			if (entries[0]) download(entries[0].data, `${it.base}.png`, 'image/png');
 		}));
 		it.refs.expDc.addEventListener('click', () => busy(it.refs.expDc, async () => {
 			const entries = await _collectTgsEntries(it, ['discord']);
-			if (entries[0]) download(entries[0].data, `${it.base}_320.apng`, 'image/apng');
+			if (entries[0]) download(entries[0].data, `${it.base}_320.png`, 'image/png');
 		}));
 		it.refs.expLine.addEventListener('click', () => busy(it.refs.expLine, async () => {
 			const entries = await _collectTgsEntries(it, ['line']);
-			if (entries[0]) download(entries[0].data, `${it.base}_line.apng`, 'image/apng');
+			if (entries[0]) download(entries[0].data, `${it.base}_line.png`, 'image/png');
 		}));
 		it.refs.expImessage.addEventListener('click', () => busy(it.refs.expImessage, async () => {
 			const entries = await _collectTgsEntries(it, ['imessage']);
-			if (entries[0]) download(entries[0].data, `${it.base}_imessage.apng`, 'image/apng');
+			if (entries[0]) download(entries[0].data, `${it.base}_imessage.png`, 'image/png');
 		}));
 		it.refs.expLottie.addEventListener('click', () => busy(it.refs.expLottie, async () => {
 			const entries = await _collectTgsEntries(it, ['lottie']);
@@ -6644,13 +6743,13 @@ input[type="range"] { min-height: 48px; height: 48px; padding: 0 16px; }
 
 	function _tgsEntryName(it, key) {
 		const n = _tgsFrameIndex(it) + 1;
-		if (key === 'apng') return `${_tgsFolder('apng')}${it.base}.apng`;
-		if (key === 'discord') return `${_tgsFolder('discord')}${it.base}_320.apng`;
+		if (key === 'apng') return `${_tgsFolder('apng')}${it.base}.png`;
+		if (key === 'discord') return `${_tgsFolder('discord')}${it.base}_320.png`;
 		if (key === 'webp') return `${_tgsFolder('webp')}${it.base}.webp`;
 		if (key === 'frame') return `${_tgsFolder('frame')}${it.base}_frame${n}.png`;
-		if (key === 'line') return `${_tgsFolder('line')}${it.base}_line.apng`;
+		if (key === 'line') return `${_tgsFolder('line')}${it.base}_line.png`;
 		if (key === 'lottie') return `${_tgsFolder('lottie')}${it.base}.json`;
-		if (key === 'imessage') return `${_tgsFolder('imessage')}${it.base}_imessage.apng`;
+		if (key === 'imessage') return `${_tgsFolder('imessage')}${it.base}_imessage.png`;
 		return `${_tgsFolder('pad')}${it.base}_frame${n}_nopadding.png`;
 	}
 
@@ -6816,7 +6915,7 @@ input[type="range"] { min-height: 48px; height: 48px; padding: 0 16px; }
 			const { frames } = await _renderLottieFrames(lottieData, CS);
 			const loops = parseInt(div.querySelector('[data-t="loops"]').value) || 0;
 			const data = await C.encodeApng(frames, CS, CS, loops);
-			return [{ name: file.name.replace(/\.tgs$/i, '.apng'), data, type: 'image/apng' }];
+			return [{ name: file.name.replace(/\.tgs$/i, '.png'), data, type: 'image/png' }];
 		},
 	});
 	toolCard({
@@ -6848,8 +6947,8 @@ input[type="range"] { min-height: 48px; height: 48px; padding: 0 16px; }
 			const box = C.boundingBox(r512.frames[0].rgba, CS, CS);
 			const pngCrop = box ? await C.encodePng(C.cropRgba(r512.frames[0].rgba, CS, CS, box), box.w, box.h) : png512;
 			return [
-					{ name: '512APNG/' + base + '.apng', data: apng512, type: 'image/apng' },
-					{ name: '320APNG/' + base + '_320.apng', data: apng320, type: 'image/apng' },
+					{ name: '512APNG/' + base + '.png', data: apng512, type: 'image/png' },
+					{ name: '320APNG/' + base + '_320.png', data: apng320, type: 'image/png' },
 				{ name: 'WEBP/' + base + '.webp', data: webp, type: 'image/webp' },
 				{ name: '512PNG/' + base + '.png', data: png512, type: 'image/png' },
 				{ name: '512PNGNOPADDING/' + base + '_crop.png', data: pngCrop, type: 'image/png' },
@@ -6917,7 +7016,7 @@ input[type="range"] { min-height: 48px; height: 48px; padding: 0 16px; }
 			const loops = intVal(div.querySelector('[data-t="loops"]'), 0, 999, 0);
 			const frames = [];
 			for (const f of files) { const { rgba, w, h } = await decodePngFile(f); frames.push({ rgba, w, h, delay }); }
-			return [{ name: files[0].name.replace(/\.png$/i,'') + '_seq.apng', data: await C.encodeApng(frames, frames[0].w, frames[0].h, loops), type: 'image/apng' }];
+			return [{ name: files[0].name.replace(/\.png$/i,'') + '_seq.png', data: await C.encodeApng(frames, frames[0].w, frames[0].h, loops), type: 'image/png' }];
 		},
 	});
 	/* 13 · PNG SEQUENCE → WEBP */
@@ -6950,7 +7049,7 @@ input[type="range"] { min-height: 48px; height: 48px; padding: 0 16px; }
 				frames.push({ rgba: C.cropRgba(rgba, w, h, { x: c*cw, y: r2*ch, w: cw, h: ch }), w: cw, h: ch, delay });
 			if (fmt === 'frames') return Promise.all(frames.map((fr, i) => C.encodePng(fr.rgba, fr.w, fr.h).then(data => ({ name: base + '/' + pad2(i+1) + '.png', data, type: 'image/png' }))));
 			if (fmt === 'webp') return [{ name: base + '_sheet.webp', data: await C.muxAnimatedWebp(frames, 0, 90, true), type: 'image/webp' }];
-			return [{ name: base + '_sheet.apng', data: await C.encodeApng(frames, cw, ch, 0), type: 'image/apng' }];
+			return [{ name: base + '_sheet.png', data: await C.encodeApng(frames, cw, ch, 0), type: 'image/png' }];
 		},
 	});
 	/* 15 · TGS → JSON */
@@ -7395,28 +7494,28 @@ input[type="range"] { min-height: 48px; height: 48px; padding: 0 16px; }
 				const data = it.lastApng || await buildApng512(it);
 				it.lastApng = data;
 				_setOutputState(it, key, 'built', { size: data.length });
-				return [{ name: `${fd('apng')}${it.base}.apng`, data }];
+				return [{ name: `${fd('apng')}${it.base}.png`, data }];
 			}
 			if (key === 'discord') {
 				_setOutputState(it, key, it.lastDc ? 'built' : 'processing', it.lastDc ? { size: it.lastDc.length } : null);
 				const data = it.lastDc || await buildApng320(it);
 				it.lastDc = data;
 				_setOutputState(it, key, 'built', { size: data.length });
-				return [{ name: `${fd('discord')}${it.base}.apng`, data }];
+				return [{ name: `${fd('discord')}${it.base}_320.png`, data }];
 			}
 			if (key === 'line') {
 				_setOutputState(it, key, it.lastLine ? 'built' : 'processing', it.lastLine ? { size: it.lastLine.length } : null);
 				const data = it.lastLine || await buildApngLine(it);
 				it.lastLine = data;
 				_setOutputState(it, key, 'built', { size: data.length });
-				return [{ name: `${fd('line')}${it.base}_line.apng`, data }];
+				return [{ name: `${fd('line')}${it.base}_line.png`, data }];
 			}
 			if (key === 'imessage') {
 				_setOutputState(it, key, it.lastIMessage ? 'built' : 'processing', it.lastIMessage ? { size: it.lastIMessage.length } : null);
 				const data = it.lastIMessage || await buildImessage(it);
 				it.lastIMessage = data;
 				_setOutputState(it, key, 'built', { size: data.length });
-				return [{ name: `${fd('imessage')}${it.base}_imessage.apng`, data }];
+				return [{ name: `${fd('imessage')}${it.base}_imessage.png`, data }];
 			}
 			if (key === 'webp') {
 				_setOutputState(it, key, it.lastWebp ? 'built' : 'processing', it.lastWebp ? { size: it.lastWebp.length } : null);
@@ -7453,7 +7552,7 @@ input[type="range"] { min-height: 48px; height: 48px; padding: 0 16px; }
 				const data = await C.encodePng(C.cropRgba(frameRgba, CS, CS, box), box.w, box.h);
 				it.lastPadPng = data;
 				_setOutputState(it, key, 'built', { size: data.length });
-				return [{ name: `${fd('pad')}${tagged(it, 'png')}`, data }];
+				return [{ name: `${fd('pad')}${tagged(it, 'png', true)}`, data }];
 			}
 			return [];
 		} catch (e) {
