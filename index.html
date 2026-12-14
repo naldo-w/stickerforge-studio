@@ -609,15 +609,9 @@ input[type="range"] { width: 100%; height: 22px; accent-color: var(--accent); cu
 #panelActions,
 #tgsActions { display: none !important; }
 .empty { cursor: pointer; }
-.toolgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 16px; padding: 24px 0 0; }
-/* toolbox overlay */
-#toolboxModal { display:none; position:fixed; inset:0; background:rgba(0,0,0,.55); z-index:200; align-items:flex-start; justify-content:center; overflow-y:auto; padding:40px 16px; }
-#toolboxModal.on { display:flex; }
-.modal-panel--toolbox { background:var(--paper); border:1px solid var(--line); border-radius:0; width:100%; max-width:960px; padding:0 0 24px; }
-/* JSON → TGS uploader + export panel — mirrors the toolbox modal's structure + .stats-card language */
+/* JSON → TGS uploader + export panel — uses the .stats-card language */
 .modal-panel--j2t { max-width: 560px; padding: 0 0 20px; gap: 0; }
 #json2tgsModal .modal-h { padding: 16px 20px; border-bottom: 1px solid var(--line); margin-bottom: 16px; min-height: 0; }
-.out-of-scope { display: none !important; }
 .j2t-body { padding: 0 20px; display: flex; flex-direction: column; gap: 14px; }
 /* the whole modal is the drop target — a full-screen cue shows only while dragging (no permanent box) */
 .j2t-dropcue {
@@ -659,19 +653,6 @@ input[type="range"] { width: 100%; height: 22px; accent-color: var(--accent); cu
 .j2t-card-actions { display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid var(--line); }
 .j2t-card-actions .bf-btn { border: 0; width: 100%; min-width: 0; }
 .j2t-card-actions .bf-btn + .bf-btn { border-left: 1px solid var(--line); }
-#toolboxModal .modal-h { display:flex; align-items:center; justify-content:space-between; padding:16px 20px; border-bottom:1px solid var(--line); margin-bottom:16px; }
-#toolboxModal .modal-title { font-weight:700; font-size:1.1em; letter-spacing:.04em; }
-#toolbox.toolgrid { padding:0 20px; }
-#toolboxBtn, #toolboxModal { display: none !important; }
-.tool { border: 1px solid var(--line); display: flex; flex-direction: column; background: var(--paper); }
-.tool-h { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 8px 10px; border-bottom: 1px solid var(--line); font-size: var(--text-note); letter-spacing: var(--label-track-lg); text-transform: uppercase; }
-.tool-h .no { opacity: .45; }
-.tool-b { display: flex; flex-direction: column; gap: 8px; padding: 10px; flex: 1; }
-.tool-drop { border: 1px dashed var(--line-strong); padding: 16px 10px; text-align: center; font-size: var(--text-note); letter-spacing: var(--label-track-sm); cursor: pointer; opacity: .75; }
-.tool-drop:hover, .tool-drop.over { background: var(--field); opacity: 1; }
-.tool .files { font-size: var(--text-note); letter-spacing: var(--label-track-sm); opacity: .6; line-height: 1.7; word-break: break-all; }
-.tool .spacer { flex: 1; }
-.tool .bf-btn { width: 100%; }
 
 /* v9 — settings sections, section divider, danger button */
 .gb-section.off { opacity: .66; }
@@ -930,23 +911,13 @@ input[type="range"] { width: 100%; height: 22px; accent-color: var(--accent); cu
 }
 .s-card--wide { grid-column: span 2; }
 #outToggles .s-card--wide { order: 0; }
-#outToggles [data-section="discord"],
-#tgsOutToggles [data-tgssection="discord"] { order: 10; }
-#outToggles [data-section="line"],
-#tgsOutToggles [data-tgssection="line"] { order: 20; }
 #outToggles [data-section="apng"],
 #tgsOutToggles [data-tgssection="apng"] { order: 30; }
 #outToggles [data-section="frame"],
 #tgsOutToggles [data-tgssection="frame"] { order: 40; }
 #outToggles [data-section="pad"],
 #tgsOutToggles [data-tgssection="pad"] { order: 50; }
-#outToggles [data-section="lottie"],
-#tgsOutToggles [data-tgssection="lottie"] { order: 60; }
 #outToggles [data-section="tgs"] { order: 70; }
-#outToggles [data-section="webp"],
-#tgsOutToggles [data-tgssection="webp"] { order: 80; }
-#outToggles [data-section="imessage"],
-#tgsOutToggles [data-tgssection="imessage"] { order: 90; }
 .s-card-h {
 	min-height: 38px; padding: 0 10px; border-bottom: 1px solid var(--line);
 	background: var(--field); display: flex; align-items: center; justify-content: space-between; gap: 10px;
@@ -1099,7 +1070,6 @@ input[type="range"] { width: 100%; height: 22px; accent-color: var(--accent); cu
 .ws-pv-h .m span { white-space: nowrap; }
 /* unified output summary grid */
 .cell-b.ws-sum { display: grid; grid-template-columns: 1fr 1fr; column-gap: 16px; padding: 0; flex: none; }
-.ws-main[data-format="webp"] .cell-b.ws-sum { grid-template-columns: 1fr 1fr; }
 /* processing status bar */
 .ws-status { margin-top: auto; border-top: 1px solid var(--line); padding: 8px 12px; font-size: 10px; text-transform: uppercase; letter-spacing: var(--label-track); color: var(--ink-2); display: flex; flex-direction: column; gap: 6px; flex: none; }
 .ws-status { display: none; }
@@ -1548,10 +1518,10 @@ input[type="range"] { min-height: 48px; height: 48px; padding: 0 16px; }
 	font-weight: 700;
 }
 /* Close reads as a plain ghost action, distinct from the tab strip beside it */
-#infoClose, #toolboxClose {
+#infoClose {
 	border: 0; background: transparent; padding: 0 4px;
 }
-#infoClose:hover, #toolboxClose:hover { background: transparent; transform: none; text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 2px; }
+#infoClose:hover { background: transparent; transform: none; text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 2px; }
 .modal-h-actions { gap: 20px; }
 
 @media (max-width: 900px) {
@@ -1609,17 +1579,12 @@ input[type="range"] { min-height: 48px; height: 48px; padding: 0 16px; }
 					<div class="s-card s-card--wide">
 						<div class="s-card-h"><span class="s-card-title">FOLDER</span></div>
 						<div class="s-card-body">
-							<div class="s-item"><span class="s-item-lbl">PRESET</span><span class="s-item-ctl"><span class="bf-seg" id="gFolderSeg"><button type="button" class="bf-seg-btn bf-on" data-v="platform">Platform</button><button type="button" class="bf-seg-btn" data-v="format">Format</button><button type="button" class="bf-seg-btn" data-v="custom">Custom</button></span></span></div>
+							<div class="s-item"><span class="s-item-lbl">PRESET</span><span class="s-item-ctl"><span class="bf-seg" id="gFolderSeg"><button type="button" class="bf-seg-btn bf-on" data-v="format">Format</button><button type="button" class="bf-seg-btn" data-v="custom">Custom</button></span></span></div>
 							<div id="gFolderCustomRows" hidden>
 								<div class="s-item"><span class="s-item-lbl">TELEGRAM・TGS</span><span class="s-item-ctl"><input class="bf-field" type="text" id="gFdTgs" /></span></div>
 								<div class="s-item"><span class="s-item-lbl">SIGNAL・512APNG</span><span class="s-item-ctl"><input class="bf-field" type="text" id="gFdApng" /></span></div>
-								<div class="s-item"><span class="s-item-lbl">DISCORD・320APNG</span><span class="s-item-ctl"><input class="bf-field" type="text" id="gFdDiscord" /></span></div>
-								<div class="s-item"><span class="s-item-lbl">LINE・APNG 270</span><span class="s-item-ctl"><input class="bf-field" type="text" id="gFdLine" /></span></div>
-								<div class="s-item"><span class="s-item-lbl">WHATSAPP・WEBP</span><span class="s-item-ctl"><input class="bf-field" type="text" id="gFdWebp" /></span></div>
 								<div class="s-item"><span class="s-item-lbl">STATIC・512PNG</span><span class="s-item-ctl"><input class="bf-field" type="text" id="gFdFrame" /></span></div>
 								<div class="s-item"><span class="s-item-lbl">STATIC・NO PADDING</span><span class="s-item-ctl"><input class="bf-field" type="text" id="gFdPad" /></span></div>
-								<div class="s-item"><span class="s-item-lbl">TELEGRAM・LOTTIE JSON</span><span class="s-item-ctl"><input class="bf-field" type="text" id="gFdLottie" /></span></div>
-								<div class="s-item"><span class="s-item-lbl">IMESSAGE・APNG</span><span class="s-item-ctl"><input class="bf-field" type="text" id="gFdImessage" /></span></div>
 							</div>
 						</div>
 					</div>
@@ -1653,18 +1618,6 @@ input[type="range"] { min-height: 48px; height: 48px; padding: 0 16px; }
 				</div>
 				<div class="s-sec-h">GIF · PLATFORMS</div>
 				<div class="s-acc-list" id="outToggles">
-					<div class="s-acc gb-section" data-section="discord">
-						<div class="s-acc-h">
-							<span class="s-acc-title">DISCORD・320APNG</span>
-							<span class="s-acc-actions"><label class="s-toggle"><span class="bf-switch"><input type="checkbox" data-cell="discord" /><span class="track"></span></span></label></span>
-						</div>
-					</div>
-					<div class="s-acc gb-section" data-section="line">
-						<div class="s-acc-h">
-							<span class="s-acc-title">LINE・APNG 270</span>
-							<span class="s-acc-actions"><label class="s-toggle"><span class="bf-switch"><input type="checkbox" data-cell="line" /><span class="track"></span></span></label></span>
-						</div>
-					</div>
 					<div class="s-acc gb-section" data-section="apng">
 						<div class="s-acc-h">
 							<span class="s-acc-title">SIGNAL・512APNG</span>
@@ -1687,12 +1640,6 @@ input[type="range"] { min-height: 48px; height: 48px; padding: 0 16px; }
 							<span class="s-acc-actions"><label class="s-toggle"><span class="bf-switch"><input type="checkbox" data-cell="pad" checked /><span class="track"></span></span></label></span>
 						</div>
 					</div>
-					<div class="s-acc gb-section" data-section="lottie">
-						<div class="s-acc-h">
-							<span class="s-acc-title">TELEGRAM・LOTTIE JSON</span>
-							<span class="s-acc-actions"><label class="s-toggle"><span class="bf-switch"><input type="checkbox" data-cell="lottie" /><span class="track"></span></span></label></span>
-						</div>
-					</div>
 					<div class="s-acc gb-section" data-section="tgs">
 						<div class="s-acc-h">
 							<span class="s-acc-title">TELEGRAM・TGS</span>
@@ -1702,26 +1649,6 @@ input[type="range"] { min-height: 48px; height: 48px; padding: 0 16px; }
 							<div class="s-item"><span class="s-item-lbl">OFFSET</span><span class="s-item-ctl"><label class="bf-switch"><input type="checkbox" id="gOffsetOn" checked /><span class="track"></span></label></span></div>
 							<div class="s-item"><span class="s-item-lbl">OFFSET PX</span><span class="s-item-ctl"><input class="bf-field" type="number" min="0.1" max="1" step="0.1" value="0.4" id="gOffsetNum" /></span></div>						</div>
 					</div>
-					<div class="s-acc gb-section" data-section="webp">
-						<div class="s-acc-h">
-							<span class="s-acc-title">WHATSAPP・WEBP</span>
-							<span class="s-acc-actions"><label class="s-toggle"><span class="bf-switch"><input type="checkbox" data-cell="webp" /><span class="track"></span></span></label><span class="s-acc-caret" aria-hidden="true">▾</span></span>
-						</div>
-						<div class="s-acc-b">
-							<div class="s-item"><span class="s-item-lbl">MODE</span><span class="s-item-ctl"><span class="bf-seg" id="gWebpSeg"><button type="button" class="bf-seg-btn bf-on" data-v="lossless">Lossless</button><button type="button" class="bf-seg-btn" data-v="lossy">Lossy</button></span></span></div>
-							<div class="s-item"><span class="s-item-lbl">QUALITY</span><span class="s-item-ctl"><input class="bf-field" type="number" min="1" max="100" step="1" value="90" id="gWebpQ" /></span></div>
-							<div class="s-item"><span class="s-item-lbl">LOOP</span><span class="s-item-ctl"><input class="bf-field" type="number" min="0" max="99" step="1" value="0" id="gWebpLoops" /></span></div>						</div>
-					</div>
-					<div class="s-acc gb-section" data-section="imessage">
-						<div class="s-acc-h">
-							<span class="s-acc-title">IMESSAGE・APNG</span>
-							<span class="s-acc-actions"><label class="s-toggle"><span class="bf-switch"><input type="checkbox" data-cell="imessage" /><span class="track"></span></span></label><span class="s-acc-caret" aria-hidden="true">▾</span></span>
-						</div>
-						<div class="s-acc-b">
-							<div class="s-item"><span class="s-item-lbl">SIZE</span><span class="s-item-ctl"><span class="bf-seg" id="gImessageSizeSeg"><button type="button" class="bf-seg-btn" data-v="300">Small</button><button type="button" class="bf-seg-btn bf-on" data-v="408">Regular</button><button type="button" class="bf-seg-btn" data-v="618">Large</button></span></span></div>
-							<div class="s-item"><span class="s-item-lbl">LOOP</span><span class="s-item-ctl"><input class="bf-field" type="number" min="0" max="99" step="1" value="0" id="gImessageLoops" /></span></div>
-						</div>
-					</div>
 				</div>
 			</section>
 
@@ -1729,23 +1656,6 @@ input[type="range"] { min-height: 48px; height: 48px; padding: 0 16px; }
 			<section class="s-sec" data-ssec="tgs">
 				<div class="s-sec-h">TGS · PLATFORMS</div>
 				<div class="s-acc-list" id="tgsOutToggles">
-					<div class="s-acc gb-section" data-tgssection="discord">
-						<div class="s-acc-h">
-							<span class="s-acc-title">DISCORD・320APNG</span>
-							<span class="s-acc-actions"><label class="s-toggle"><span class="bf-switch"><input type="checkbox" data-tgscell="discord" /><span class="track"></span></span></label><span class="s-acc-caret" aria-hidden="true">▾</span></span>
-						</div>
-						<div class="s-acc-b">
-							<div class="s-item"><span class="s-item-lbl">SIZE</span><span class="s-item-ctl"><input class="bf-field" type="number" min="64" max="512" step="8" value="320" id="gtApng320Size" /></span></div>
-							<div class="s-item"><span class="s-item-lbl">LOOP</span><span class="s-item-ctl"><input class="bf-field" type="number" min="0" max="99" step="1" value="0" id="gtApng320Loops" /></span></div>						</div>
-					</div>
-					<div class="s-acc gb-section" data-tgssection="line">
-						<div class="s-acc-h">
-							<span class="s-acc-title">LINE・APNG 270</span>
-							<span class="s-acc-actions"><label class="s-toggle"><span class="bf-switch"><input type="checkbox" data-tgscell="line" /><span class="track"></span></span></label><span class="s-acc-caret" aria-hidden="true">▾</span></span>
-						</div>
-						<div class="s-acc-b">
-							<div class="s-item"><span class="s-item-lbl">LOOP</span><span class="s-item-ctl"><input class="bf-field" type="number" min="1" max="4" step="1" value="1" id="gtLineLoops" /></span></div>						</div>
-					</div>
 					<div class="s-acc gb-section" data-tgssection="apng">
 						<div class="s-acc-h">
 							<span class="s-acc-title">SIGNAL・512APNG</span>
@@ -1770,32 +1680,6 @@ input[type="range"] { min-height: 48px; height: 48px; padding: 0 16px; }
 						</div>
 						<div class="s-acc-b">
 							<div class="s-item"><span class="s-item-lbl">DEFAULT FRAME</span><span class="s-item-ctl"><span class="bf-seg" id="gtPadSeg"><button type="button" class="bf-seg-btn bf-on" data-v="first">First</button><button type="button" class="bf-seg-btn" data-v="mid">Middle</button><button type="button" class="bf-seg-btn" data-v="last">Last</button></span></span></div>						</div>
-					</div>
-					<div class="s-acc gb-section" data-tgssection="lottie">
-						<div class="s-acc-h">
-							<span class="s-acc-title">TELEGRAM・LOTTIE JSON</span>
-							<span class="s-acc-actions"><label class="s-toggle"><span class="bf-switch"><input type="checkbox" data-tgscell="lottie" /><span class="track"></span></span></label></span>
-						</div>
-					</div>
-					<div class="s-acc gb-section" data-tgssection="webp">
-						<div class="s-acc-h">
-							<span class="s-acc-title">WHATSAPP・WEBP</span>
-							<span class="s-acc-actions"><label class="s-toggle"><span class="bf-switch"><input type="checkbox" data-tgscell="webp" /><span class="track"></span></span></label><span class="s-acc-caret" aria-hidden="true">▾</span></span>
-						</div>
-						<div class="s-acc-b">
-							<div class="s-item"><span class="s-item-lbl">MODE</span><span class="s-item-ctl"><span class="bf-seg" id="gtWebpSeg"><button type="button" class="bf-seg-btn bf-on" data-v="lossless">Lossless</button><button type="button" class="bf-seg-btn" data-v="lossy">Lossy</button></span></span></div>
-							<div class="s-item"><span class="s-item-lbl">QUALITY</span><span class="s-item-ctl"><input class="bf-field" type="number" min="1" max="100" step="1" value="90" id="gtWebpQ" /></span></div>
-							<div class="s-item"><span class="s-item-lbl">LOOP</span><span class="s-item-ctl"><input class="bf-field" type="number" min="0" max="99" step="1" value="0" id="gtWebpLoops" /></span></div>						</div>
-					</div>
-					<div class="s-acc gb-section" data-tgssection="imessage">
-						<div class="s-acc-h">
-							<span class="s-acc-title">IMESSAGE・APNG</span>
-							<span class="s-acc-actions"><label class="s-toggle"><span class="bf-switch"><input type="checkbox" data-tgscell="imessage" /><span class="track"></span></span></label><span class="s-acc-caret" aria-hidden="true">▾</span></span>
-						</div>
-						<div class="s-acc-b">
-							<div class="s-item"><span class="s-item-lbl">SIZE</span><span class="s-item-ctl"><span class="bf-seg" id="gtImessageSizeSeg"><button type="button" class="bf-seg-btn" data-v="300">Small</button><button type="button" class="bf-seg-btn bf-on" data-v="408">Regular</button><button type="button" class="bf-seg-btn" data-v="618">Large</button></span></span></div>
-							<div class="s-item"><span class="s-item-lbl">LOOP</span><span class="s-item-ctl"><input class="bf-field" type="number" min="0" max="99" step="1" value="0" id="gtImessageLoops" /></span></div>
-						</div>
 					</div>
 				</div>
 			</section>
@@ -1852,8 +1736,8 @@ input[type="range"] { min-height: 48px; height: 48px; padding: 0 16px; }
 					<div class="info-card-body">
 						<ol class="steps">
 							<li>ADD — DROP TGS ANYWHERE OR CLICK ADD TGS. LOTTIE-WEB LOADS FROM CDN ON FIRST USE (NETWORK REQUIRED ONCE).</li>
-							<li>REVIEW — EACH FILE GETS A COLLAPSIBLE HEADER, THEN ANIMATED SOURCE PREVIEW + AUTO-BUILT OUTPUTS: SIGNAL・512APNG, DISCORD・320APNG, LINE・APNG 270, IMESSAGE・APNG, WEBP (WHATSAPP), PNG 512, PNG CROPPED.</li>
-							<li>TUNE — SETTINGS → TGS CONVERTER SETTINGS SETS THE DEFAULTS: LOOP COUNT, OUTPUT SIZE (DISCORD・320APNG; IMESSAGE・APNG SMALL / REGULAR / LARGE), QUALITY (WEBP), FRAME SELECTION (PNG). EACH PANEL THEN OVERRIDES PER FILE — AUTO-FIT, FPS AND MAX COLORS ON SIGNAL・512APNG, DISCORD・320APNG AND WEBP.</li>
+							<li>REVIEW — EACH FILE GETS A COLLAPSIBLE HEADER, THEN ANIMATED SOURCE PREVIEW + AUTO-BUILT OUTPUTS: SIGNAL・512APNG, PNG 512, PNG NO PADDING.</li>
+							<li>TUNE — SETTINGS → TGS CONVERTER SETTINGS SETS THE DEFAULTS: LOOP COUNT (APNG) AND FRAME SELECTION (PNG). EACH PANEL THEN OVERRIDES PER FILE — AUTO-FIT, FPS AND MAX COLORS ON SIGNAL・512APNG.</li>
 							<li>EXPORT — PER FORMAT IN EACH CELL, PER PANEL ZIP, OR EXPORT ALL TGS · ZIP.</li>
 						</ol>
 					</div>
@@ -1870,10 +1754,6 @@ input[type="range"] { min-height: 48px; height: 48px; padding: 0 16px; }
 							<tbody>
 								<tr><td><a href="https://core.telegram.org/animated_stickers" target="_blank" rel="noopener">TELEGRAM</a></td><td><span class="fmt">TGS (LOTTIE)</span></td><td>512 × 512</td><td>≤ 64 KB</td><td>VECTOR ANIMATION, BEST QUALITY. ALSO ACCEPTS WEBM VIDEO STICKERS. — USES “GIF → TGS” (PIXELART2TGS METHOD).</td></tr>
 								<tr><td><a href="https://support.signal.org/hc/en-us/articles/360031836512-Stickers" target="_blank" rel="noopener">SIGNAL</a></td><td><span class="fmt">APNG</span></td><td>512 × 512</td><td>≤ 300 KB</td><td>MAX 3 S. GIF NOT ACCEPTED. — USES “GIF → APNG” (APNGASM-STYLE DELTA).</td></tr>
-								<tr><td><a href="https://support.discord.com/hc/en-us/articles/4402687377815-Tips-for-Sticker-Creators-FAQ" target="_blank" rel="noopener">DISCORD</a></td><td><span class="fmt">APNG</span></td><td>320 × 320</td><td>≤ 512 KB</td><td>EACH STICKER NEEDS AN EMOJI TAG. — USES “APNG 320 · DISCORD”.</td></tr>
-								<tr><td><a href="https://github.com/WhatsApp/stickers/wiki/Animation" target="_blank" rel="noopener">WHATSAPP</a></td><td><span class="fmt">ANIMATED WEBP</span></td><td>512 × 512</td><td>≈ ≤ 100 KB</td><td>TRANSPARENT BACKGROUND. — USES “GIF → WEBP” (LOSSLESS VP8L).</td></tr>
-								<tr><td><a href="https://creator.line.me/en/guideline/animationsticker/" target="_blank" rel="noopener">LINE</a></td><td><span class="fmt">APNG</span></td><td>≤ 320 × 270</td><td>≤ 1 MB</td><td>5–20 FRAMES, 1–4 LOOPS, ≤ 4 S TOTAL. — USES DEDICATED “LINE・APNG 270” OUTPUT (270 × 270 CANVAS, APNG).</td></tr>
-								<tr><td><a href="https://developer.apple.com/design/human-interface-guidelines/imessage-apps-and-stickers" target="_blank" rel="noopener">IMESSAGE</a></td><td><span class="fmt">APNG</span></td><td>300 / 408 / 618 (@3×)</td><td>≤ 500 KB</td><td>PICK ONE SIZE — SMALL 300 / REGULAR 408 / LARGE 618; THE SYSTEM DOWNSCALES IT FOR SMALLER DENSITIES. SHIPPED IN AN XCODE STICKER PACK; ALSO ACCEPTS PNG, GIF. — DEDICATED “IMESSAGE・APNG” OUTPUT.</td></tr>
 							</tbody>
 						</table>
 					</div>
@@ -1883,19 +1763,19 @@ input[type="range"] { min-height: 48px; height: 48px; padding: 0 16px; }
 				<div class="info-card">
 					<div class="info-card-h"><span class="sec-h">WHAT HAPPENS TO MY PIXELS?</span></div>
 					<div class="info-card-body">
-						<p class="intro-lead">APNG — FULL-FRAME RECONSTRUCTION (GIF DISPOSAL METHODS RESOLVED, NO GHOSTING), TIMING PRESERVED, TRANSPARENT CENTERED CANVAS, PALETTE · DELTA · ADAPTIVE-FILTER COMPRESSION. DISCORD — SAME PIPELINE ON A 320 CANVAS; EACH STICKER NEEDS AN EMOJI TAG ON UPLOAD. PNG — PALETTE + ADAPTIVE FILTER, TRANSPARENT BACKGROUND. TGS — PIXELS AS VECTOR RECTS, ONE PRECOMP REUSED × 2 LAYERS. WEBP — LOSSLESS VP8L DELTA FRAMES + DUPLICATE-FRAME DEDUP (LOSSY VP8 OPTIONAL).</p>
+						<p class="intro-lead">APNG — FULL-FRAME RECONSTRUCTION (GIF DISPOSAL METHODS RESOLVED, NO GHOSTING), TIMING PRESERVED, TRANSPARENT CENTERED CANVAS, PALETTE · DELTA · ADAPTIVE-FILTER COMPRESSION. PNG — PALETTE + ADAPTIVE FILTER, TRANSPARENT BACKGROUND. TGS — PIXELS AS VECTOR RECTS, ONE PRECOMP REUSED × 2 LAYERS.</p>
 					</div>
 				</div>
 				<div class="info-card">
 					<div class="info-card-h"><span class="sec-h">HOW DOES THE TGS CONVERTER WORK?</span></div>
 					<div class="info-card-body">
-						<p class="intro-lead">LOTTIE-WEB RENDERS EACH FRAME TO AN OFF-SCREEN CANVAS AT TARGET SIZE. EVERY ENABLED OUTPUT IS BUILT AS SOON AS THE FILE LANDS, SO EXPORT IS A CACHE READ, AND EACH CELL SHOWS THE ENCODED SIZE — NOT THE SOURCE SIZE. FRAMES ARE ASSEMBLED INTO: APNG (DELTA + PALETTE), DISCORD・320APNG (CONFIGURABLE SIZE), WEBP (VP8/VP8L, LOSSY OR LOSSLESS), PNG (SINGLE FRAME — FIRST / LAST / MID / CUSTOM — WITH OR WITHOUT PADDING). SIGNAL・512APNG WARNS IF ANIMATION EXCEEDS 3 SECONDS.</p>
+						<p class="intro-lead">LOTTIE-WEB RENDERS EACH FRAME TO AN OFF-SCREEN CANVAS AT TARGET SIZE. EVERY ENABLED OUTPUT IS BUILT AS SOON AS THE FILE LANDS, SO EXPORT IS A CACHE READ, AND EACH CELL SHOWS THE ENCODED SIZE — NOT THE SOURCE SIZE. FRAMES ARE ASSEMBLED INTO: APNG (DELTA + PALETTE), PNG (SINGLE FRAME — FIRST / LAST / MID / CUSTOM — WITH OR WITHOUT PADDING). SIGNAL・512APNG WARNS IF ANIMATION EXCEEDS 3 SECONDS.</p>
 					</div>
 				</div>
 				<div class="info-card">
 					<div class="info-card-h"><span class="sec-h">WHAT HAPPENS IF MY OUTPUT IS TOO BIG?</span></div>
 					<div class="info-card-body">
-						<p class="intro-lead">WHEN AN OUTPUT EXCEEDS ITS PLATFORM BYTE LIMIT, THE FRAME RATE IS STEPPED DOWN FIRST (60 → 30 → 20 → 10 FPS), WHICH COSTS SMOOTHNESS BUT NOT A SINGLE PIXEL. ONLY IF THAT STILL DOES NOT FIT DOES THE PALETTE DROP (256 → 128 → 64 COLORS; FOR LOSSY WEBP, QUALITY DROPS INSTEAD). THE FIRST CANDIDATE AT OR UNDER THE LIMIT WINS. IF NOTHING FITS, THE SMALLEST IS KEPT AND THE CELL WARNS. TURN AUTO-FIT OFF TO SET FPS AND MAX COLORS BY HAND, PER FILE.</p>
+						<p class="intro-lead">WHEN AN OUTPUT EXCEEDS ITS PLATFORM BYTE LIMIT, THE FRAME RATE IS STEPPED DOWN FIRST (60 → 30 → 20 → 10 FPS), WHICH COSTS SMOOTHNESS BUT NOT A SINGLE PIXEL. ONLY IF THAT STILL DOES NOT FIT DOES THE PALETTE DROP (256 → 128 → 64 COLORS). THE FIRST CANDIDATE AT OR UNDER THE LIMIT WINS. IF NOTHING FITS, THE SMALLEST IS KEPT AND THE CELL WARNS. TURN AUTO-FIT OFF TO SET FPS AND MAX COLORS BY HAND, PER FILE.</p>
 					</div>
 				</div>
 				<div class="info-card">
@@ -1914,7 +1794,7 @@ input[type="range"] { min-height: 48px; height: 48px; padding: 0 16px; }
 			<div class="info-card">
 				<div class="info-card-h"><span class="sec-h">TOOLS &amp; ACKNOWLEDGEMENTS</span></div>
 				<div class="info-card-body">
-					<p class="intro-lead">BUILT ON THE METHODS OF <a href="https://github.com/sliva0/pixelart2tgs" target="_blank" rel="noopener">PIXELART2TGS</a> BY SLIVA0 (TGS) · <a href="https://github.com/apngasm/apngasm" target="_blank" rel="noopener">APNGASM</a> DELTA FRAMES (APNG) · <a href="https://github.com/shssoichiro/oxipng" target="_blank" rel="noopener">OXIPNG</a> ADAPTIVE FILTERING (PNG) · <a href="https://github.com/webmproject/libwebp" target="_blank" rel="noopener">LIBWEBP</a> LOSSLESS VP8L VIA THE BROWSER (WEBP) · <a href="https://airbnb.io/lottie/" target="_blank" rel="noopener">LOTTIE</a> FORMAT. TYPE — GOOGLE FONTS: FACULTY GLYPHIC / SOMETYPE MONO. UI — BATCHFRAME DESIGN SYSTEM. THANKS TO THE OPEN-SOURCE COMMUNITY FOR MAKING LOCAL, SERVERLESS TOOLS LIKE THIS POSSIBLE.</p>
+					<p class="intro-lead">BUILT ON THE METHODS OF <a href="https://github.com/sliva0/pixelart2tgs" target="_blank" rel="noopener">PIXELART2TGS</a> BY SLIVA0 (TGS) · <a href="https://github.com/apngasm/apngasm" target="_blank" rel="noopener">APNGASM</a> DELTA FRAMES (APNG) · <a href="https://github.com/shssoichiro/oxipng" target="_blank" rel="noopener">OXIPNG</a> ADAPTIVE FILTERING (PNG) · <a href="https://airbnb.io/lottie/" target="_blank" rel="noopener">LOTTIE</a> FORMAT. TYPE — GOOGLE FONTS: FACULTY GLYPHIC / SOMETYPE MONO. UI — BATCHFRAME DESIGN SYSTEM. THANKS TO THE OPEN-SOURCE COMMUNITY FOR MAKING LOCAL, SERVERLESS TOOLS LIKE THIS POSSIBLE.</p>
 				</div>
 			</div>
 		</div>
@@ -1957,10 +1837,9 @@ input[type="range"] { min-height: 48px; height: 48px; padding: 0 16px; }
 	<header class="masthead">
 		<div>
 			<div class="wordmark">StickerForge Studio<span class="dot">.</span></div>
-			<div class="mast-meta">GIF · TGS → STICKER · APNG · PNG · TGS · WEBP — PROCESSED LOCALLY · NO UPLOAD SERVER</div>
+			<div class="mast-meta">GIF · TGS → STICKER · APNG · PNG · TGS — PROCESSED LOCALLY · NO UPLOAD SERVER</div>
 		</div>
 		<div class="mast-actions">
-			<button type="button" class="bf-btn bf-btn--sm" id="toolboxBtn">Tool Box</button>
 			<button type="button" class="bf-btn bf-btn--sm" id="json2tgsBtn">JSON → TGS</button>
 			<div class="bf-seg" id="themeSeg" role="group" aria-label="theme">
 				<button type="button" class="bf-seg-btn bf-on" data-theme="light">Light</button>
@@ -2023,16 +1902,6 @@ input[type="range"] { min-height: 48px; height: 48px; padding: 0 16px; }
 
 <main id="tgsItems"></main>
 
-<!-- Tool Box Overlay -->
-<div id="toolboxModal">
-	<div class="modal-panel--toolbox">
-		<div class="modal-h">
-			<span class="modal-title">Tool Box<span class="dot">.</span></span>
-			<button type="button" class="bf-btn bf-btn--sm" id="toolboxClose">Close</button>
-		</div>
-		<main id="toolbox" class="toolgrid"></main>
-	</div>
-</div>
 
 <!-- JSON (Lottie) → TGS converter -->
 <div class="modal" id="json2tgsModal" role="dialog" aria-modal="true" aria-label="json to tgs converter">
@@ -2063,7 +1932,6 @@ input[type="range"] { min-height: 48px; height: 48px; padding: 0 16px; }
 			<a href="https://github.com/sliva0/pixelart2tgs" target="_blank" rel="noopener">PIXELART2TGS</a> ·
 			<a href="https://github.com/apngasm/apngasm" target="_blank" rel="noopener">APNGASM</a> ·
 			<a href="https://github.com/shssoichiro/oxipng" target="_blank" rel="noopener">OXIPNG</a> ·
-			<a href="https://github.com/webmproject/libwebp" target="_blank" rel="noopener">LIBWEBP</a> ·
 			<a href="https://airbnb.io/lottie/" target="_blank" rel="noopener">LOTTIE</a> ·
 			<a href="https://fonts.google.com" target="_blank" rel="noopener">GOOGLE FONTS</a>
 		</span>
@@ -2473,7 +2341,7 @@ input[type="range"] { min-height: 48px; height: 48px; padding: 0 16px; }
 	 *  changed region (fcTL sub-rectangle, dispose none, blend source). */
 	async function encodeApng(frames, w, h, loops, opts = {}) {
 		const pal = buildPalette(frames.map(f => f.rgba));
-		// pass 1: coalesce consecutive identical frames (mirrors WebP's dedup in buildWebp) —
+		// pass 1: coalesce consecutive identical frames —
 		// extend the previous emitted frame's delay instead of emitting a zero-diff dummy region.
 		const coalesce = opts.coalesce !== false;
 		const coalesced = [];
@@ -2510,64 +2378,6 @@ input[type="range"] { min-height: 48px; height: 48px; padding: 0 16px; }
 		return concatBytes(chunks);
 	}
 
-	/* ── ANIMATED WEBP MUXER ─────────────────────────���── */
-
-	/** Mux single-frame WebP files (e.g. from canvas.toBlob) into one animated
-	 *  WebP (RIFF: VP8X + ANIM + ANMF×n). frames: [{ bytes: Uint8Array, delayMs }] */
-	function muxAnimatedWebp(frames, w, h, loops) {
-		function chunksOf(bytes) {
-			const out = [];
-			let o = 12; // skip RIFF....WEBP
-			while (o + 8 <= bytes.length) {
-				const tag = String.fromCharCode(bytes[o], bytes[o + 1], bytes[o + 2], bytes[o + 3]);
-				const size = (bytes[o + 4] | bytes[o + 5] << 8 | bytes[o + 6] << 16 | bytes[o + 7] << 24) >>> 0;
-				out.push({ tag, data: bytes.subarray(o + 8, o + 8 + size) });
-				o += 8 + size + (size & 1);
-			}
-			return out;
-		}
-		function chunk(tag, data) {
-			const head = new Uint8Array(8);
-			for (let i = 0; i < 4; i++) head[i] = tag.charCodeAt(i);
-			new DataView(head.buffer).setUint32(4, data.length, true);
-			return data.length & 1 ? [head, data, new Uint8Array(1)] : [head, data];
-		}
-		function u24(arr, off, v) { arr[off] = v & 255; arr[off + 1] = (v >> 8) & 255; arr[off + 2] = (v >> 16) & 255; }
-		const parts = [];
-		const vp8x = new Uint8Array(10);
-		vp8x[0] = 0x12; // ALPHA | ANIMATION
-		u24(vp8x, 4, w - 1);
-		u24(vp8x, 7, h - 1);
-		parts.push(...chunk("VP8X", vp8x));
-		const anim = new Uint8Array(6); // bg transparent + 16-bit loop count (0 = forever)
-		anim[4] = (loops || 0) & 255;
-		anim[5] = ((loops || 0) >> 8) & 255;
-		parts.push(...chunk("ANIM", anim));
-		for (const f of frames) {
-			const inner = [];
-			for (const c of chunksOf(f.bytes)) {
-				if (c.tag === "ALPH" || c.tag === "VP8 " || c.tag === "VP8L") inner.push(...chunk(c.tag, c.data));
-			}
-			const fx = f.x || 0, fy = f.y || 0, fw = f.w || w, fh = f.h || h;
-			const head = new Uint8Array(16);
-			u24(head, 0, fx / 2); // ANMF x/y are stored in 2-px units (must be even)
-			u24(head, 3, fy / 2);
-			u24(head, 6, fw - 1);
-			u24(head, 9, fh - 1);
-			u24(head, 12, Math.max(1, Math.round(f.delayMs)));
-			head[15] = 0x02; // no blend (frame replaces canvas), dispose: none
-			parts.push(...chunk("ANMF", concatBytes([head, ...inner].map(p => p instanceof Uint8Array ? p : new Uint8Array(p)))));
-		}
-		let total = 4;
-		for (const p of parts) total += p.length;
-		const riff = new Uint8Array(8 + total);
-		riff.set([0x52, 0x49, 0x46, 0x46], 0);
-		new DataView(riff.buffer).setUint32(4, total, true);
-		riff.set([0x57, 0x45, 0x42, 0x50], 8);
-		let o = 12;
-		for (const p of parts) { riff.set(p, o); o += p.length; }
-		return riff;
-	}
 
 	/* ── PIXEL → RECTANGLES ──────────────────────────────────── */
 
@@ -2807,7 +2617,6 @@ input[type="range"] { min-height: 48px; height: 48px; padding: 0 16px; }
 		cropRgba,
 		encodePng,
 		encodeApng,
-		muxAnimatedWebp,
 		diffBox,
 		crc32,
 		frameRects,
@@ -2830,8 +2639,6 @@ input[type="range"] { min-height: 48px; height: 48px; padding: 0 16px; }
 	const C = window.PixelCore;
 	const CS = C.CANVAS_SIZE; // 512
 	const LIMIT = 64 * 1024;
-	const quantizeFrames = C.quantizeFrames;
-	const fit3sDelays = C.fit3sDelays;
 
 	const el = {
 		items: document.getElementById("items"),
@@ -2853,39 +2660,25 @@ input[type="range"] { min-height: 48px; height: 48px; padding: 0 16px; }
 		fpsMode: "auto", fps: 30,
 		offsetEnabled: true, offsetPx: 0.4,
 		apngLoops: 0, apngMaxColors: 256, fit3s: false, apngAutoFit: true,
-		dcLoops: 0, dcMaxColors: 256, dcAutoFit: true,
-			/* per-output scale defaults derived from 512APNG's 12× by canvas ratio, floored:
-			   320APNG floor(12·320/512)=7, LINE floor(12·270/512)=6; each capped to maxFitScale. */
-		dcScaleMode: "manual", dcManual: 7,
-		lineScaleMode: "manual", lineManual: 6,
-		webpLossless: true, webpQuality: 90, webpLoops: 0, webpAutoFit: true,
-		imessageLoops: 0, imessageSize: 408,
 		frameTag: false, frameTagPos: "suffix", jobPanelsExpanded: false,
-		cells: { apng: true, discord: false, frame: true, pad: true, tgs: true, lottie: false, webp: false, line: false, imessage: false },
-		tgsCells: { apng: true, discord: false, webp: false, frame: true, pad: true, line: false, lottie: false, imessage: false },
+		cells: { apng: true, frame: true, pad: true, tgs: true },
+		tgsCells: { apng: true, frame: true, pad: true },
 		/* autoFit: shrink until under the format's byte budget (fps ladder, then colours).
 		   fps: null = the lottie's native rate. Both are per-file overridable in the panel. */
 		tgsSettings: {
-			apng512: { loops: 0, folder: '512APNG', autoFit: true, fps: null, maxColors: 256 },
-			discord: { size: 320, loops: 0, folder: '320APNG', autoFit: true, fps: null, maxColors: 256 },
-			webp: { lossless: true, quality: 90, loops: 0, folder: 'WEBP', autoFit: true, fps: null, maxColors: 256 },
+			apng512: { loops: 0, folder: 'APNG', autoFit: true, fps: null, maxColors: 256 },
 			frame: { mode: 'first', num: 1, folder: '512PNG' },
 			pad: { mode: 'first', folder: '512PNGNOPADDING' },
-			line: { loops: 1, folder: 'LINE', autoFit: true, fps: null, maxColors: 256 },
-			lottie: { folder: 'LOTTIE' },
-			imessage: { loops: 0, size: 408, folder: 'IMESSAGE' },
 		},
 	};
-	/* Product scope — the only outputs the app currently offers. Every other format's
-	   encoder is still in the file but is never scheduled, shown, persisted as on, or
-	   exported: _enforceFormatScope() pins its cell flag to false wherever G.cells /
-	   G.tgsCells can change (defaults, localStorage load, settings import, reset, toggles).
-	   To bring a format back, add its key here (and un-hide its Settings section). */
+	/* The app's outputs. Older saved settings / exported settings files may still carry
+	   keys for formats that were removed (Discord, LINE, WebP, iMessage, Lottie JSON);
+	   _enforceFormatScope() drops them wherever G.cells / G.tgsCells are loaded. */
 	const GIF_FORMATS = ['tgs', 'apng', 'frame', 'pad'];
 	const TGS_FORMATS = ['apng', 'frame', 'pad'];
 	function _enforceFormatScope() {
-		for (const k of Object.keys(G.cells)) if (!GIF_FORMATS.includes(k)) G.cells[k] = false;
-		for (const k of Object.keys(G.tgsCells)) if (!TGS_FORMATS.includes(k)) G.tgsCells[k] = false;
+		for (const k of Object.keys(G.cells)) if (!GIF_FORMATS.includes(k)) delete G.cells[k];
+		for (const k of Object.keys(G.tgsCells)) if (!TGS_FORMATS.includes(k)) delete G.tgsCells[k];
 	}
 	let viewMode = "convert";
 
@@ -2981,42 +2774,25 @@ input[type="range"] { min-height: 48px; height: 48px; padding: 0 16px; }
 			: C.effectiveScale(it.gif.width, it.gif.height, s.manualScale);
 	}
 
-	function dcScale(it) {
-		/* discord canvas is 320 — default manual 7×, capped to the integer that fits */
-		const fit = C.maxFitScale(it.gif.width, it.gif.height, 320);
-		const s = it.settings;
-		return Math.min(s.dcScaleMode === "manual" ? s.dcManual : effScale(it), fit);
-	}
 
-	function lineScale(it) {
-		/* LINE canvas is 270×270 — default manual 6×, capped to the integer that fits */
-		const fit = C.maxFitScale(it.gif.width, it.gif.height, 270);
-		const s = it.settings;
-		return Math.min(s.lineScaleMode === "manual" ? s.lineManual : effScale(it), fit);
-	}
 
 	/* zip folder presets — unified in Settings, editable per cell */
 	const FOLDER_PRESETS = {
-		platform: { apng: "SIGNAL", discord: "DISCORD", frame: "512PNG", pad: "512PNGNOPADDING", tgs: "TELEGRAM", lottie: "LOTTIE", webp: "WEBP", line: "LINE", imessage: "IMESSAGE" },
-		format: { apng: "512APNG", discord: "320APNG", frame: "512PNG", pad: "512PNGNOPADDING", tgs: "TGS", lottie: "LOTTIE", webp: "WEBP", line: "LINE", imessage: "IMESSAGE" },
+		format: { apng: "APNG", frame: "512PNG", pad: "512PNGNOPADDING", tgs: "TGS" },
 	};
-	const FOLDER_KEYS = ["apng", "discord", "frame", "pad", "tgs", "lottie", "webp", "line", "imessage"];
+	FOLDER_PRESETS.platform = FOLDER_PRESETS.format; // platform-named folders (SIGNAL/TELEGRAM) retired: exports use format folders
+	const FOLDER_KEYS = ["apng", "frame", "pad", "tgs"];
 	/* one custom folder name per platform/format now drives both converters — GIF's own key names differ slightly from G.tgsSettings' */
-	const FOLDER_KEY_TO_TGS = { apng: "apng512", discord: "discord", frame: "frame", pad: "pad", lottie: "lottie", webp: "webp", line: "line", imessage: "imessage" };
-	G.folderMode = "platform";
-	G.folderNames = { ...FOLDER_PRESETS.platform };
+	const FOLDER_KEY_TO_TGS = { apng: "apng512", frame: "frame", pad: "pad" };
+	G.folderMode = "format";
+	G.folderNames = { ...FOLDER_PRESETS.format };
 
 	function applyTgsFolderPreset(mode) {
 		const preset = FOLDER_PRESETS[mode] || FOLDER_PRESETS.platform;
 		if (!G.tgsSettings) return;
 		G.tgsSettings.apng512.folder = preset.apng;
-		G.tgsSettings.discord.folder = preset.discord;
-		G.tgsSettings.webp.folder = preset.webp;
 		G.tgsSettings.frame.folder = preset.frame;
 		G.tgsSettings.pad.folder = preset.pad;
-		G.tgsSettings.line.folder = preset.line;
-		G.tgsSettings.lottie.folder = preset.lottie;
-		G.tgsSettings.imessage.folder = preset.imessage;
 		if (typeof syncTgsSettingsUI === "function") syncTgsSettingsUI();
 	}
 	function folderOf(it, key) {
@@ -3025,19 +2801,15 @@ input[type="range"] { min-height: 48px; height: 48px; padding: 0 16px; }
 	}
 	/* v7 — exports keep the original filename; optional frameN tag for single-frame pngs */
 	/* Static PNG filename (512PNG / 512PNGNOPADDING). Always distinct from the APNG
-	   (which is also .png): `_frame`, plus `_nopadding` for the cropped one. FRAME TAG
+	   (which is also .png) and from each other only by folder. FRAME TAG
 	   adds the 1-based frame number shown in the UI (matching the TGS side's `_frame{n}`). */
 	function tagged(it, ext, noPad) {
-		const np = noPad ? '_nopadding' : '';
-		if (!G.frameTag) return `${it.base}_frame${np}.${ext}`;
+		const np = ''; // no suffix: 512PNG / 512PNGNOPADDING are told apart by folder
+		if (!G.frameTag) return `${it.base}${np}.${ext}`;
 		const t = `frame${it.settings.frameIndex + 1}`;
 		return G.frameTagPos === "prefix" ? `${t}_${it.base}${np}.${ext}` : `${it.base}_${t}${np}.${ext}`;
 	}
-	/* discord 320 canvas outline, in 512-preview coordinates */
-	const DC_BOX = { x: (CS - 320) / 2, y: (CS - 320) / 2, w: 320, h: 320 };
-	/* LINE・APNG 270 canvas outline, in 512-preview coordinates */
-	const LINE_BOX = { x: (CS - 270) / 2, y: (CS - 270) / 2, w: 270, h: 270 };
-	const HEADER_PROGRESS_KEYS = ['apng', 'discord', 'line', 'webp', 'frame', 'pad', 'tgs', 'lottie', 'imessage'];
+	const HEADER_PROGRESS_KEYS = ['apng', 'frame', 'pad', 'tgs'];
 
 	function cacheKey(it) {
 		const s = it.settings;
@@ -3267,14 +3039,13 @@ input[type="range"] { min-height: 48px; height: 48px; padding: 0 16px; }
 			const srcCell = cells[0];
 			srcCell.classList.add('ws-src');
 			const rest = cells.slice(1);
-			const WS_ORDER = ['apng', 'discord', 'line', 'imessage', 'tgs', 'lottie', 'webp', 'frame', 'pad'];
+			const WS_ORDER = ['apng', 'tgs', 'frame', 'pad'];
 			const inScope = scope === 'tgs' ? TGS_FORMATS : GIF_FORMATS;
-			rest.filter(c => c.hasAttribute('data-cell') && !inScope.includes(c.dataset.cell)).forEach(c => c.classList.add('out-of-scope'));
 			const fmtCells = rest.filter(c => c.hasAttribute('data-cell') && inScope.includes(c.dataset.cell)).sort((a, b) => WS_ORDER.indexOf(a.dataset.cell) - WS_ORDER.indexOf(b.dataset.cell));
 			const plainCells = rest.filter(c => !c.hasAttribute('data-cell'));
 			const titleOf = cell => { const sp = cell.querySelector('.cell-h span'); return (sp ? sp.textContent : '').trim(); };
-			const SHORT = { discord: 'DISCORD', line: 'LINE', apng: 'SIGNAL', imessage: 'IMESSAGE', tgs: 'TELEGRAM', lottie: 'TELEGRAM', webp: 'WHATSAPP', frame: 'STATIC 512', pad: 'NO PADDING' };
-			const FMTGRP = { discord: 'APNG', line: 'APNG', apng: 'APNG', imessage: 'APNG', tgs: 'LOTTIE / TGS', lottie: 'LOTTIE / TGS', webp: 'WEBP', frame: 'PNG', pad: 'PNG / CROP' };
+			const SHORT = { apng: 'SIGNAL', tgs: 'TELEGRAM', frame: 'STATIC 512', pad: 'NO PADDING' };
+			const FMTGRP = { apng: 'APNG', tgs: 'LOTTIE / TGS', frame: 'PNG', pad: 'PNG / CROP' };
 			const mkGrp = label => { const g = document.createElement('div'); g.className = 'grp'; g.textContent = label; return g; };
 			const mkKv = (label, value) => {
 				const kv = document.createElement('div'); kv.className = 'kv';
@@ -3403,7 +3174,7 @@ input[type="range"] { min-height: 48px; height: 48px; padding: 0 16px; }
 					fdRows.forEach(r => insp.appendChild(r)); // keep each row's own label — more than one export folder here
 				}
 				else {
-					const outputFolders = { apng: '512APNG/', discord: '320APNG/', line: 'LINE/', tgs: 'TGS/', lottie: 'LOTTIE/', webp: 'WEBP/', frame: '512PNG/', pad: '512PNGNOPADDING/' };
+					const outputFolders = { apng: 'APNG/', tgs: 'TGS/', frame: '512PNG/', pad: '512PNGNOPADDING/' };
 					insp.appendChild(mkKv('EXPORT FOLDER', outputFolders[key] || '\u2014'));
 				}
 				const spring = document.createElement('div'); spring.className = 'ws-spring';
@@ -3562,17 +3333,14 @@ input[type="range"] { min-height: 48px; height: 48px; padding: 0 16px; }
 				s.title = made.title;
 				s.grp = null;
 			}
-			const WSANIM = ['discord', 'line', 'apng', 'imessage', 'tgs', 'lottie', 'webp'];
-			const WSPLAT = { discord: /DISCORD/i, line: /\bLINE\b/i, apng: /SIGNAL/i, imessage: /IMESSAGE/i, tgs: /TELEGRAM|TGS|LOTTIE/i, lottie: /TELEGRAM|TGS|LOTTIE/i, webp: /WHATSAPP|WEBP/i, frame: /PNG/i, pad: /CROP|PAD/i };
-			const WSANYPLAT = /DISCORD|LINE|SIGNAL|IMESSAGE|TELEGRAM|WHATSAPP|WEBP|TGS|LOTTIE/i;
+			const WSANIM = ['apng', 'tgs'];
 			function routeShared(key) {
 				for (const s of SECDOM) {
 					let ks = null;
-					if (/^APNG/.test(s.label)) ks = ['discord', 'line', 'apng', 'imessage'];
+					if (/^APNG/.test(s.label)) ks = ['apng'];
 					else if (/^PNG FRAME/.test(s.label)) ks = ['frame', 'pad'];
-					else if (/^WEBP/.test(s.label)) ks = ['webp'];
-					else if (/^(TGS|LOTTIE)/.test(s.label)) ks = ['tgs', 'lottie'];
-					else if (/^ADVANCED/.test(s.label)) ks = ['tgs', 'lottie'];
+					else if (/^(TGS|LOTTIE)/.test(s.label)) ks = ['tgs'];
+					else if (/^ADVANCED/.test(s.label)) ks = ['tgs'];
 					else if (scope === 'gif' && /^(FRAME|ANIMATION)/.test(s.label)) ks = WSANIM;
 					const secShow = !ks || ks.indexOf(key) !== -1;
 					const sd = secShow ? '' : 'none';
@@ -3582,7 +3350,7 @@ input[type="range"] { min-height: 48px; height: 48px; padding: 0 16px; }
 					for (const n of s.items) {
 						let d = sd;
 						if (isFolders) d = 'none';
-						if (n.matches && n.matches('details[data-r="tgsOptDetails"]')) d = (key === 'tgs' || key === 'lottie') ? '' : 'none';
+						if (n.matches && n.matches('details[data-r="tgsOptDetails"]')) d = key === 'tgs' ? '' : 'none';
 						if (n.style.display !== d) n.style.display = d;
 					}
 				}
@@ -3600,10 +3368,6 @@ input[type="range"] { min-height: 48px; height: 48px; padding: 0 16px; }
 						const entryKey = entry.cell.getAttribute('data-cell') || '';
 						if (scope === 'gif' && (entryKey === 'frame' || entryKey === 'pad')) fileWrap.remove();
 						else w.fileSlot.appendChild(fileWrap);
-						if (entryKey === 'webp') {
-							const webpGrp = Array.from(w.insp.children).find(n => n.classList && n.classList.contains('grp') && n.textContent.trim() === 'WEBP');
-							if (webpGrp) w.insp.insertBefore(w.fileSlot, webpGrp);
-						}
 					}
 				}
 				routeShared(entry.cell.getAttribute('data-cell') || '');
@@ -3642,19 +3406,10 @@ input[type="range"] { min-height: 48px; height: 48px; padding: 0 16px; }
 							.map(k => { const v = k.querySelector('.v'); return v ? v.textContent.trim() : ''; })
 							.filter(Boolean)
 							.join(' \u00b7 ');
-						const outNode = w.main.querySelector('[data-r="webpOut"]');
-						const sizeNode = w.main.querySelector('[data-r="webpSize"]');
-						const headMeta = e.cell.getAttribute('data-cell') === 'webp'
-							? ['STATUS ' + (state || 'IDLE'), 'OUTPUT SIZE ' + (outNode ? outNode.textContent : '\u2014'), 'EST. FILE SIZE ' + (sizeNode ? sizeNode.textContent : '\u2014')].join(' \u00b7 ')
-							: [state, meta].filter(Boolean).join(' \u00b7 ');
+						const headMeta = [state, meta].filter(Boolean).join(' \u00b7 ');
 						if (w.pvhM.textContent !== headMeta) w.pvhM.textContent = headMeta;
 						let stTxt = 'STATUS: ' + (state || 'IDLE');
 						stTxt += ' \u00b7 PROGRESS: ' + (p || (st === 'built' ? '100%' : '0%'));
-						if (e.cell.getAttribute('data-cell') === 'webp') {
-							const sl = host.querySelector('[data-r="frameSlider"]');
-							const total = it && it.gif && it.gif.frames ? it.gif.frames.length : 0;
-							stTxt += ' \u00b7 FRAME: ' + String((sl ? +sl.value : 0) + 1).padStart(2, '0') + ' / ' + String(total).padStart(2, '0');
-						}
 						if (w.stbT.textContent !== stTxt) w.stbT.textContent = stTxt;
 						if (!p) p = st === 'built' ? '100%' : '0%';
 						if (w.stbFill.style.width !== p) w.stbFill.style.width = p;
@@ -3709,54 +3464,9 @@ input[type="range"] { min-height: 48px; height: 48px; padding: 0 16px; }
 		</div>
 	</div>
 
-	<div class="cell" data-cell="discord"><div class="cell-h"><span>DISCORD・APNG 320</span><span class="no">02</span></div>
-		<div class="cell-b">
-			<canvas class="pv" width="${CS}" height="${CS}" data-r="dcCv"></canvas>
-			<div class="kv"><span>OUTPUT</span><span class="v" data-r="dcOut"></span></div>
-			<div class="kv"><span>CANVAS</span><span class="v">320 × 320 PX</span></div>
-			<div class="kv"><span>EFFECTIVE</span><span class="v" data-r="dcScale"></span></div>
-			<div class="row"><span>SCALE</span><div class="row-b">
-				<span class="bf-seg" data-r="dcSeg">
-					<button type="button" class="bf-seg-btn" data-v="fit">Fit</button>
-					<button type="button" class="bf-seg-btn" data-v="manual">Manual</button>
-				</span>
-				<input class="bf-field" type="number" min="1" max="64" step="1" data-r="dcNum" aria-label="discord manual scale" />
-				</div>
-			</div>
-			<div class="kv"><span>TARGET</span><span class="v">DISCORD · ≤ 512 KB</span></div>
-			<div class="kv"><span>APNG SIZE</span><span class="v" data-r="dcSize">…</span></div>
-			${switchRow("AUTO FIT ≤ 512 KB", "dcAutoFit")}
-			<div class="warn" data-r="dcWarn">OVER 512 KB — DISCORD MAY REJECT · REDUCE SCALE · REDUCE FRAME · SKIP FRAME</div>
-			<div class="spacer"></div>
-			<div class="row"><span>FOLDER · ZIP</span><input class="bf-field fd" type="text" data-r="fdDiscord" aria-label="zip folder for discord apng" /></div>
-			<button type="button" class="bf-btn bf-btn--accent bf-btn--block" data-r="expDc">Export APNG 320</button>
-		</div>
-	</div>
 
-	<div class="cell" data-cell="line"><div class="cell-h"><span>LINE・APNG 270</span><span class="no">03</span></div>
-		<div class="cell-b">
-			<canvas class="pv" width="${CS}" height="${CS}" data-r="lineCv"></canvas>
-			<div class="kv"><span>OUTPUT</span><span class="v" data-r="lineOut"></span></div>
-			<div class="kv"><span>CANVAS</span><span class="v">270 × 270 PX</span></div>
-			<div class="kv"><span>EFFECTIVE</span><span class="v" data-r="lineScale"></span></div>
-			<div class="row"><span>SCALE</span><div class="row-b">
-				<span class="bf-seg" data-r="lineSeg">
-					<button type="button" class="bf-seg-btn" data-v="fit">Fit</button>
-					<button type="button" class="bf-seg-btn" data-v="manual">Manual</button>
-				</span>
-				<input class="bf-field" type="number" min="1" max="64" step="1" data-r="lineNum" aria-label="line manual scale" />
-				</div>
-			</div>
-			<div class="kv"><span>TARGET</span><span class="v">LINE · ≤ 1 MB</span></div>
-			<div class="kv"><span>APNG SIZE</span><span class="v" data-r="lineSize">…</span></div>
-			<div class="warn" data-r="lineWarn">OVER 1 MB — LINE MAY REJECT · REDUCE SCALE · REDUCE FRAME · SKIP FRAME</div>
-			<div class="spacer"></div>
-			<div class="row"><span>FOLDER · ZIP</span><input class="bf-field fd" type="text" data-r="fdLine" aria-label="zip folder for line apng" /></div>
-			<button type="button" class="bf-btn bf-btn--accent bf-btn--block" data-r="expLine">Export APNG 270</button>
-		</div>
-	</div>
 
-	<div class="cell" data-cell="apng"><div class="cell-h"><span>SIGNAL・APNG 512</span><span class="no">04</span></div>
+	<div class="cell" data-cell="apng"><div class="cell-h"><span>SIGNAL・APNG 512</span><span class="no">02</span></div>
 		<div class="cell-b">
 			<canvas class="pv" width="${CS}" height="${CS}" data-r="apngCv"></canvas>
 			<div class="kv"><span>OUTPUT</span><span class="v" data-r="apngOut"></span></div>
@@ -3783,7 +3493,7 @@ input[type="range"] { min-height: 48px; height: 48px; padding: 0 16px; }
 		</div>
 	</div>
 
-	<div class="cell" data-cell="tgs"><div class="cell-h"><span>TELEGRAM・TGS</span><span class="no">05</span></div>
+	<div class="cell" data-cell="tgs"><div class="cell-h"><span>TELEGRAM・TGS</span><span class="no">03</span></div>
 		<div class="cell-b">
 			<canvas class="pv" width="${CS}" height="${CS}" data-r="tgsCv"></canvas>
 			<div class="kv"><span>JSON SIZE</span><span class="v" data-r="tgsJson">…</span></div>
@@ -3796,57 +3506,12 @@ input[type="range"] { min-height: 48px; height: 48px; padding: 0 16px; }
 			<div class="warn" data-r="tgsWarn">OVER 64 KB — REDUCE SCALE · REDUCE FRAME · RECTANGLE MERGE · REMOVE DUPLICATE FRAME · FLOAT PRECISION · MERGE SAME COLOR PIXELS</div>
 			<div class="spacer"></div>
 			<div class="row"><span>FOLDER · TGS</span><input class="bf-field fd" type="text" data-r="fdTgs" aria-label="zip folder for tgs" /></div>
-			<div class="row" data-r="lottieRow"><span>FOLDER · LOTTIE</span><input class="bf-field fd" type="text" data-r="fdLottie" aria-label="zip folder for lottie json" /></div>
 			<button type="button" class="bf-btn bf-btn--accent bf-btn--block" data-r="expTgs">Export TGS</button>
-			<button type="button" class="bf-btn bf-btn--block" data-r="expJson">Export Lottie JSON</button>
 		</div>
 	</div>
 
-	<div class="cell" data-cell="webp"><div class="cell-h"><span>WHATSAPP・WEBP</span><span class="no">06</span></div>
-		<div class="cell-b">
-			<canvas class="pv" width="${CS}" height="${CS}" data-r="webpCv"></canvas>
-			<div class="kv"><span>CANVAS</span><span class="v">512 × 512 PX</span></div>
-			<div class="kv"><span>CONTENT</span><span class="v" data-r="webpOut"></span></div>
-			<div class="kv"><span>FRAMES</span><span class="v" data-r="webpFrames"></span></div>
-			<div class="kv"><span>FPS</span><span class="v" data-r="webpFps"></span></div>
-			<div class="kv"><span>DURATION</span><span class="v" data-r="webpDuration"></span></div>
-			<div class="kv"><span>FORMAT</span><span class="v">WEBP</span></div>
-			<div class="kv"><span>MODE</span><span class="v" data-r="webpMode"></span></div>
-			<div class="kv"><span>ESTIMATED SIZE</span><span class="v" data-r="webpSize">…</span></div>
-			<div class="kv"><span>LIMIT</span><span class="v">100 KB</span></div>
-			<div class="grp">SIZE</div>
-			<div class="kv"><span>CANVAS</span><span class="v">512 × 512</span></div>
-			<div class="row"><span>SCALE MODE</span><span class="bf-seg" data-r="webpScaleSeg"><button type="button" class="bf-seg-btn" data-v="auto">Auto</button><button type="button" class="bf-seg-btn" data-v="manual">Manual</button></span></div>
-			<div class="row"><span>SCALE VALUE</span><input class="bf-field" type="number" min="1" max="64" step="1" data-r="webpScaleNum" aria-label="webp scale value" /></div>
-			${switchRow("AUTO FIT ≤ 100 KB", "webpAutoFit")}
-			<div class="grp">WEBP</div>
-			<div class="row"><span>MODE</span><div class="row-b">
-				<span class="bf-seg" data-r="webpSeg">
-					<button type="button" class="bf-seg-btn" data-v="lossless">Lossless</button>
-					<button type="button" class="bf-seg-btn" data-v="lossy">Lossy</button>
-				</span>
-				</div>
-			</div>
-			<div class="row" data-r="webpQualityRow"><span>QUALITY</span><input class="bf-field" type="number" min="1" max="100" step="1" data-r="webpQNum" aria-label="webp lossy quality" /></div>
-			<div class="row"><span>METHOD</span><input class="bf-field" type="number" min="0" max="6" step="1" value="4" aria-label="webp method" /></div>
-			<div class="row"><span>ALPHA QUALITY</span><input class="bf-field" type="number" min="0" max="100" step="1" value="100" aria-label="webp alpha quality" /></div>
-			<div class="row"><span>MAX COLORS</span><input class="bf-field" type="number" min="2" max="256" step="1" value="256" aria-label="webp max colors" /></div>
-			<div class="row"><span>DITHERING</span><input class="bf-field" type="number" min="0" max="100" step="1" value="0" aria-label="webp dithering" /></div>
-			<div class="row"><span>LOOP · 0 = ∞</span><input class="bf-field" type="number" min="0" max="99" step="1" data-r="webpLoopsNum" aria-label="webp loop count" /></div>
-			<div class="warn" data-r="webpWarn">OVER ~100 KB — WHATSAPP MAY REJECT · REDUCE SCALE · REDUCE FRAME · SKIP FRAME</div>
-			<div class="spacer"></div>
-			<div class="grp">FILE</div>
-			<div class="row"><span>OUTPUT FOLDER</span><input class="bf-field fd" type="text" data-r="fdWebp" aria-label="zip folder for webp" /></div>
-			<div class="row"><span>FILENAME</span><input class="bf-field" type="text" value="${esc(it.base)}" aria-label="webp filename" /></div>
-			${switchRow("FRAME TAG", "webpFrameTag")}
-			<div class="row"><span>PREFIX / SUFFIX</span><span class="bf-seg"><button type="button" class="bf-seg-btn" data-v="prefix">Prefix</button><button type="button" class="bf-seg-btn bf-on" data-v="suffix">Suffix</button></span></div>
-			<div class="row"><span>CONFLICT HANDLING</span><select class="bf-field" aria-label="webp conflict handling"><option>RENAME</option><option>REPLACE</option><option>SKIP</option></select></div>
-			<details class="bf-details"><summary>ADVANCED</summary><div class="dbody"></div></details>
-			<button type="button" class="bf-btn bf-btn--accent bf-btn--block" data-r="expWebp">Export WhatsApp · WEBP</button>
-		</div>
-	</div>
 
-	<div class="cell" data-cell="frame"><div class="cell-h"><span>STATIC · PNG 512</span><span class="no">07</span></div>
+	<div class="cell" data-cell="frame"><div class="cell-h"><span>STATIC · PNG 512</span><span class="no">04</span></div>
 		<div class="cell-b">
 			<canvas class="pv" width="${CS}" height="${CS}" data-r="frameCv"></canvas>
 			<div class="kv"><span>FRAME</span><span class="v" data-r="frameLbl"></span></div>
@@ -3858,7 +3523,7 @@ input[type="range"] { min-height: 48px; height: 48px; padding: 0 16px; }
 		</div>
 	</div>
 
-	<div class="cell" data-cell="pad"><div class="cell-h"><span>STATIC · PNG CROPPED</span><span class="no">08</span></div>
+	<div class="cell" data-cell="pad"><div class="cell-h"><span>STATIC · PNG CROPPED</span><span class="no">05</span></div>
 		<div class="cell-b">
 			<canvas class="pv" width="${CS}" height="${CS}" data-r="padCv"></canvas>
 			<div class="kv"><span>SOURCE</span><span class="v" data-r="padSrc"></span></div>
@@ -3872,27 +3537,8 @@ input[type="range"] { min-height: 48px; height: 48px; padding: 0 16px; }
 		</div>
 	</div>
 
-	<div class="cell" data-cell="imessage"><div class="cell-h"><span>IMESSAGE・APNG</span><span class="no">09</span></div>
-		<div class="cell-b">
-			<canvas class="pv" width="${CS}" height="${CS}" data-r="imCv"></canvas>
-			<div class="kv"><span>TARGET</span><span class="v">≤ 500 KB / FILE</span></div>
-			<div class="row"><span>SIZE</span><div class="row-b">
-				<span class="bf-seg" data-r="imSizeSeg">
-					<button type="button" class="bf-seg-btn" data-v="300">Small</button>
-					<button type="button" class="bf-seg-btn" data-v="408">Regular</button>
-					<button type="button" class="bf-seg-btn" data-v="618">Large</button>
-				</span>
-				</div></div>
-			<div class="kv"><span>OUTPUT SIZE</span><span class="v" data-r="imSize">…</span></div>
-			<div class="row"><span>LOOP · 0 = ∞</span><input class="bf-field" type="number" min="0" max="99" step="1" data-r="imLoopsNum" aria-label="imessage loop count" /></div>
-			<div class="warn" data-r="imWarn">OVER 500 KB — XCODE MAY REJECT · REDUCE FRAME · SKIP FRAME</div>
-			<div class="spacer"></div>
-			<div class="row"><span>FOLDER · ZIP</span><input class="bf-field fd" type="text" data-r="fdImessage" aria-label="zip folder for imessage apng" /></div>
-			<button type="button" class="bf-btn bf-btn--accent bf-btn--block" data-r="expImessage">Export APNG</button>
-		</div>
-	</div>
 
-	<div class="cell"><div class="cell-h"><span>SETTING</span><span class="no">10</span></div>
+	<div class="cell"><div class="cell-h"><span>SETTING</span><span class="no">06</span></div>
 		<div class="cell-b">
 			<div class="grp">FRAME</div>
 			<div class="row"><span>FPS</span><div class="row-b">
@@ -3952,39 +3598,8 @@ input[type="range"] { min-height: 48px; height: 48px; padding: 0 16px; }
 		r.scaleFx.textContent = (s.scaleMode === "manual" && sc !== s.manualScale)
 			? `${s.manualScale}× → ${sc}× (AUTO FIT)` : `${wanted}${s.scaleMode === "auto" ? " · " + sc + "×" : ""}`;
 		r.apngOut.textContent = `${w * sc} × ${h * sc} PX · ${frames.length} FRAMES`;
-		r.webpOut.textContent = r.apngOut.textContent;
-		if (r.webpFrames) r.webpFrames.textContent = String(frames.length);
-		const activeMs = frames.reduce((a, f) => a + f.delayMs, 0);
-		if (r.webpFps) r.webpFps.textContent = `${Math.round((frames.length * 10000) / Math.max(1, activeMs)) / 10}`;
-		if (r.webpDuration) r.webpDuration.textContent = `${(activeMs / 1000).toFixed(2)} S`;
-		if (r.webpMode) r.webpMode.textContent = s.webpLossless ? "LOSSLESS" : "LOSSY";
-		if (r.webpScaleSeg) r.webpScaleSeg.querySelectorAll(".bf-seg-btn").forEach(b => b.classList.toggle("bf-on", b.dataset.v === s.scaleMode));
-		if (r.webpScaleNum && document.activeElement !== r.webpScaleNum) r.webpScaleNum.value = sc;
-		if (r.webpScaleNum) r.webpScaleNum.disabled = s.scaleMode === "auto";
-		const dsc = dcScale(it);
-		r.dcOut.textContent = `${w * dsc} × ${h * dsc} PX · ${frames.length} FRAMES`;
-		const dcWant = s.dcScaleMode === "manual" ? s.dcManual : sc;
-		r.dcScale.textContent = dsc !== dcWant ? `${dcWant}× → ${dsc}× (FIT 320)` : `${dsc}×${s.dcScaleMode === "manual" ? " · MANUAL" : ""}`;
-		r.dcSeg.querySelectorAll(".bf-seg-btn").forEach(b => b.classList.toggle("bf-on", b.dataset.v === s.dcScaleMode));
-		r.dcNum.value = s.dcManual;
-		r.dcNum.disabled = s.dcScaleMode !== "manual";
-		const lsc = lineScale(it);
-		const lineFrames = _normalizeLineFrameCount(fitDurationDelays(frames, 4000));
-		r.lineOut.textContent = `${w * lsc} × ${h * lsc} PX · ${lineFrames.length} FRAMES`;
-		const lineWant = s.lineScaleMode === "manual" ? s.lineManual : sc;
-		r.lineScale.textContent = lsc !== lineWant ? `${lineWant}× → ${lsc}× (FIT 270)` : `${lsc}×${s.lineScaleMode === "manual" ? " · MANUAL" : ""}`;
-		r.lineSeg.querySelectorAll(".bf-seg-btn").forEach(b => b.classList.toggle("bf-on", b.dataset.v === s.lineScaleMode));
-		r.lineNum.value = s.lineManual;
-		r.lineNum.disabled = s.lineScaleMode !== "manual";
 		r.apngLoopsNum.value = s.apngLoops;
 		r.apngColorsNum.value = s.apngMaxColors;
-		r.webpSeg.querySelectorAll(".bf-seg-btn").forEach(b => b.classList.toggle("bf-on", b.dataset.v === (s.webpLossless ? "lossless" : "lossy")));
-		r.webpQNum.value = s.webpQuality;
-		r.webpQNum.disabled = false;
-		if (r.webpQualityRow) r.webpQualityRow.classList.toggle("off", s.webpLossless);
-		r.webpLoopsNum.value = s.webpLoops;
-		r.imLoopsNum.value = s.imessageLoops;
-		r.imSizeSeg.querySelectorAll(".bf-seg-btn").forEach(b => b.classList.toggle("bf-on", +b.dataset.v === s.imessageSize));
 
 		/* fps / range / skip */
 		r.fpsSeg.querySelectorAll(".bf-seg-btn").forEach(b => b.classList.toggle("bf-on", b.dataset.v === s.fpsMode));
@@ -4020,11 +3635,7 @@ input[type="range"] { min-height: 48px; height: 48px; padding: 0 16px; }
 	}
 	function _scheduleAllGifOutputs(it) {
 		scheduleTgs(it);
-		if (G.cells.webp) scheduleWebp(it);
 		if (G.cells.apng) scheduleApng(it);
-		if (G.cells.discord) scheduleDc(it);
-		if (G.cells.line) scheduleLine(it);
-		if (G.cells.imessage) scheduleImessage(it);
 	}
 
 	function refreshFrameCells(it) {
@@ -4053,7 +3664,6 @@ input[type="range"] { min-height: 48px; height: 48px; padding: 0 16px; }
 		const json = JSON.stringify(lottie);
 		const data = new TextEncoder().encode(json);
 		it.lastLottieJson = data;
-		if (G.cells.lottie) _setOutputState(it, 'lottie', 'built', { size: data.length });
 		if (it.refs?.tgsJson) it.refs.tgsJson.textContent = kb(data.length);
 		return { lottie, json, data };
 	}
@@ -4070,14 +3680,10 @@ input[type="range"] { min-height: 48px; height: 48px; padding: 0 16px; }
 
 	function scheduleTgs(it) {
 		const r = it.refs;
-		const wantsTgs = !!G.cells.tgs;
-		const wantsLottie = !!G.cells.lottie;
-		if (!wantsTgs && !wantsLottie) return;
-		const queueKey = wantsLottie ? 'lottie' : 'tgs';
+		if (!G.cells.tgs) return;
 		it.lastTgs = null;
 		it.lastLottieJson = null;
-		if (wantsTgs) _setOutputState(it, 'tgs', 'queued');
-		if (wantsLottie) _setOutputState(it, 'lottie', 'queued');
+		_setOutputState(it, 'tgs', 'queued');
 		r.tgsJson.textContent = "…";
 		r.tgsSize.textContent = "…";
 		if (it.tgsPending) return; // already queued — the job reads the latest settings when it runs
@@ -4088,71 +3694,30 @@ input[type="range"] { min-height: 48px; height: 48px; padding: 0 16px; }
 				const enc = await _encGate(() => {
 					it.tgsPending = false;
 					token = ++it.tgsToken;
-					if (wantsLottie) _setOutputState(it, 'lottie', 'processing');
-					else if (wantsTgs) _setOutputState(it, 'tgs', 'processing');
-					const prepared = buildGifLottie(it);
-					if (!wantsTgs) return { json: prepared.json, jsonSize: prepared.data.length, tgs: null, tgsSize: 0 };
-					if (wantsLottie) _setOutputState(it, 'tgs', 'processing');
-					return compressGifTgs(prepared);
-				}, { scope: 'gif', it, key: queueKey });
+					_setOutputState(it, 'tgs', 'processing');
+					return compressGifTgs(buildGifLottie(it));
+				}, { scope: 'gif', it, key: 'tgs' });
 				if (token !== it.tgsToken) return;
-				if (wantsTgs) {
-					it.lastTgs = enc;
-					_setOutputState(it, 'tgs', 'built', { size: enc.tgsSize });
-				}
+				it.lastTgs = enc;
+				_setOutputState(it, 'tgs', 'built', { size: enc.tgsSize });
 				r.tgsJson.textContent = kb(enc.jsonSize);
-				if (wantsTgs) {
-					r.tgsSize.textContent = kb(enc.tgsSize);
-					const over = enc.tgsSize > LIMIT;
-					r.tgsWarn.classList.toggle("on", over);
-					r.tgsLimit.textContent = over ? "EXCEEDED · ≤ 64 KB" : "OK · ≤ 64 KB";
-				}
+				r.tgsSize.textContent = kb(enc.tgsSize);
+				const over = enc.tgsSize > LIMIT;
+				r.tgsWarn.classList.toggle("on", over);
+				r.tgsLimit.textContent = over ? "EXCEEDED · ≤ 64 KB" : "OK · ≤ 64 KB";
 			} catch (e) {
 				if (token !== it.tgsToken) return;
 				if (!it.lastLottieJson) r.tgsJson.textContent = "ERROR";
-				if (wantsTgs) {
-					r.tgsSize.textContent = String(e.message || e).toUpperCase().slice(0, 40);
-					_setOutputState(it, 'tgs', 'error', { message: String(e.message || e) });
-				}
-				if (wantsLottie && !it.lastLottieJson) _setOutputState(it, 'lottie', 'error', { message: String(e.message || e) });
+				r.tgsSize.textContent = String(e.message || e).toUpperCase().slice(0, 40);
+				_setOutputState(it, 'tgs', 'error', { message: String(e.message || e) });
 			}
 			})();
 	}
 
-	/* ── APNG builders + live sizes (512 · SIGNAL / 320 · DISCORD) ── */
+	/* ── APNG builder + live size (512 · SIGNAL) ── */
 	/* quantizeFrames/fit3sDelays now live in PixelCore (see const C = window.PixelCore
 	   alias above) — moved there so a future encode worker can load PixelCore verbatim
 	   without also needing these pulled in separately. */
-	/* generalized duration cap — LINE caps total animation at 4 s, same shape as fit3sDelays */
-	function fitDurationDelays(frames, maxMs) {
-		const total = frames.reduce((a, f) => a + f.delayMs, 0);
-		if (total <= maxMs) return frames;
-		const k = maxMs / total;
-		return frames.map(f => ({ rgba: f.rgba, delayMs: Math.max(10, Math.round(f.delayMs * k)) }));
-	}
-	function _evenLineDelays(totalMs, count) {
-		let prev = 0;
-		const out = [];
-		for (let i = 1; i <= count; i++) {
-			const next = Math.round(totalMs * i / count);
-			out.push(Math.max(10, next - prev));
-			prev = next;
-		}
-		return out;
-	}
-	/* LINE requires 5–20 frames — duplicate or resample frames while preserving duration. */
-	function _normalizeLineFrameCount(frames, minCount = 5, maxCount = 20) {
-		if (!frames.length || (frames.length >= minCount && frames.length <= maxCount)) return frames;
-		const count = clamp(frames.length, minCount, maxCount);
-		const totalMs = frames.reduce((a, f) => a + f.delayMs, 0);
-		const delays = _evenLineDelays(totalMs, count);
-		const out = [];
-		for (let i = 0; i < count; i++) {
-			const src = count === 1 ? 0 : Math.min(frames.length - 1, Math.round(i * (frames.length - 1) / (count - 1)));
-			out.push({ rgba: frames[src].rgba, delayMs: delays[i] });
-		}
-		return out;
-	}
 	/** Time-based frame-rate downsample. Never upsamples: a target above the source
 	 *  rate returns the input array by reference (same contract as fit3sDelays).
 	 *  rgba buffers are shared, not copied — callers must not mutate them. */
@@ -4194,54 +3759,11 @@ input[type="range"] { min-height: 48px; height: 48px; padding: 0 16px; }
 		});
 		return res.data;
 	}
-	async function _encodeApng320Frames(it, frames, colors) {
-		const s = it.settings;
-		return _apngEncodeInWorker(frames, {
-			width: it.gif.width, height: it.gif.height, scale: dcScale(it), canvasSize: 320,
-			loops: s.dcLoops, colors, fit3s: false,
-		});
-	}
-	async function buildApng320(it) {
-		const s = it.settings;
-		const frames = activeFrames(it);
-		if (!s.dcAutoFit) return _encodeApng320Frames(it, frames, s.dcMaxColors);
-		const r = it.refs;
-		const res = await _encodeUnderBudget({
-			frames, srcFps: _srcFpsOf(frames), budget: 512 * 1024,
-			encode: (f, { colors }) => _encodeApng320Frames(it, f, colors),
-			baseColors: 256, baseQuality: null,
-			stage2: TGS_COLOR_LADDER.map(c => ({ colors: c })),
-			onRung: label => { if (r?.dcSize) r.dcSize.textContent = label; },
-		});
-		return res.data;
-	}
-	async function buildApngLine(it) {
-		const s = it.settings, sc = lineScale(it);
-		let src = quantizeFrames(activeFrames(it), s.dcMaxColors);
-		src = fitDurationDelays(src, 4000);
-		src = _normalizeLineFrameCount(src);
-		const frames = src.map(f => ({ rgba: C.scaleAndCenter(f.rgba, it.gif.width, it.gif.height, sc, 270), delayMs: f.delayMs }));
-		return C.encodeApng(frames, 270, 270, 1, { coalesce: false, onFrame: (done, total) => _setOutputState(it, 'line', 'processing', { framesDone: done, framesTotal: total }) }); // LINE requires finite loops and 5–20 APNG frames
-	}
-	/* iMessage's MSStickerSize is a 3-way choice (small 300 / regular 408 / large 618), not
-	   a bundle — you ship one @3x image for whichever size you picked, and the OS derives
-	   @2x/@1x by downscaling at runtime. So this is a single output like every other cell,
-	   just with a fixed 3-value size picker instead of a free manual scale. */
-	async function buildImessage(it) {
-		const s = it.settings;
-		const frames = activeFrames(it);
-		const size = clamp(Math.round(+s.imessageSize) || 408, 300, 618);
-		const sc = C.maxFitScale(it.gif.width, it.gif.height, size);
-		return _apngEncodeInWorker(frames, {
-			width: it.gif.width, height: it.gif.height, scale: sc, canvasSize: size,
-			loops: s.imessageLoops, colors: 256, fit3s: false,
-		});
-	}
 	/* Global encode queue — one heavy encode at a time, file-first.
 	   Jobs are sorted by file order, then by each converter's processing priority. */
 	const QUEUE_FORMAT_ORDER = {
-		gif: ['lottie', 'tgs', 'apng', 'discord', 'line', 'imessage', 'webp', 'frame', 'pad', 'settings'],
-		tgs: ['lottie', 'frame', 'pad', 'apng', 'discord', 'line', 'imessage', 'webp', 'settings'],
+		gif: ['tgs', 'apng', 'frame', 'pad', 'settings'],
+		tgs: ['frame', 'pad', 'apng', 'settings'],
 	};
 	let _encSeq = 0;
 	let _encActive = [];
@@ -4255,8 +3777,8 @@ input[type="range"] { min-height: 48px; height: 48px; padding: 0 16px; }
 	   Pool size is fixed at 2 rather than navigator.hardwareConcurrency — concurrency here
 	   is exactly what caused the crash _encGate itself was built to prevent (see comment
 	   below), so it stays a deliberately small, explicit number rather than scaling with
-	   the machine. WebP/Lottie/frame/pad stay on the main thread (WebP needs a real
-	   canvas.toBlob(); the rest are already cheap or a one-time cost per file). */
+	   the machine. TGS/frame/pad stay on the main thread (already cheap or a one-time
+	   cost per file). */
 	let _encWorkers = null;
 	let _encWorkerSeq = 0;
 	/* Worker pool health. Some environments (Safari on file://, strict CSPs, browser
@@ -4496,178 +4018,6 @@ input[type="range"] { min-height: 48px; height: 48px; padding: 0 16px; }
 			}
 			})();
 	}
-	function scheduleDc(it) {
-		const r = it.refs;
-		it.lastDc = null;
-		_setOutputState(it, 'discord', 'queued');
-		r.dcSize.textContent = "…";
-			if (it.dcPending) return; // already queued — the job reads the latest settings when it runs
-		it.dcPending = true;
-		(async () => {
-				let token;
-				try {
-					const apng = await _encGate(() => {
-						it.dcPending = false;
-					token = ++it.dcToken;
-					_setOutputState(it, 'discord', 'processing');
-						return buildApng320(it);
-					}, { scope: 'gif', it, key: 'discord' });
-				if (token !== it.dcToken) return;
-				it.lastDc = apng;
-				_setOutputState(it, 'discord', 'built', { size: apng.length });
-				r.dcSize.textContent = kb(apng.length);
-				r.dcWarn.classList.toggle("on", apng.length > 512 * 1024);
-			} catch (e) {
-				if (token !== it.dcToken) return;
-				it.lastDc = null;
-				r.dcSize.textContent = String(e.message || e).toUpperCase().slice(0, 40);
-				_setOutputState(it, 'discord', 'error', { message: String(e.message || e) });
-			}
-			})();
-	}
-	function scheduleLine(it) {
-		const r = it.refs;
-		it.lastLine = null;
-		_setOutputState(it, 'line', 'queued');
-		r.lineSize.textContent = "…";
-			if (it.linePending) return; // already queued — the job reads the latest settings when it runs
-		it.linePending = true;
-		(async () => {
-				let token;
-				try {
-					const apng = await _encGate(() => {
-						it.linePending = false;
-					token = ++it.lineToken;
-					_setOutputState(it, 'line', 'processing');
-						return buildApngLine(it);
-					}, { scope: 'gif', it, key: 'line' });
-				if (token !== it.lineToken) return;
-				it.lastLine = apng;
-				_setOutputState(it, 'line', 'built', { size: apng.length });
-				r.lineSize.textContent = kb(apng.length);
-				r.lineWarn.classList.toggle("on", apng.length > 1024 * 1024);
-			} catch (e) {
-				if (token !== it.lineToken) return;
-				it.lastLine = null;
-				r.lineSize.textContent = String(e.message || e).toUpperCase().slice(0, 40);
-				_setOutputState(it, 'line', 'error', { message: String(e.message || e) });
-			}
-			})();
-	}
-	function scheduleImessage(it) {
-		const r = it.refs;
-		it.lastIMessage = null;
-		_setOutputState(it, 'imessage', 'queued');
-		r.imSize.textContent = "…";
-		if (it.imessagePending) return; // already queued — the job reads the latest settings when it runs
-		it.imessagePending = true;
-		(async () => {
-			let token;
-			try {
-				const data = await _encGate(() => {
-					it.imessagePending = false;
-					token = ++it.imessageToken;
-					_setOutputState(it, 'imessage', 'processing');
-					return buildImessage(it);
-				}, { scope: 'gif', it, key: 'imessage' });
-				if (token !== it.imessageToken) return;
-				it.lastIMessage = data;
-				_setOutputState(it, 'imessage', 'built', { size: data.length });
-				r.imSize.textContent = kb(data.length);
-				r.imWarn.classList.toggle("on", data.length > 500 * 1024);
-			} catch (e) {
-				if (token !== it.imessageToken) return;
-				it.lastIMessage = null;
-				r.imSize.textContent = String(e.message || e).toUpperCase().slice(0, 40);
-				_setOutputState(it, 'imessage', 'error', { message: String(e.message || e) });
-			}
-			})();
-	}
-
-	/* ── ANIMATED WEBP — browser-native per-frame lossless encode + RIFF/ANMF mux ── */
-	async function _encodeWebpFrames(it, frames, { quality, colors }, lossless) {
-		const src = colors != null && colors < 256 ? quantizeFrames(frames, colors) : frames;
-		const sc = effScale(it);
-		const w = it.gif.width, h = it.gif.height;
-		const fw = w * sc, fh = h * sc;
-		const ox = Math.floor((CS - fw) / 2), oy = Math.floor((CS - fh) / 2);
-		const cv = document.createElement("canvas");
-		cv.width = CS; cv.height = CS;
-		const ctx = cv.getContext("2d", { willReadFrequently: true });
-		const sub = document.createElement("canvas");
-		const encoded = [];
-		let prev = null, done = 0;
-		for (const f of src) {
-			it.off.getContext("2d").putImageData(new ImageData(f.rgba, w, h), 0, 0);
-			ctx.clearRect(0, 0, CS, CS);
-			ctx.imageSmoothingEnabled = false;
-			ctx.drawImage(it.off, 0, 0, w, h, ox, oy, fw, fh);
-			const cur = ctx.getImageData(0, 0, CS, CS).data;
-			// delta: encode only the changed region (apngasm-style); ANMF x/y must be even
-			let box = prev ? C.diffBox(prev, cur, CS, CS) : { x: 0, y: 0, w: CS, h: CS };
-			if (!box) { encoded[encoded.length - 1].delayMs += f.delayMs; prev = cur; _setOutputState(it, 'webp', 'processing', { framesDone: ++done, framesTotal: frames.length }); continue; } // identical frame → extend previous delay (libwebp-style dedup)
-			if (!lossless) box = { x: 0, y: 0, w: CS, h: CS }; // lossy VP8 → full frames (avoids seams at delta borders)
-			if (box.x & 1) { box.x--; box.w++; }
-			if (box.y & 1) { box.y--; box.h++; }
-			sub.width = box.w; sub.height = box.h;
-			sub.getContext("2d").putImageData(ctx.getImageData(box.x, box.y, box.w, box.h), 0, 0);
-			const blob = await new Promise(res => sub.toBlob(res, "image/webp", lossless ? 1 : Math.min(99, quality) / 100)); // 1 → lossless VP8L in Chromium, < 1 → lossy VP8
-			if (!blob || blob.type !== "image/webp") throw new Error("WEBP ENCODE UNSUPPORTED IN THIS BROWSER");
-			encoded.push({ bytes: new Uint8Array(await blob.arrayBuffer()), delayMs: f.delayMs, x: box.x, y: box.y, w: box.w, h: box.h });
-			prev = cur;
-			_setOutputState(it, 'webp', 'processing', { framesDone: ++done, framesTotal: frames.length });
-		}
-		return C.muxAnimatedWebp(encoded, CS, CS, it.settings.webpLoops);
-	}
-	async function buildWebp(it) {
-		const lossless = it.settings.webpLossless !== false;
-		const frames = activeFrames(it);
-		const baseQuality = clamp(Math.round(+it.settings.webpQuality) || 90, 1, 100);
-		if (!it.settings.webpAutoFit) {
-			return _encodeWebpFrames(it, frames, { quality: baseQuality, colors: null }, lossless);
-		}
-		/* AUTO FIT ≤ 100 KB: same fps-then-(colors|quality) ladder as the TGS pipeline's
-		   _encodeUnderBudget — fps costs smoothness, not pixels, so it's tried first. */
-		const r = it.refs;
-		const res = await _encodeUnderBudget({
-			frames, srcFps: _srcFpsOf(frames), budget: 100 * 1024,
-			encode: (f, { quality, colors }) => _encodeWebpFrames(it, f, { quality, colors }, lossless),
-			baseColors: 256, baseQuality,
-			stage2: lossless ? TGS_COLOR_LADDER.map(c => ({ colors: c })) : TGS_QUALITY_LADDER.map(q => ({ quality: q })),
-			onRung: label => { if (r?.webpSize) r.webpSize.textContent = label; },
-		});
-		return res.data;
-	}
-
-	function scheduleWebp(it) {
-		const r = it.refs;
-		it.lastWebp = null;
-		_setOutputState(it, 'webp', 'queued');
-		r.webpSize.textContent = "…";
-			if (it.webpPending) return; // already queued — the job reads the latest settings when it runs
-		it.webpPending = true;
-		(async () => {
-				let token;
-				try {
-					const webp = await _encGate(() => {
-						it.webpPending = false;
-					token = ++it.webpToken;
-					_setOutputState(it, 'webp', 'processing');
-						return buildWebp(it);
-					}, { scope: 'gif', it, key: 'webp' });
-				if (token !== it.webpToken) return;
-				it.lastWebp = webp;
-				_setOutputState(it, 'webp', 'built', { size: webp.length });
-				r.webpSize.textContent = kb(webp.length);
-				r.webpWarn.classList.toggle("on", webp.length > 100 * 1024);
-			} catch (e) {
-				if (token !== it.webpToken) return;
-				it.lastWebp = null;
-				r.webpSize.textContent = String(e.message || e).toUpperCase().slice(0, 40);
-				_setOutputState(it, 'webp', 'error', { message: String(e.message || e) });
-			}
-			})();
-	}
 
 	/* ── ZIP (store method) for Export All ── */
 	const crcTable = (() => {
@@ -4733,7 +4083,6 @@ input[type="range"] { min-height: 48px; height: 48px; padding: 0 16px; }
 	async function buildGifTgs(it) {
 		_setOutputState(it, 'tgs', 'processing');
 		try {
-			if (G.cells.lottie) _setOutputState(it, 'lottie', 'processing');
 			const prepared = buildGifLottie(it);
 			const enc = await compressGifTgs(prepared);
 			it.lastTgs = enc;
@@ -4741,7 +4090,6 @@ input[type="range"] { min-height: 48px; height: 48px; padding: 0 16px; }
 			return enc;
 		} catch (e) {
 			_setOutputState(it, 'tgs', 'error', { message: String(e.message || e) });
-			if (G.cells.lottie && !it.lastLottieJson) _setOutputState(it, 'lottie', 'error', { message: String(e.message || e) });
 			throw e;
 		}
 	}
@@ -4754,27 +4102,6 @@ input[type="range"] { min-height: 48px; height: 48px; padding: 0 16px; }
 			it.lastApng = data;
 			_setOutputState(it, 'apng', 'built', { size: data.length });
 			download(data, it.base + ".png", "image/png");
-		}));
-		r.expDc.addEventListener("click", () => busy(r.expDc, async () => {
-			_setOutputState(it, 'discord', it.lastDc ? 'built' : 'processing', it.lastDc ? { size: it.lastDc.length } : null);
-			const data = it.lastDc || await buildApng320(it);
-			it.lastDc = data;
-			_setOutputState(it, 'discord', 'built', { size: data.length });
-			download(data, it.base + "_320.png", "image/png");
-		}));
-		r.expLine.addEventListener("click", () => busy(r.expLine, async () => {
-			_setOutputState(it, 'line', it.lastLine ? 'built' : 'processing', it.lastLine ? { size: it.lastLine.length } : null);
-			const data = it.lastLine || await buildApngLine(it);
-			it.lastLine = data;
-			_setOutputState(it, 'line', 'built', { size: data.length });
-			download(data, it.base + "_line.png", "image/png");
-		}));
-		r.expImessage.addEventListener("click", () => busy(r.expImessage, async () => {
-			_setOutputState(it, 'imessage', it.lastIMessage ? 'built' : 'processing', it.lastIMessage ? { size: it.lastIMessage.length } : null);
-			const data = it.lastIMessage || await buildImessage(it);
-			it.lastIMessage = data;
-			_setOutputState(it, 'imessage', 'built', { size: data.length });
-			download(data, it.base + "_imessage.png", "image/png");
 		}));
 		r.expFrame.addEventListener("click", () => busy(r.expFrame, async () => {
 			_setOutputState(it, 'frame', 'processing');
@@ -4803,19 +4130,6 @@ input[type="range"] { min-height: 48px; height: 48px; padding: 0 16px; }
 			const enc = it.lastTgs || await buildGifTgs(it);
 			download(enc.tgs, it.base + ".tgs", "application/gzip");
 		}));
-		r.expJson.addEventListener("click", () => busy(r.expJson, async () => {
-			_setOutputState(it, 'lottie', it.lastLottieJson ? 'built' : 'processing', it.lastLottieJson ? { size: it.lastLottieJson.length } : null);
-			const data = it.lastLottieJson || buildGifLottie(it).data;
-			_setOutputState(it, 'lottie', 'built', { size: data.length });
-			download(data, it.base + ".json", "application/json");
-		}));
-		r.expWebp.addEventListener("click", () => busy(r.expWebp, async () => {
-			_setOutputState(it, 'webp', it.lastWebp ? 'built' : 'processing', it.lastWebp ? { size: it.lastWebp.length } : null);
-			const webp = it.lastWebp || await buildWebp(it);
-			it.lastWebp = webp;
-			_setOutputState(it, 'webp', 'built', { size: webp.length });
-			download(webp, it.base + ".webp", "image/webp");
-		}));
 		r.expAll.addEventListener("click", () => busy(r.expAll, async () => {
 			const zEntries = await collectEntries(it);
 			if (!zEntries.length) return;
@@ -4826,7 +4140,7 @@ input[type="range"] { min-height: 48px; height: 48px; padding: 0 16px; }
 	/* one gif's zip entries — only outputs toggled on in Settings, folder-prefixed */
 	async function collectEntries(it) {
 			const entries = [];
-			const keys = ['apng', 'discord', 'frame', 'pad', 'tgs', 'lottie', 'webp', 'line', 'imessage'];
+			const keys = ['apng', 'frame', 'pad', 'tgs'];
 			for (const key of keys) {
 				if (!G.cells[key]) continue;
 				entries.push(...await _collectGifFormatEntries(it, key));
@@ -4851,17 +4165,6 @@ input[type="range"] { min-height: 48px; height: 48px; padding: 0 16px; }
 		/* per-panel overrides for settings that also exist as global defaults */
 		r.apngLoopsNum.addEventListener("change", () => { s.apngLoops = clamp(Math.round(+r.apngLoopsNum.value) || 0, 0, 99); upd(); });
 		r.apngColorsNum.addEventListener("change", () => { s.apngMaxColors = clamp(Math.round(+r.apngColorsNum.value) || 256, 2, 256); upd(); });
-		r.dcSeg.addEventListener("click", e => { const b = e.target.closest("[data-v]"); if (b) { s.dcScaleMode = b.dataset.v; it.lastAnimIdx = -1; upd(); } });
-		r.dcNum.addEventListener("change", () => { s.dcManual = clamp(Math.round(+r.dcNum.value) || 6, 1, 64); it.lastAnimIdx = -1; upd(); });
-		r.lineSeg.addEventListener("click", e => { const b = e.target.closest("[data-v]"); if (b) { s.lineScaleMode = b.dataset.v; it.lastAnimIdx = -1; upd(); } });
-		r.lineNum.addEventListener("change", () => { s.lineManual = clamp(Math.round(+r.lineNum.value) || 6, 1, 64); it.lastAnimIdx = -1; upd(); });
-		r.webpSeg.addEventListener("click", e => { const b = e.target.closest("[data-v]"); if (b) { s.webpLossless = b.dataset.v === "lossless"; upd(); } });
-		r.webpQNum.addEventListener("change", () => { s.webpQuality = clamp(Math.round(+r.webpQNum.value) || 90, 1, 100); upd(); });
-		r.webpLoopsNum.addEventListener("change", () => { s.webpLoops = clamp(Math.round(+r.webpLoopsNum.value) || 0, 0, 99); upd(); });
-		r.imLoopsNum.addEventListener("change", () => { s.imessageLoops = clamp(Math.round(+r.imLoopsNum.value) || 0, 0, 99); upd(); });
-		r.imSizeSeg.addEventListener("click", e => { const b = e.target.closest("[data-v]"); if (b) { s.imessageSize = +b.dataset.v; upd(); } });
-		if (r.webpScaleSeg) r.webpScaleSeg.addEventListener("click", e => { const b = e.target.closest("[data-v]"); if (b) { s.scaleMode = b.dataset.v; upd(); } });
-		if (r.webpScaleNum) r.webpScaleNum.addEventListener("change", () => { s.manualScale = clamp(Math.round(+r.webpScaleNum.value) || 12, 1, 64); upd(); });
 
 		r.scaleSeg.addEventListener("click", e => {
 			const b = e.target.closest("[data-v]");
@@ -4898,8 +4201,6 @@ input[type="range"] { min-height: 48px; height: 48px; padding: 0 16px; }
 				if (k === "loop") { it.animStart = performance.now(); return; }
 				if (k === "fit3s") { scheduleApng(it); return; }
 				if (k === "apngAutoFit") { scheduleApng(it); return; }
-				if (k === "dcAutoFit") { if (G.cells.discord) scheduleDc(it); return; }
-				if (k === "webpAutoFit") { if (G.cells.webp) scheduleWebp(it); return; }
 				if (k === "offsetEnabled") { r.offsetSlider.disabled = !s.offsetEnabled; it.lastAnimIdx = -1; }
 				scheduleTgs(it);
 			});
@@ -4973,11 +4274,6 @@ input[type="range"] { min-height: 48px; height: 48px; padding: 0 16px; }
 					offsetEnabled: G.offsetEnabled, offsetPx: G.offsetPx,
 					folders: { ...G.folderNames },
 					apngLoops: G.apngLoops, apngMaxColors: G.apngMaxColors, fit3s: G.fit3s, apngAutoFit: G.apngAutoFit,
-					dcLoops: G.dcLoops, dcMaxColors: G.dcMaxColors, dcAutoFit: G.dcAutoFit,
-					dcScaleMode: G.dcScaleMode, dcManual: G.dcManual,
-					lineScaleMode: G.lineScaleMode, lineManual: G.lineManual,
-					webpLossless: G.webpLossless, webpQuality: G.webpQuality, webpLoops: G.webpLoops, webpAutoFit: G.webpAutoFit,
-					imessageLoops: G.imessageLoops, imessageSize: G.imessageSize,
 					opt: {
 						rectMerge: true, sameColorMerge: true, removeEmpty: true,
 						removeDup: true, floatPrecision: true, removeDefaults: true,
@@ -4988,13 +4284,7 @@ input[type="range"] { min-height: 48px; height: 48px; padding: 0 16px; }
 				animStart: performance.now(),
 				lastAnimIdx: -1,
 				tgsToken: 0,
-				webpToken: 0,
 				apngToken: 0,
-				dcToken: 0,
-				lineToken: 0,
-				lastLine: null,
-				imessageToken: 0,
-				lastIMessage: null,
 				lastLottieJson: null,
 				stats: {},
 			};
@@ -5037,10 +4327,6 @@ input[type="range"] { min-height: 48px; height: 48px; padding: 0 16px; }
 			if (idx !== it.lastAnimIdx) {
 				it.lastAnimIdx = idx;
 				if (G.cells.apng) drawFrame(it, it.refs.apngCv, frames[idx].rgba);
-				if (G.cells.discord) drawFrame(it, it.refs.dcCv, frames[idx].rgba, { scale: dcScale(it), bbox: DC_BOX });
-				if (G.cells.line) drawFrame(it, it.refs.lineCv, frames[idx].rgba, { scale: lineScale(it), bbox: LINE_BOX });
-				if (G.cells.imessage) drawFrame(it, it.refs.imCv, frames[idx].rgba, { scale: C.maxFitScale(it.gif.width, it.gif.height, it.settings.imessageSize) });
-				if (G.cells.webp) drawFrame(it, it.refs.webpCv, frames[idx].rgba);
 				if (G.cells.tgs) drawFrame(it, it.refs.tgsCv, frames[idx].rgba, {
 					offset: it.settings.offsetEnabled ? it.settings.offsetPx * (CS / it.refs.tgsCv.clientWidth || 1) : null,
 				});
@@ -5081,7 +4367,7 @@ input[type="range"] { min-height: 48px; height: 48px; padding: 0 16px; }
 	let dragDepth = 0;
 	/* A tool modal (e.g. JSON→TGS) owns its own drop area, so the fullscreen GIF/TGS
 	   dropzone overlay must not appear or hijack the drop while one is open. */
-	const _toolModalOpen = () => document.querySelector('.modal.on, #toolboxModal.on') != null;
+	const _toolModalOpen = () => document.querySelector('.modal.on') != null;
 	window.addEventListener("dragenter", e => { if (_toolModalOpen()) return; e.preventDefault(); dragDepth++; el.dropzone.classList.add("on"); });
 	window.addEventListener("dragover", e => { if (_toolModalOpen()) return; e.preventDefault(); });
 	window.addEventListener("dragleave", () => { if (_toolModalOpen()) return; if (--dragDepth <= 0) { dragDepth = 0; el.dropzone.classList.remove("on"); } });
@@ -5113,11 +4399,6 @@ input[type="range"] { min-height: 48px; height: 48px; padding: 0 16px; }
 		apngLoops: document.getElementById("gApngLoops"),
 		apngColors: document.getElementById("gApngColors"),
 		fit3s: document.getElementById("gFit3s"),
-		webpSeg: document.getElementById("gWebpSeg"),
-		webpQ: document.getElementById("gWebpQ"),
-		webpLoops: document.getElementById("gWebpLoops"),
-		imessageLoops: document.getElementById("gImessageLoops"),
-		imessageSizeSeg: document.getElementById("gImessageSizeSeg"),
 		jobPanelSeg: document.getElementById("gJobPanelSeg"),
 		reset: document.getElementById("gReset"),
 	};
@@ -5136,12 +4417,6 @@ input[type="range"] { min-height: 48px; height: 48px; padding: 0 16px; }
 		g.apngLoops.value = G.apngLoops;
 		g.apngColors.value = G.apngMaxColors;
 		g.fit3s.checked = G.fit3s;
-		g.webpSeg.querySelectorAll(".bf-seg-btn").forEach(b => b.classList.toggle("bf-on", b.dataset.v === (G.webpLossless ? "lossless" : "lossy")));
-		g.webpQ.value = G.webpQuality;
-		g.webpQ.disabled = G.webpLossless;
-		g.webpLoops.value = G.webpLoops;
-		if (g.imessageLoops) g.imessageLoops.value = G.imessageLoops;
-		if (g.imessageSizeSeg) g.imessageSizeSeg.querySelectorAll(".bf-seg-btn").forEach(b => b.classList.toggle("bf-on", +b.dataset.v === G.imessageSize));
 		if (g.jobPanelSeg) g.jobPanelSeg.querySelectorAll('[data-v]').forEach(b => b.classList.toggle('bf-on', b.dataset.v === (G.jobPanelsExpanded ? 'expanded' : 'collapsed')));
 	}
 	function applyGlobal(patch) {
@@ -5170,20 +4445,12 @@ input[type="range"] { min-height: 48px; height: 48px; padding: 0 16px; }
 		g.toggles.querySelectorAll("input[data-cell]").forEach(cb => { G.cells[cb.dataset.cell] = cb.checked; });
 		_enforceFormatScope();
 		g.toggles.querySelectorAll("input[data-cell]").forEach(cb => { cb.checked = !!G.cells[cb.dataset.cell]; });
-		const vis = 2 + Object.entries(G.cells).filter(([k, v]) => v && k !== "lottie").length; // SOURCE + SETTING always on · lottie lives inside the TGS cell
+		const vis = 2 + Object.values(G.cells).filter(Boolean).length; // SOURCE + SETTING always on
 		document.documentElement.style.setProperty("--cells", vis);
 		document.querySelectorAll(".panel:not(.tgs-panel) .cell[data-cell]").forEach(c => c.classList.toggle("off", !G.cells[c.dataset.cell]));
-		document.querySelectorAll('.panel:not(.tgs-panel) [data-r="lottieRow"], .panel:not(.tgs-panel) [data-r="expJson"]').forEach(n => n.classList.toggle("off", !G.cells.lottie));
 		for (const it of items) it.lastAnimIdx = -1; // force redraw of re-enabled canvases
-		if (G.cells.line) {
-			for (const it of items) if (!it.lastLine && it.stats?.line?.state !== 'processing') scheduleLine(it);
-		}
-		if (G.cells.tgs || G.cells.lottie) {
-			for (const it of items) {
-				const needsTgs = G.cells.tgs && !it.lastTgs;
-				const needsLottie = G.cells.lottie && !it.lastLottieJson;
-				if ((needsTgs || needsLottie) && !it.tgsPending) scheduleTgs(it);
-			}
+		if (G.cells.tgs) {
+			for (const it of items) if (!it.lastTgs && !it.tgsPending) scheduleTgs(it);
 		}
 		_refreshAllItemStatus(); // enabling/disabling a format re-renders every panel's header summary
 	}
@@ -5220,11 +4487,6 @@ input[type="range"] { min-height: 48px; height: 48px; padding: 0 16px; }
 	g.apngLoops.addEventListener("change", () => applyGlobal({ apngLoops: clamp(Math.round(+g.apngLoops.value) || 0, 0, 99) }));
 	g.apngColors.addEventListener("change", () => applyGlobal({ apngMaxColors: clamp(Math.round(+g.apngColors.value) || 256, 2, 256) }));
 	g.fit3s.addEventListener("change", () => applyGlobal({ fit3s: g.fit3s.checked }));
-	g.webpSeg.addEventListener("click", e => { const b = e.target.closest("[data-v]"); if (b) applyGlobal({ webpLossless: b.dataset.v === "lossless" }); });
-	g.webpQ.addEventListener("change", () => applyGlobal({ webpQuality: clamp(Math.round(+g.webpQ.value) || 90, 1, 100) }));
-	g.webpLoops.addEventListener("change", () => applyGlobal({ webpLoops: clamp(Math.round(+g.webpLoops.value) || 0, 0, 99) }));
-	if (g.imessageLoops) g.imessageLoops.addEventListener("change", () => applyGlobal({ imessageLoops: clamp(Math.round(+g.imessageLoops.value) || 0, 0, 99) }));
-	if (g.imessageSizeSeg) g.imessageSizeSeg.addEventListener("click", e => { const b = e.target.closest("[data-v]"); if (b) applyGlobal({ imessageSize: +b.dataset.v }); });
 
 	/* restore every global + per-panel setting to factory defaults */
 	g.reset.addEventListener("click", () => {
@@ -5232,9 +4494,8 @@ input[type="range"] { min-height: 48px; height: 48px; padding: 0 16px; }
 			scaleMode: "manual", manualScale: 12, fpsMode: "auto", fps: 30,
 			offsetEnabled: true, offsetPx: 0.4,
 			apngLoops: 0, apngMaxColors: 256, fit3s: false,
-			webpLossless: true, webpQuality: 90, webpLoops: 0,
 			frameTag: false, frameTagPos: "suffix", jobPanelsExpanded: false,
-			folderMode: "platform",
+			folderMode: "format",
 		});
 		Object.keys(G.cells).forEach(k => { G.cells[k] = GIF_FORMATS.includes(k); });
 		g.toggles.querySelectorAll("input[data-cell]").forEach(cb => { cb.checked = GIF_FORMATS.includes(cb.dataset.cell); });
@@ -5245,10 +4506,6 @@ input[type="range"] { min-height: 48px; height: 48px; padding: 0 16px; }
 				scaleMode: G.scaleMode, manualScale: G.manualScale, fpsMode: G.fpsMode, fps: G.fps,
 				offsetEnabled: G.offsetEnabled, offsetPx: G.offsetPx,
 				apngLoops: 0, apngMaxColors: 256, fit3s: false,
-				dcLoops: 0, dcMaxColors: 256,
-				dcScaleMode: "manual", dcManual: 7,
-				lineScaleMode: "manual", lineManual: 6,
-				webpLossless: true, webpQuality: 90, webpLoops: 0,
 				folders: { ...G.folderNames },
 			});
 			for (const k of FOLDER_KEYS) {
@@ -5363,238 +4620,12 @@ input[type="range"] { min-height: 48px; height: 48px; padding: 0 16px; }
 		document.body.classList.toggle("theme-dark", b.dataset.theme === "dark");
 	});
 
-	/* ── v12: Tool Box overlay ── */
-	const toolboxEl = document.getElementById("toolbox");
-	const toolboxModal = document.getElementById('toolboxModal');
-	function openToolBox() { toolboxModal.classList.add('on'); document.body.style.overflow = 'hidden'; }
-	function closeToolBox() { toolboxModal.classList.remove('on'); document.body.style.overflow = ''; }
-	const _tbBtn = document.getElementById('toolboxBtn');
-	if (_tbBtn) _tbBtn.addEventListener('click', openToolBox);
-	document.getElementById('toolboxClose').addEventListener('click', closeToolBox);
-	toolboxModal.addEventListener('click', e => { if (e.target === toolboxModal) closeToolBox(); });
-	document.addEventListener('keydown', e => { if (e.key === 'Escape' && toolboxModal.classList.contains('on')) closeToolBox(); });
 
 
-	/* ── v7: tool box — mini tools, drop → export ── */
-	const readBuf = f => f.arrayBuffer().then(b => new Uint8Array(b));
-	const intVal = (node, lo, hi, dflt) => { const n = Math.round(+node.value); return Number.isFinite(n) ? clamp(n, lo, hi) : dflt; };
-	const gifBase = n => n.replace(/\.gif$/i, "");
-	/* decodePngFile lives with the v12 tool cards below — a second declaration here was
-	   shadowed by it (same-scope function declarations: the later one wins) and never ran. */
-	function nnResize(rgba, w, h, ow, oh) {
-		const out = new Uint8Array(ow * oh * 4);
-		for (let y = 0; y < oh; y++) {
-			const sy = Math.min(h - 1, (y * h / oh) | 0);
-			for (let x = 0; x < ow; x++) {
-				const sx = Math.min(w - 1, (x * w / ow) | 0);
-				const si = (sy * w + sx) * 4, di = (y * ow + x) * 4;
-				out[di] = rgba[si]; out[di + 1] = rgba[si + 1]; out[di + 2] = rgba[si + 2]; out[di + 3] = rgba[si + 3];
-			}
-		}
-		return out;
-	}
-	function padCanvas(rgba, w, h, size) {
-		const out = new Uint8Array(size * size * 4);
-		const ox = (size - w) >> 1, oy = (size - h) >> 1;
-		for (let y = 0; y < h; y++) out.set(rgba.subarray(y * w * 4, (y + 1) * w * 4), ((oy + y) * size + ox) * 4);
-		return out;
-	}
-	async function webpFromGif(gif, sc, lossless, quality, loops) {
-		const w = gif.width, h = gif.height, fw = w * sc, fh = h * sc;
-		const off = document.createElement("canvas");
-		off.width = w; off.height = h;
-		const cv = document.createElement("canvas");
-		cv.width = fw; cv.height = fh;
-		const ctx = cv.getContext("2d", { willReadFrequently: true });
-		const encoded = [];
-		for (const f of gif.frames) {
-			off.getContext("2d").putImageData(new ImageData(f.rgba, w, h), 0, 0);
-			ctx.clearRect(0, 0, fw, fh);
-			ctx.imageSmoothingEnabled = false;
-			ctx.drawImage(off, 0, 0, w, h, 0, 0, fw, fh);
-			const blob = await new Promise(res => cv.toBlob(res, "image/webp", lossless ? 1 : Math.min(99, quality) / 100));
-			if (!blob || blob.type !== "image/webp") throw new Error("WEBP ENCODE UNSUPPORTED IN THIS BROWSER");
-			encoded.push({ bytes: new Uint8Array(await blob.arrayBuffer()), delayMs: f.delayMs, x: 0, y: 0, w: fw, h: fh });
-		}
-		return C.muxAnimatedWebp(encoded, fw, fh, loops);
-	}
-	function toolCard(cfg) {
-		const div = document.createElement("div");
-		div.className = "tool";
-		div.dataset.tool = cfg.key;
-		div.innerHTML = [
-			`<div class="tool-h"><span>${cfg.title}</span><span class="no">${cfg.no}</span></div>`,
-			`<div class="tool-b">`,
-			`<div class="tool-drop">${cfg.hint}</div>`,
-			`<input type="file" accept="${cfg.accept}" multiple hidden />`,
-			cfg.body || "",
-			`<div class="files" data-t="list">NO FILES</div>`,
-			`<div class="spacer"></div>`,
-			`<button type="button" class="bf-btn bf-btn--accent" data-t="run" disabled>${cfg.button}</button>`,
-			`</div>`,
-		].join("");
-		(cfg.container || toolboxEl).appendChild(div);
-		const dropEl = div.querySelector(".tool-drop"), input = div.querySelector('input[type="file"]');
-		const list = div.querySelector('[data-t="list"]'), run = div.querySelector('[data-t="run"]');
-		let files = [];
-		const runNow = () => busy(run, async () => {
-			if (!files.length) return;
-			const outs = [];
-			if (cfg.processAll) {
-				try { outs.push(...(await cfg.processAll(files, div))); }
-				catch (err) { alert(`${cfg.title}: ${(err && err.message) || err}`); }
-			} else {
-				for (const f of files) {
-					try { outs.push(...(await cfg.process(f, div))); }
-					catch (err) { alert(`${cfg.title} — ${f.name}: ${(err && err.message) || err}`); }
-				}
-			}
-			if (!outs.length) return;
-			if (outs.length === 1) download(outs[0].data, outs[0].name, outs[0].type || "application/octet-stream");
-			else download(makeZip(outs.map(o => ({ name: o.name, data: o.data }))), `${cfg.key}_pack.zip`, "application/zip");
-		});
-		const setFiles = fl => {
-			files = Array.from(fl || []).filter(f => cfg.match.test(f.name));
-			list.textContent = files.length ? files.map(f => f.name).join(" · ") : "NO FILES";
-			run.disabled = !files.length;
-			if (files.length && cfg.instant) runNow();
-		};
-		div.addEventListener("click", e => {
-			const b = e.target.closest('.bf-seg[data-t] .bf-seg-btn');
-			if (b) b.parentElement.querySelectorAll(".bf-seg-btn").forEach(x => x.classList.toggle("bf-on", x === b));
-		});
-		dropEl.addEventListener("click", () => input.click());
-		input.addEventListener("change", () => { setFiles(input.files); input.value = ""; });
-		dropEl.addEventListener("dragover", e => { e.preventDefault(); e.stopPropagation(); dropEl.classList.add("over"); });
-		dropEl.addEventListener("dragleave", () => dropEl.classList.remove("over"));
-		dropEl.addEventListener("drop", e => {
-			e.preventDefault(); e.stopPropagation();
-			dragDepth = 0;
-			el.dropzone.classList.remove("on");
-			dropEl.classList.remove("over");
-			if (e.dataTransfer) setFiles(e.dataTransfer.files);
-		});
-		run.addEventListener("click", runNow);
-	}
 
-	toolCard({
-		key: "gif2apng", no: "01", title: "GIF → APNG", accept: ".gif,image/gif", match: /\.gif$/i,
-		hint: "DROP GIF · CLICK TO BROWSE", button: "Export APNG",
-		body: `<div class="row"><span>SCALE ×</span><input class="bf-field" type="number" min="1" max="32" step="1" value="1" data-t="scale" /></div>
-			<div class="row"><span>LOOP · 0 = ∞</span><input class="bf-field" type="number" min="0" max="99" step="1" value="0" data-t="loops" /></div>`,
-		process: async (f, div) => {
-			const gif = C.decodeGif(await readBuf(f));
-			const sc = intVal(div.querySelector('[data-t="scale"]'), 1, 32, 1);
-			const loops = intVal(div.querySelector('[data-t="loops"]'), 0, 99, 0);
-			const w = gif.width * sc, h = gif.height * sc;
-			const frames = gif.frames.map(fr => ({ rgba: sc === 1 ? fr.rgba : nnResize(fr.rgba, gif.width, gif.height, w, h), delayMs: fr.delayMs }));
-			return [{ name: gifBase(f.name) + ".png", data: await C.encodeApng(frames, w, h, loops), type: "image/png" }];
-		},
-	});
 
-	toolCard({
-		key: "gif2webp", no: "02", title: "GIF → WEBP", accept: ".gif,image/gif", match: /\.gif$/i,
-		hint: "DROP GIF · CLICK TO BROWSE", button: "Export WEBP",
-		body: `<div class="row"><span>SCALE ×</span><input class="bf-field" type="number" min="1" max="32" step="1" value="1" data-t="scale" /></div>
-			<div class="row"><span>QUALITY · 100 = LOSSLESS</span><input class="bf-field" type="number" min="1" max="100" step="1" value="100" data-t="q" /></div>
-			<div class="row"><span>LOOP · 0 = ∞</span><input class="bf-field" type="number" min="0" max="99" step="1" value="0" data-t="loops" /></div>`,
-		process: async (f, div) => {
-			const gif = C.decodeGif(await readBuf(f));
-			const sc = intVal(div.querySelector('[data-t="scale"]'), 1, 32, 1);
-			const q = intVal(div.querySelector('[data-t="q"]'), 1, 100, 100);
-			const loops = intVal(div.querySelector('[data-t="loops"]'), 0, 99, 0);
-			return [{ name: gifBase(f.name) + ".webp", data: await webpFromGif(gif, sc, q >= 100, q, loops), type: "image/webp" }];
-		},
-	});
 
-	toolCard({
-		key: "gif2tgs", no: "03", title: "GIF → TGS", accept: ".gif,image/gif", match: /\.gif$/i,
-		hint: "DROP GIF · CLICK TO BROWSE", button: "Export TGS",
-		body: `<div class="row"><span>OFFSET · PX</span><input class="bf-field" type="number" min="0" max="2" step="0.1" value="0.4" data-t="offset" /></div>
-			<label class="row"><span>+ EXPORT TELEGRAM・LOTTIE JSON</span><span class="bf-switch"><input type="checkbox" data-t="json" /><span class="track"></span></span></label>`,
-		process: async (f, div) => {
-			const gif = C.decodeGif(await readBuf(f));
-			const off = clamp(+div.querySelector('[data-t="offset"]').value || 0, 0, 2);
-			const wantJson = div.querySelector('[data-t="json"]').checked;
-			const sc = Math.max(1, Math.floor(CS / Math.max(gif.width, gif.height)));
-			const lottie = C.buildLottie(gif.frames.map((fr, i) => ({ rgba: fr.rgba, delayMs: fr.delayMs, srcIndex: i })), {
-				srcW: gif.width, srcH: gif.height, scale: sc,
-				offsetEnabled: off > 0, offsetPx: off,
-				rectMerge: true, sameColorMerge: true, removeEmpty: true,
-				removeDup: true, floatPrecision: true, removeDefaults: true,
-				precompReuse: true, name: gifBase(f.name),
-			});
-			const enc = await C.encodeTgs(lottie);
-			const outs = [{ name: gifBase(f.name) + ".tgs", data: enc.tgs, type: "application/gzip" }];
-			if (wantJson) outs.push({ name: "lottie/" + gifBase(f.name) + ".json", data: new TextEncoder().encode(enc.json), type: "application/json" });
-			return outs;
-		},
-	});
 
-	toolCard({
-		key: "splitframes", no: "04", title: "GIF · SPLIT FRAMES", accept: ".gif,image/gif", match: /\.gif$/i,
-		hint: "DROP GIF · CLICK TO BROWSE", button: "Export PNG · ZIP",
-		body: `<div class="row"><span>SCALE ×</span><input class="bf-field" type="number" min="1" max="32" step="1" value="1" data-t="scale" /></div>`,
-		process: async (f, div) => {
-			const gif = C.decodeGif(await readBuf(f));
-			const sc = intVal(div.querySelector('[data-t="scale"]'), 1, 32, 1);
-			const w = gif.width * sc, h = gif.height * sc;
-			const outs = [];
-			for (let i = 0; i < gif.frames.length; i++) {
-				const rgba = sc === 1 ? gif.frames[i].rgba : nnResize(gif.frames[i].rgba, gif.width, gif.height, w, h);
-				const name = gif.frames.length > 1 ? `${gifBase(f.name)}/${pad2(i + 1)}.png` : `${gifBase(f.name)}.png`;
-				outs.push({ name, data: await C.encodePng(rgba, w, h), type: "image/png" });
-			}
-			return outs;
-		},
-	});
-
-	toolCard({
-		key: "pngcompress", no: "05", title: "PNG · COMPRESS", accept: ".png,image/png", match: /\.png$/i, instant: true,
-		hint: "DROP PNG · AUTO EXPORT", button: "Export PNG",
-		process: async f => {
-			const { rgba, w, h } = await decodePngFile(f);
-			return [{ name: f.name, data: await C.encodePng(rgba, w, h), type: "image/png" }];
-		},
-	});
-
-	toolCard({
-		key: "pngscale", no: "06", title: "PNG · SCALE", accept: ".png,image/png", match: /\.png$/i,
-		hint: "DROP PNG · CLICK TO BROWSE", button: "Export PNG",
-		body: `<div class="row"><span>MODE</span><span class="bf-seg" data-t="dir"><button type="button" class="bf-seg-btn bf-on" data-v="up">Up</button><button type="button" class="bf-seg-btn" data-v="down">Down</button></span></div>
-			<div class="row"><span>FACTOR ×</span><input class="bf-field" type="number" min="2" max="32" step="1" value="2" data-t="factor" /></div>`,
-		process: async (f, div) => {
-			const { rgba, w, h } = await decodePngFile(f);
-			const fac = intVal(div.querySelector('[data-t="factor"]'), 2, 32, 2);
-			const up = div.querySelector('[data-t="dir"] .bf-on').dataset.v === "up";
-			const ow = up ? w * fac : Math.max(1, Math.round(w / fac));
-			const oh = up ? h * fac : Math.max(1, Math.round(h / fac));
-			return [{ name: f.name, data: await C.encodePng(nnResize(rgba, w, h, ow, oh), ow, oh), type: "image/png" }];
-		},
-	});
-
-	toolCard({
-		key: "croppad", no: "07", title: "PNG · CROP PADDING", accept: ".png,image/png", match: /\.png$/i, instant: true,
-		hint: "DROP PNG · AUTO EXPORT", button: "Export PNG",
-		process: async f => {
-			const { rgba, w, h } = await decodePngFile(f);
-			const box = C.boundingBox(rgba, w, h);
-			const data = box ? await C.encodePng(C.cropRgba(rgba, w, h, box), box.w, box.h) : await C.encodePng(rgba, w, h);
-			return [{ name: f.name, data, type: "image/png" }];
-		},
-	});
-
-	toolCard({
-		key: "addpad", no: "08", title: "PNG · ADD PADDING", accept: ".png,image/png", match: /\.png$/i,
-		hint: "DROP PNG · CLICK TO BROWSE", button: "Export PNG",
-		body: `<div class="row"><span>CANVAS · PX</span><input class="bf-field" type="number" min="16" max="4096" step="1" value="512" data-t="size" /></div>`,
-		process: async (f, div) => {
-			const { rgba, w, h } = await decodePngFile(f);
-			const size = intVal(div.querySelector('[data-t="size"]'), 16, 4096, 512);
-			if (w > size || h > size) throw new Error(`IMAGE ${w}×${h} EXCEEDS CANVAS ${size}`);
-			return [{ name: f.name, data: await C.encodePng(padCanvas(rgba, w, h, size), size, size), type: "image/png" }];
-		},
-	});
 
 	/* ── v9: syncFolderInputs ── */
 	const syncFolderInputs = () => {
@@ -5626,9 +4657,6 @@ input[type="range"] { min-height: 48px; height: 48px; padding: 0 16px; }
 				fpsMode: G.fpsMode, fps: G.fps,
 				offsetEnabled: G.offsetEnabled, offsetPx: G.offsetPx,
 				apngLoops: G.apngLoops, apngMaxColors: G.apngMaxColors, apngAutoFit: G.apngAutoFit,
-				dcAutoFit: G.dcAutoFit,
-				webpLossless: G.webpLossless, webpQuality: G.webpQuality, webpLoops: G.webpLoops, webpAutoFit: G.webpAutoFit,
-				imessageLoops: G.imessageLoops, imessageSize: G.imessageSize,
 					fit3s: G.fit3s, frameTag: G.frameTag, frameTagPos: G.frameTagPos, jobPanelsExpanded: G.jobPanelsExpanded,
 				folderMode: G.folderMode,
 				folderNames: Object.assign({}, G.folderNames),
@@ -5645,7 +4673,7 @@ input[type="range"] { min-height: 48px; height: 48px; padding: 0 16px; }
 			if (!raw) return;
 			const s = JSON.parse(raw);
 			const props = ['scaleMode','manualScale','fpsMode','fps','offsetEnabled','offsetPx',
-				'apngLoops','apngMaxColors','apngAutoFit','dcAutoFit','webpLossless','webpQuality','webpLoops','webpAutoFit','imessageLoops','imessageSize',
+				'apngLoops','apngMaxColors','apngAutoFit',
 				'fit3s','frameTag','frameTagPos','jobPanelsExpanded','folderMode'];
 			for (const k of props) if (k in s) G[k] = s[k];
 			if (s.folderNames) Object.assign(G.folderNames, s.folderNames);
@@ -5655,10 +4683,11 @@ input[type="range"] { min-height: 48px; height: 48px; padding: 0 16px; }
 		} catch (e) {}
 	}
 	loadSettings();
-	_enforceFormatScope(); // saved settings from before the scope cut may still have Discord/WebP/… on
+	_enforceFormatScope(); // drop keys of removed formats from older saved settings
 	// the folder preset (Platform/Format) drives BOTH converters, but was only pushed into
 	// G.tgsSettings on a click — so on load TGS zips used format names under a Platform preset
-	if (G.folderMode !== 'custom') applyTgsFolderPreset(G.folderMode);
+	if (G.folderMode === 'platform') { G.folderMode = 'format'; G.folderNames = { ...FOLDER_PRESETS.format }; }
+	if (G.folderMode !== 'custom') { G.folderNames = { ...FOLDER_PRESETS[G.folderMode] }; applyTgsFolderPreset(G.folderMode); }
 	/* One-time migration: settings saved before the format scope (formatScopeV) typically had
 	   GIF 512PNG / NO PADDING off (the old default). They're core outputs now, so switch every
 	   in-scope format on once; after that the user's own toggles are respected. */
@@ -5671,13 +4700,6 @@ input[type="range"] { min-height: 48px; height: 48px; padding: 0 16px; }
 			saveSettings();
 		}
 	} catch (e) {}
-	/* Out-of-scope formats: hide their Settings sections and custom-folder rows. */
-	document.querySelectorAll('#outToggles [data-section]').forEach(sec => sec.classList.toggle('out-of-scope', !GIF_FORMATS.includes(sec.dataset.section)));
-	document.querySelectorAll('#tgsOutToggles [data-tgssection]').forEach(sec => sec.classList.toggle('out-of-scope', !TGS_FORMATS.includes(sec.dataset.tgssection)));
-	FOLDER_KEYS.forEach(k => {
-		if (GIF_FORMATS.includes(k) || TGS_FORMATS.includes(k)) return;
-		document.getElementById('gFd' + k[0].toUpperCase() + k.slice(1))?.closest('.s-item')?.classList.add('out-of-scope');
-	});
 
 	/* ── v9: settings sections conditional visibility ── */
 	function updateSettingsSections() { if (typeof updateTgsSettingsSections === "function") updateTgsSettingsSections();
@@ -5686,8 +4708,6 @@ input[type="range"] { min-height: 48px; height: 48px; padding: 0 16px; }
 			const show = !!G.cells[k];
 			sec.classList.toggle('off', !show);
 		});
-		const lr = document.getElementById('gFdLottieRow');
-		if (lr) lr.classList.remove('off');
 	}
 	if (g.toggles) {
 		g.toggles.addEventListener('change', e => {
@@ -5716,10 +4736,7 @@ input[type="range"] { min-height: 48px; height: 48px; padding: 0 16px; }
 					scaleMode: 'manual', manualScale: 12, fpsMode: 'auto', fps: 30,
 					offsetEnabled: true, offsetPx: 0.4,
 					apngLoops: 0, apngMaxColors: 256, fit3s: false, apngAutoFit: true,
-					dcAutoFit: true,
-					webpLossless: true, webpQuality: 90, webpLoops: 0, webpAutoFit: true,
-					imessageLoops: 0, imessageSize: 408,
-					frameTag: false, frameTagPos: 'suffix', jobPanelsExpanded: false, folderMode: 'platform',
+					frameTag: false, frameTagPos: 'suffix', jobPanelsExpanded: false, folderMode: 'format',
 				});
 				Object.keys(G.cells).forEach(k => { G.cells[k] = GIF_FORMATS.includes(k); });
 				if (g.toggles) g.toggles.querySelectorAll('input[data-cell]').forEach(cb => { cb.checked = !!G.cells[cb.dataset.cell]; });
@@ -5731,11 +4748,6 @@ input[type="range"] { min-height: 48px; height: 48px; padding: 0 16px; }
 						fpsMode: G.fpsMode, fps: G.fps,
 						offsetEnabled: G.offsetEnabled, offsetPx: G.offsetPx,
 						apngLoops: 0, apngMaxColors: 256, fit3s: false, apngAutoFit: true,
-						dcLoops: 0, dcMaxColors: 256, dcAutoFit: true,
-						dcScaleMode: 'manual', dcManual: 7,
-						lineScaleMode: 'manual', lineManual: 6,
-						webpLossless: true, webpQuality: 90, webpLoops: 0, webpAutoFit: true,
-						imessageLoops: 0, imessageSize: 408,
 						folders: Object.assign({}, FOLDER_PRESETS.platform),
 					});
 					for (const k of FOLDER_KEYS) {
@@ -5760,13 +4772,8 @@ input[type="range"] { min-height: 48px; height: 48px; padding: 0 16px; }
 				}
 				if (typeof G.tgsSettings !== 'undefined') {
 					Object.assign(G.tgsSettings.apng512, { loops: 0, autoFit: true, fps: null, maxColors: 256 });
-					Object.assign(G.tgsSettings.discord, { size: 320, loops: 0, autoFit: true, fps: null, maxColors: 256 });
-					Object.assign(G.tgsSettings.webp, { lossless: true, quality: 90, loops: 0, autoFit: true, fps: null, maxColors: 256 });
 					Object.assign(G.tgsSettings.frame, { mode: 'first', num: 1 });
 					Object.assign(G.tgsSettings.pad, { mode: 'first' });
-					Object.assign(G.tgsSettings.line, { loops: 1, autoFit: true, fps: null, maxColors: 256 });
-					Object.assign(G.tgsSettings.lottie, { folder: 'LOTTIE' });
-					Object.assign(G.tgsSettings.imessage, { loops: 0, size: 408 });
 					applyTgsFolderPreset(G.folderMode);
 					if (typeof syncTgsSettingsUI === 'function') syncTgsSettingsUI();
 					if (typeof updateTgsSettingsSections === 'function') updateTgsSettingsSections();
@@ -5778,42 +4785,19 @@ input[type="range"] { min-height: 48px; height: 48px; padding: 0 16px; }
 							apngAutoFit: T.apng512.autoFit,
 							apngFps: T.apng512.fps,
 							apngMaxColors: T.apng512.maxColors,
-							dcLoops: T.discord.loops,
-							dcAutoFit: T.discord.autoFit,
-							dcFps: T.discord.fps,
-							dcMaxColors: T.discord.maxColors,
-							webpLossless: T.webp.lossless,
-							webpQuality: T.webp.quality,
-							webpLoops: T.webp.loops,
-							webpAutoFit: T.webp.autoFit,
-							webpFps: T.webp.fps,
-							webpMaxColors: T.webp.maxColors,
-							lineLoops: T.line.loops,
-							lineAutoFit: T.line.autoFit,
-							lineFps: T.line.fps,
-							lineMaxColors: T.line.maxColors,
-							imessageLoops: T.imessage.loops,
-							imessageSize: T.imessage.size,
 						});
 						// A2: refresh the panel inputs so they show the reset values, not the user's old typed ones
 						if (it.refs) {
 							const r = it.refs, s = it.settings, native = it.fps || 30;
 							if (r.apngLoopsNum) r.apngLoopsNum.value = s.apngLoops;
-							if (r.dcLoopsNum) r.dcLoopsNum.value = s.dcLoops;
-							if (r.webpLoopsNum) r.webpLoopsNum.value = s.webpLoops;
-							if (r.webpQNum) r.webpQNum.value = s.webpQuality;
-							if (r.webpSeg) r.webpSeg.querySelectorAll('[data-v]').forEach(b => b.classList.toggle('bf-on', b.dataset.v === (s.webpLossless ? 'lossless' : 'lossy')));
-							if (r.lineLoopsNum) r.lineLoopsNum.value = s.lineLoops;
-							if (r.imLoopsNum) r.imLoopsNum.value = s.imessageLoops;
-							if (r.imSizeSeg) r.imSizeSeg.querySelectorAll('[data-v]').forEach(b => b.classList.toggle('bf-on', +b.dataset.v === s.imessageSize));
-							['apng', 'discord', 'webp', 'line'].forEach(key => {
+							['apng'].forEach(key => {
 								if (r[key + 'AutoFit']) r[key + 'AutoFit'].checked = !!s[TGS_AUTOFIT_KEY[key]];
 								if (r[key + 'FpsNum']) r[key + 'FpsNum'].value = s[TGS_FPS_KEY[key]] == null ? native : s[TGS_FPS_KEY[key]];
 								if (r[key + 'ColorsNum']) r[key + 'ColorsNum'].value = s[TGS_COLORS_KEY[key]];
 								_syncTgsAutoFitReadout(it, key, null);
 							});
 						}
-						['apng', 'discord', 'webp', 'frame', 'pad', 'line', 'lottie', 'imessage'].forEach(k => { if (G.tgsCells[k] && typeof scheduleTgsBuild === 'function') scheduleTgsBuild(it, k); });
+						['apng', 'frame', 'pad'].forEach(k => { if (G.tgsCells[k] && typeof scheduleTgsBuild === 'function') scheduleTgsBuild(it, k); });
 					});
 				}
 				saveSettings();
@@ -5839,9 +4823,7 @@ input[type="range"] { min-height: 48px; height: 48px; padding: 0 16px; }
 			const data = JSON.stringify({
 				_v: 1, scaleMode: G.scaleMode, manualScale: G.manualScale,
 				fpsMode: G.fpsMode, fps: G.fps, offsetEnabled: G.offsetEnabled, offsetPx: G.offsetPx,
-				apngLoops: G.apngLoops, apngMaxColors: G.apngMaxColors, apngAutoFit: G.apngAutoFit, dcAutoFit: G.dcAutoFit,
-				webpLossless: G.webpLossless, webpQuality: G.webpQuality, webpLoops: G.webpLoops, webpAutoFit: G.webpAutoFit,
-				imessageLoops: G.imessageLoops, imessageSize: G.imessageSize,
+				apngLoops: G.apngLoops, apngMaxColors: G.apngMaxColors, apngAutoFit: G.apngAutoFit,
 				fit3s: G.fit3s, frameTag: G.frameTag, frameTagPos: G.frameTagPos,
 				folderMode: G.folderMode, folderNames: Object.assign({}, G.folderNames),
 				cells: Object.assign({}, G.cells),
@@ -5858,7 +4840,7 @@ input[type="range"] { min-height: 48px; height: 48px; padding: 0 16px; }
 				try {
 					const s = JSON.parse(await file.text());
 					const props = ['scaleMode','manualScale','fpsMode','fps','offsetEnabled','offsetPx',
-						'apngLoops','apngMaxColors','apngAutoFit','dcAutoFit','webpLossless','webpQuality','webpLoops','webpAutoFit','imessageLoops','imessageSize',
+						'apngLoops','apngMaxColors','apngAutoFit',
 						'fit3s','frameTag','frameTagPos','folderMode'];
 					for (const k of props) if (k in s) G[k] = s[k];
 					if (s.folderNames) Object.assign(G.folderNames, s.folderNames);
@@ -5881,7 +4863,7 @@ input[type="range"] { min-height: 48px; height: 48px; padding: 0 16px; }
 
 	/* ── v9: saveSettings hooks on all global change events ── */
 	['gScaleSeg','gScaleNum','gFpsSeg','gFpsNum','gOffsetOn','gOffsetNum',
-	 'gApngLoops','gApngColors','gFit3s','gWebpSeg','gWebpQ','gWebpLoops',
+	 'gApngLoops','gApngColors','gFit3s',
 	 'gFrameTag','gFrameTagPos','gFolderSeg'].forEach(id => {
 		const el = document.getElementById(id);
 		if (el) el.addEventListener(el.tagName === 'INPUT' ? 'change' : 'click', saveSettings);
@@ -6053,31 +5035,6 @@ input[type="range"] { min-height: 48px; height: 48px; padding: 0 16px; }
 		});
 	}
 
-	async function _buildTgsWebp(frames, lossless, quality, loops, onFrame) {
-		const cv = document.createElement('canvas');
-		cv.width = CS; cv.height = CS;
-		const ctx = cv.getContext('2d', { willReadFrequently: true });
-		const sub = document.createElement('canvas');
-		const encoded = []; let prev = null;
-		let done = 0;
-		for (const f of frames) {
-			const id = new ImageData(new Uint8ClampedArray(f.rgba), CS, CS);
-			ctx.clearRect(0, 0, CS, CS); ctx.putImageData(id, 0, 0);
-			const cur = ctx.getImageData(0, 0, CS, CS).data;
-			let box = prev ? C.diffBox(prev, cur, CS, CS) : { x: 0, y: 0, w: CS, h: CS };
-			if (!box) { if (encoded.length) encoded[encoded.length - 1].delayMs += f.delayMs; prev = cur; if (onFrame) onFrame(++done, frames.length); continue; }
-			if (!lossless) box = { x: 0, y: 0, w: CS, h: CS };
-			if (box.x & 1) { box.x--; box.w++; } if (box.y & 1) { box.y--; box.h++; }
-			sub.width = box.w; sub.height = box.h;
-			sub.getContext('2d').putImageData(ctx.getImageData(box.x, box.y, box.w, box.h), 0, 0);
-			const blob = await new Promise(r => sub.toBlob(r, 'image/webp', lossless ? 1 : Math.min(99, quality) / 100));
-			if (!blob || blob.type !== 'image/webp') throw new Error('WEBP ENCODE UNSUPPORTED IN THIS BROWSER');
-			encoded.push({ bytes: new Uint8Array(await blob.arrayBuffer()), delayMs: f.delayMs, x: box.x, y: box.y, w: box.w, h: box.h });
-			prev = cur;
-			if (onFrame) onFrame(++done, frames.length);
-		}
-		return C.muxAnimatedWebp(encoded, CS, CS, loops);
-	}
 
 	function _drawToCv(cv, rgba, size) {
 		const ctx = cv.getContext('2d');
@@ -6087,18 +5044,13 @@ input[type="range"] { min-height: 48px; height: 48px; padding: 0 16px; }
 
 
 	/* ── stable TGS controller: final override for main converter ── */
-	const STABLE_TGS_DIRS = { apng: '512APNG', discord: '320APNG', webp: 'WEBP', frame: '512PNG', pad: '512PNGNOPADDING', line: 'LINE', lottie: 'LOTTIE', imessage: 'IMESSAGE' };
+	const STABLE_TGS_DIRS = { apng: 'APNG', frame: '512PNG', pad: '512PNGNOPADDING' };
 
 	function _tgsFolder(key) {
 		const map = {
 			apng: G.tgsSettings.apng512.folder,
-			discord: G.tgsSettings.discord.folder,
-			webp: G.tgsSettings.webp.folder,
 			frame: G.tgsSettings.frame.folder,
 			pad: G.tgsSettings.pad.folder,
-			line: G.tgsSettings.line.folder,
-			lottie: G.tgsSettings.lottie.folder,
-			imessage: G.tgsSettings.imessage.folder,
 		};
 		const v = (map[key] || STABLE_TGS_DIRS[key] || '').trim();
 		return v ? v.replace(/^[/\\]+|[/\\]+$/g, '') + '/' : '';
@@ -6129,27 +5081,7 @@ input[type="range"] { min-height: 48px; height: 48px; padding: 0 16px; }
 		ctx.strokeRect(box.x + .5, box.y + .5, box.w - 1, box.h - 1);
 	}
 
-	function _resizeTgsFrames(frames, outSize) {
-		const src = document.createElement('canvas');
-		src.width = CS; src.height = CS;
-		const dst = document.createElement('canvas');
-		dst.width = outSize; dst.height = outSize;
-		const sctx = src.getContext('2d');
-		const dctx = dst.getContext('2d', { willReadFrequently: true });
-		dctx.imageSmoothingEnabled = true;
-		dctx.imageSmoothingQuality = 'high';
-		return frames.map(f => {
-			sctx.clearRect(0, 0, CS, CS);
-			sctx.putImageData(new ImageData(new Uint8ClampedArray(f.rgba), CS, CS), 0, 0);
-			dctx.clearRect(0, 0, outSize, outSize);
-			dctx.drawImage(src, 0, 0, CS, CS, 0, 0, outSize, outSize);
-			return { rgba: new Uint8ClampedArray(dctx.getImageData(0, 0, outSize, outSize).data), delayMs: f.delayMs };
-		});
-	}
 
-	function _tgs320Size() {
-		return clamp(Math.round(+G.tgsSettings.discord.size) || 320, 64, 512);
-	}
 
 	/** Frame index from the global FRAME MODE, used until the panel slider overrides it. */
 	function _tgsFrameIndexFromMode(total, mode, num) {
@@ -6218,31 +5150,20 @@ input[type="range"] { min-height: 48px; height: 48px; padding: 0 16px; }
 		if (it.refs.selectedFrameLbl) it.refs.selectedFrameLbl.textContent = `${idx + 1} / ${it.totalFrames}`;
 		_drawTgsPreview(it.refs.srcCv, f.rgba, CS, false);
 		_drawTgsPreview(it.refs.apngCv, f.rgba, CS, false);
-		_drawTgsPreview(it.refs.lottieCv, f.rgba, CS, false);
-		_drawTgsPreview(it.refs.webpCv, f.rgba, CS, false);
-		const size = _tgs320Size();
-		const tiny = _resizeTgsFrames([f], size)[0];
-		if (tiny) _drawTgsPreview(it.refs.dcCv, tiny.rgba, size, true);
-		const lineTiny = _resizeTgsFrames([f], 270)[0];
-		if (lineTiny) _drawTgsPreview(it.refs.lineCv, lineTiny.rgba, 270, true);
-		const imSize = clamp(Math.round(+it.settings.imessageSize) || 408, 300, 618);
-		const imTiny = _resizeTgsFrames([f], imSize)[0];
-		if (imTiny && it.refs.imCv) _drawTgsPreview(it.refs.imCv, imTiny.rgba, imSize, true);
 		_refreshTgsPngPreviews(it);
 	}
 
-	/** AUTO-FIT switch + the two manual knobs it overrides. Shared by the apng / discord / webp cells. */
+	/** AUTO-FIT switch + the two manual knobs it overrides. Used by the apng cell. */
 	function _tgsAutoRows(it, key) {
 		const s = it.settings;
 		const on = !!s[TGS_AUTOFIT_KEY[key]];
 		const native = it.fps || 30;
 		const fps = s[TGS_FPS_KEY[key]] == null ? native : s[TGS_FPS_KEY[key]];
 		const colors = s[TGS_COLORS_KEY[key]] || 256;
-		const lossyWebp = key === 'webp' && !s.webpLossless;
 		return `
 				<label class="row"><span>AUTO-FIT · ≤ ${_fmtSz(_tgsBudget(key))}</span><span class="bf-switch"><input type="checkbox" data-r="${key}AutoFit"${on ? ' checked' : ''} aria-label="auto-fit ${key} under size limit" /><span class="track"></span></span></label>
 				<div class="row"><span>FPS</span><input class="bf-field" type="number" min="1" max="${native}" step="1" data-r="${key}FpsNum" value="${fps}"${on ? ' disabled' : ''} aria-label="${key} frame rate" /></div>
-				<div class="row"><span>MAX COLORS</span><input class="bf-field" type="number" min="2" max="256" step="1" data-r="${key}ColorsNum" value="${colors}"${on || lossyWebp ? ' disabled' : ''} aria-label="${key} max colors" /></div>`;
+				<div class="row"><span>MAX COLORS</span><input class="bf-field" type="number" min="2" max="256" step="1" data-r="${key}ColorsNum" value="${colors}"${on ? ' disabled' : ''} aria-label="${key} max colors" /></div>`;
 	}
 
 	function _tgsPanelHtml(it) {
@@ -6284,56 +5205,7 @@ input[type="range"] { min-height: 48px; height: 48px; padding: 0 16px; }
 				<button type="button" class="bf-btn bf-btn--accent bf-btn--block" data-r="expApng">Export SIGNAL・512APNG</button>
 			</div>
 		</div>
-		<div class="cell" data-cell="discord"><div class="cell-h"><span>DISCORD・320APNG</span><span class="no">03</span></div>
-			<div class="cell-b">
-				<canvas class="pv" width="${CS}" height="${CS}" data-r="dcCv"></canvas>
-				<div class="kv"><span>METHOD</span><span class="v">DOWNSCALE 512 → ${_tgs320Size()} PX</span></div>
-				<div class="kv"><span>COMPRESSED APNG</span><span class="v" data-r="dcSize">BUILDING…</span></div>
-				<div class="row"><span>LOOP · 0 = ∞</span><input class="bf-field" type="number" min="0" max="99" step="1" data-r="dcLoopsNum" value="${G.tgsSettings.discord.loops}" /></div>${_tgsAutoRows(it, 'discord')}
-				<div class="warn" data-r="dcWarn">OVER 512 KB — DISCORD MAY REJECT</div>
-				<div class="spacer"></div>
-				<button type="button" class="bf-btn bf-btn--accent bf-btn--block" data-r="expDc">Export DISCORD・320APNG</button>
-			</div>
-		</div>
-		<div class="cell" data-cell="line"><div class="cell-h"><span>LINE・APNG 270</span><span class="no">04</span></div>
-			<div class="cell-b">
-				<canvas class="pv" width="${CS}" height="${CS}" data-r="lineCv"></canvas>
-				<div class="kv"><span>METHOD</span><span class="v">DOWNSCALE 512 → 270 PX</span></div>
-				<div class="kv"><span>COMPRESSED APNG</span><span class="v" data-r="lineSize">BUILDING…</span></div>
-				<div class="row"><span>LOOP · 1–4</span><input class="bf-field" type="number" min="1" max="4" step="1" data-r="lineLoopsNum" value="${G.tgsSettings.line.loops}" /></div>${_tgsAutoRows(it, 'line')}
-				<div class="warn" data-r="lineWarn">OVER 1 MB — LINE MAY REJECT</div>
-				<div class="spacer"></div>
-				<button type="button" class="bf-btn bf-btn--accent bf-btn--block" data-r="expLine">Export LINE APNG</button>
-			</div>
-		</div>
-		<div class="cell" data-cell="lottie"><div class="cell-h"><span>TELEGRAM・LOTTIE JSON</span><span class="no">05</span></div>
-			<div class="cell-b">
-				<canvas class="pv" width="${CS}" height="${CS}" data-r="lottieCv"></canvas>
-				<div class="grp">SOURCE DATA</div>
-				<div class="kv"><span>FORMAT</span><span class="v">TELEGRAM・LOTTIE JSON</span></div>
-				<div class="kv"><span>FROM</span><span class="v">TGS DECOMPRESS</span></div>
-				<div class="kv"><span>JSON SIZE</span><span class="v" data-r="lottieSize">BUILDING…</span></div>
-				<div class="kv"><span>FRAMES</span><span class="v">${it.totalFrames}</span></div>
-				<div class="kv"><span>FPS</span><span class="v">${it.fps}</span></div>
-				<div class="spacer"></div>
-				<button type="button" class="bf-btn bf-btn--accent bf-btn--block" data-r="expLottie">Export Lottie JSON</button>
-			</div>
-		</div>
-		<div class="cell" data-cell="webp"><div class="cell-h"><span>WHATSAPP・WEBP</span><span class="no">06</span></div>
-			<div class="cell-b">
-				<canvas class="pv" width="${CS}" height="${CS}" data-r="webpCv"></canvas>
-				<div class="kv"><span>COMPRESSED WEBP</span><span class="v" data-r="webpSize">BUILDING…</span></div>
-				<div class="row"><span>MODE</span><div class="row-b">
-					<span class="bf-seg" data-r="webpSeg"><button type="button" class="bf-seg-btn" data-v="lossless">Lossless</button><button type="button" class="bf-seg-btn" data-v="lossy">Lossy</button></span>
-				</div></div>
-				<div class="row" data-r="webpQualityRow"><span>QUALITY</span><input class="bf-field" type="number" min="1" max="100" step="1" data-r="webpQNum" value="${G.tgsSettings.webp.quality}" /></div>
-				<div class="row"><span>LOOP · 0 = ∞</span><input class="bf-field" type="number" min="0" max="99" step="1" data-r="webpLoopsNum" value="${G.tgsSettings.webp.loops}" /></div>${_tgsAutoRows(it, 'webp')}
-				<div class="warn" data-r="webpWarn">OVER ~100 KB — WHATSAPP MAY REJECT</div>
-				<div class="spacer"></div>
-				<button type="button" class="bf-btn bf-btn--accent bf-btn--block" data-r="expWebp">Export WEBP</button>
-			</div>
-		</div>
-		<div class="cell" data-cell="frame"><div class="cell-h"><span>STATIC・512PNG</span><span class="no">07</span></div>
+		<div class="cell" data-cell="frame"><div class="cell-h"><span>STATIC・512PNG</span><span class="no">03</span></div>
 			<div class="cell-b">
 				<canvas class="pv" width="${CS}" height="${CS}" data-r="frameCv"></canvas>
 				<div class="kv"><span>FRAME</span><span class="v" data-r="frameLbl">1 / ${it.totalFrames}</span></div>
@@ -6342,7 +5214,7 @@ input[type="range"] { min-height: 48px; height: 48px; padding: 0 16px; }
 				<button type="button" class="bf-btn bf-btn--accent bf-btn--block" data-r="expFrame">Export 512PNG</button>
 			</div>
 		</div>
-		<div class="cell" data-cell="pad"><div class="cell-h"><span>STATIC・NO PADDING</span><span class="no">08</span></div>
+		<div class="cell" data-cell="pad"><div class="cell-h"><span>STATIC・NO PADDING</span><span class="no">04</span></div>
 			<div class="cell-b">
 				<canvas class="pv" width="${CS}" height="${CS}" data-r="padCv"></canvas>
 				<div class="kv"><span>FRAME</span><span class="v" data-r="padFrameLbl">1 / ${it.totalFrames}</span></div>
@@ -6352,38 +5224,15 @@ input[type="range"] { min-height: 48px; height: 48px; padding: 0 16px; }
 				<button type="button" class="bf-btn bf-btn--accent bf-btn--block" data-r="expPad">Export 512PNGNOPADDING</button>
 			</div>
 		</div>
-		<div class="cell" data-cell="imessage"><div class="cell-h"><span>IMESSAGE・APNG</span><span class="no">09</span></div>
-			<div class="cell-b">
-				<canvas class="pv" width="${CS}" height="${CS}" data-r="imCv"></canvas>
-				<div class="kv"><span>TARGET</span><span class="v">≤ 500 KB / FILE</span></div>
-				<div class="row"><span>SIZE</span><div class="row-b">
-					<span class="bf-seg" data-r="imSizeSeg">
-						<button type="button" class="bf-seg-btn" data-v="300">Small</button>
-						<button type="button" class="bf-seg-btn" data-v="408">Regular</button>
-						<button type="button" class="bf-seg-btn" data-v="618">Large</button>
-					</span>
-					</div></div>
-				<div class="kv"><span>OUTPUT SIZE</span><span class="v" data-r="imSize">BUILDING…</span></div>
-				<div class="row"><span>LOOP · 0 = ∞</span><input class="bf-field" type="number" min="0" max="99" step="1" data-r="imLoopsNum" value="${G.tgsSettings.imessage.loops}" /></div>
-				<div class="warn" data-r="imWarn">OVER 500 KB — XCODE MAY REJECT</div>
-				<div class="spacer"></div>
-				<button type="button" class="bf-btn bf-btn--accent bf-btn--block" data-r="expImessage">Export APNG</button>
-			</div>
-		</div>
-		<div class="cell"><div class="cell-h"><span>SETTING</span><span class="no">10</span></div>
+		<div class="cell"><div class="cell-h"><span>SETTING</span><span class="no">05</span></div>
 			<div class="cell-b">
 				<div class="grp">PNG FRAME</div>
 				<div class="row"><span>FRAME</span><input type="range" min="0" max="${Math.max(0, it.totalFrames - 1)}" value="0" step="1" data-r="frameSlider" /></div>
 				<div class="kv"><span>SELECTED</span><span class="v" data-r="selectedFrameLbl">1 / ${it.totalFrames}</span></div>
 				<div class="grp">OUTPUT FOLDERS</div>
-				<div class="kv"><span>SIGNAL・512APNG</span><span class="v">512APNG/</span></div>
-				<div class="kv"><span>DISCORD・320APNG</span><span class="v">320APNG/</span></div>
-				<div class="kv"><span>LINE・APNG 270</span><span class="v">LINE/</span></div>
-				<div class="kv"><span>LOTTIE</span><span class="v">LOTTIE/</span></div>
-				<div class="kv"><span>WHATSAPP・WEBP</span><span class="v">WEBP/</span></div>
+				<div class="kv"><span>SIGNAL・512APNG</span><span class="v">APNG/</span></div>
 				<div class="kv"><span>STATIC・512PNG</span><span class="v">512PNG/</span></div>
 				<div class="kv"><span>NO PADDING</span><span class="v">512PNGNOPADDING/</span></div>
-				<div class="kv"><span>IMESSAGE・APNG</span><span class="v">IMESSAGE/</span></div>
 				<div class="spacer"></div>
 			</div>
 		</div>
@@ -6414,7 +5263,6 @@ input[type="range"] { min-height: 48px; height: 48px; padding: 0 16px; }
 		it.refs.remove.addEventListener('click', () => {
 			const idx = tgsItems.indexOf(it);
 			if (idx >= 0) tgsItems.splice(idx, 1);
-			if (it._webpBlobUrl) URL.revokeObjectURL(it._webpBlobUrl);
 			it.el.remove();
 			_refreshTgsUI();
 		});
@@ -6426,28 +5274,8 @@ input[type="range"] { min-height: 48px; height: 48px; padding: 0 16px; }
 			scheduleTgsBuild(it, 'pad');
 		});
 		it.refs.apngLoopsNum.addEventListener('change', () => { it.settings.apngLoops = clamp(Math.round(+it.refs.apngLoopsNum.value) || 0, 0, 99); scheduleTgsBuild(it, 'apng'); });
-		it.refs.dcLoopsNum.addEventListener('change', () => { it.settings.dcLoops = clamp(Math.round(+it.refs.dcLoopsNum.value) || 0, 0, 99); scheduleTgsBuild(it, 'discord'); });
-		it.refs.lineLoopsNum.addEventListener('change', () => { it.settings.lineLoops = clamp(Math.round(+it.refs.lineLoopsNum.value) || 1, 1, 4); scheduleTgsBuild(it, 'line'); });
-		it.refs.imLoopsNum.addEventListener('change', () => { it.settings.imessageLoops = clamp(Math.round(+it.refs.imLoopsNum.value) || 0, 0, 99); scheduleTgsBuild(it, 'imessage'); });
-		it.refs.imSizeSeg.querySelectorAll('[data-v]').forEach(btn => {
-			btn.classList.toggle('bf-on', +btn.dataset.v === it.settings.imessageSize);
-		});
-		it.refs.imSizeSeg.addEventListener('click', e => { const b = e.target.closest('[data-v]'); if (b) { it.settings.imessageSize = +b.dataset.v; it.refs.imSizeSeg.querySelectorAll('.bf-seg-btn').forEach(x => x.classList.toggle('bf-on', x === b)); _refreshTgsFramePreviews(it); scheduleTgsBuild(it, 'imessage'); } });
-		it.refs.webpLoopsNum.addEventListener('change', () => { it.settings.webpLoops = clamp(Math.round(+it.refs.webpLoopsNum.value) || 0, 0, 99); scheduleTgsBuild(it, 'webp'); });
-		it.refs.webpQNum.addEventListener('change', () => { it.settings.webpQuality = clamp(Math.round(+it.refs.webpQNum.value) || 90, 1, 100); scheduleTgsBuild(it, 'webp'); });
-		it.refs.webpSeg.querySelectorAll('[data-v]').forEach(btn => {
-			btn.classList.toggle('bf-on', btn.dataset.v === (it.settings.webpLossless ? 'lossless' : 'lossy'));
-		});
-		it.refs.webpSeg.addEventListener('click', e => {
-			const b = e.target.closest('[data-v]');
-			if (!b) return;
-			it.settings.webpLossless = b.dataset.v === 'lossless';
-			it.refs.webpSeg.querySelectorAll('[data-v]').forEach(btn => btn.classList.toggle('bf-on', btn === b));
-			_syncTgsAutoFitReadout(it, 'webp', null);
-			scheduleTgsBuild(it, 'webp');
-		});
 		/* AUTO-FIT switch + the two knobs it overrides, per output */
-		['apng', 'discord', 'webp', 'line'].forEach(key => {
+		['apng'].forEach(key => {
 			const auto = it.refs[key + 'AutoFit'], fpsEl = it.refs[key + 'FpsNum'], colEl = it.refs[key + 'ColorsNum'];
 			if (auto) auto.addEventListener('change', () => {
 				it.settings[TGS_AUTOFIT_KEY[key]] = auto.checked;
@@ -6471,33 +5299,13 @@ input[type="range"] { min-height: 48px; height: 48px; padding: 0 16px; }
 			const entries = await _collectTgsEntries(it, ['apng']);
 			if (entries[0]) download(entries[0].data, `${it.base}.png`, 'image/png');
 		}));
-		it.refs.expDc.addEventListener('click', () => busy(it.refs.expDc, async () => {
-			const entries = await _collectTgsEntries(it, ['discord']);
-			if (entries[0]) download(entries[0].data, `${it.base}_320.png`, 'image/png');
-		}));
-		it.refs.expLine.addEventListener('click', () => busy(it.refs.expLine, async () => {
-			const entries = await _collectTgsEntries(it, ['line']);
-			if (entries[0]) download(entries[0].data, `${it.base}_line.png`, 'image/png');
-		}));
-		it.refs.expImessage.addEventListener('click', () => busy(it.refs.expImessage, async () => {
-			const entries = await _collectTgsEntries(it, ['imessage']);
-			if (entries[0]) download(entries[0].data, `${it.base}_imessage.png`, 'image/png');
-		}));
-		it.refs.expLottie.addEventListener('click', () => busy(it.refs.expLottie, async () => {
-			const entries = await _collectTgsEntries(it, ['lottie']);
-			if (entries[0]) download(entries[0].data, `${it.base}.json`, 'application/json');
-		}));
-		it.refs.expWebp.addEventListener('click', () => busy(it.refs.expWebp, async () => {
-			const entries = await _collectTgsEntries(it, ['webp']);
-			if (entries[0]) download(entries[0].data, `${it.base}.webp`, 'image/webp');
-		}));
 		it.refs.expFrame.addEventListener('click', () => busy(it.refs.expFrame, async () => {
 			const entries = await _collectTgsEntries(it, ['frame']);
-			if (entries[0]) download(entries[0].data, `${it.base}_frame${_tgsFrameIndex(it) + 1}.png`, 'image/png');
+			if (entries[0]) download(entries[0].data, entries[0].name.split('/').pop(), 'image/png');
 		}));
 		it.refs.expPad.addEventListener('click', () => busy(it.refs.expPad, async () => {
 			const entries = await _collectTgsEntries(it, ['pad']);
-			if (entries[0]) download(entries[0].data, `${it.base}_frame${_tgsFrameIndex(it) + 1}_nopadding.png`, 'image/png');
+			if (entries[0]) download(entries[0].data, entries[0].name.split('/').pop(), 'image/png');
 		}));
 		it.refs.expAll.addEventListener('click', () => busy(it.refs.expAll, async () => {
 			const entries = await _collectTgsEntries(it);
@@ -6508,23 +5316,22 @@ input[type="range"] { min-height: 48px; height: 48px; padding: 0 16px; }
 
 	/* ── TGS output build: budget ladder, cache, queued rebuild ───────────── */
 
-	const TGS_AUTOFIT_KEY = { apng: 'apngAutoFit', discord: 'dcAutoFit', webp: 'webpAutoFit', line: 'lineAutoFit' };
-	const TGS_FPS_KEY = { apng: 'apngFps', discord: 'dcFps', webp: 'webpFps', line: 'lineFps' };
-	const TGS_COLORS_KEY = { apng: 'apngMaxColors', discord: 'dcMaxColors', webp: 'webpMaxColors', line: 'lineMaxColors' };
-	const TGS_CACHE_KEY = { apng: 'lastApng', discord: 'lastDc', webp: 'lastWebp', frame: 'lastFramePng', pad: 'lastPadPng', line: 'lastLine', lottie: 'lastLottieJson', imessage: 'lastIMessage' };
-	const TGS_SIZE_REF = { apng: 'apngSize', discord: 'dcSize', webp: 'webpSize', frame: 'frameSize', pad: 'padSize', line: 'lineSize', lottie: 'lottieSize', imessage: 'imSize' };
-	const TGS_WARN_REF = { apng: 'apngWarn', discord: 'dcWarn', webp: 'webpWarn', line: 'lineWarn', imessage: 'imWarn' };
-	const TGS_ALL_KEYS = ['lottie', 'frame', 'pad', 'apng', 'discord', 'line', 'webp', 'imessage'];
+	const TGS_AUTOFIT_KEY = { apng: 'apngAutoFit' };
+	const TGS_FPS_KEY = { apng: 'apngFps' };
+	const TGS_COLORS_KEY = { apng: 'apngMaxColors' };
+	const TGS_CACHE_KEY = { apng: 'lastApng', frame: 'lastFramePng', pad: 'lastPadPng' };
+	const TGS_SIZE_REF = { apng: 'apngSize', frame: 'frameSize', pad: 'padSize' };
+	const TGS_WARN_REF = { apng: 'apngWarn' };
+	const TGS_ALL_KEYS = ['frame', 'pad', 'apng'];
 	const TGS_FPS_LADDER = [60, 30, 20, 10];
 	const TGS_COLOR_LADDER = [128, 64];
-	const TGS_QUALITY_LADDER = [75, 60];
 
 	function _tgsBudget(key) {
 		return (STATS_FORMAT_META[key] || {}).limit || 0;
 	}
 
 	/** Shrink until under `budget`: fps ladder first (lossless in the pixel domain),
-	 *  then `stage2` (palette reduction, or webp quality) at whichever fps encoded
+	 *  then `stage2` (palette reduction) at whichever fps encoded
 	 *  smallest. `encode(frames, {fps, colors, quality})` owns quantization so each
 	 *  output can quantize at the right point in its own pipeline.
 	 *  Returns the first candidate at-or-under budget; otherwise the smallest seen. */
@@ -6588,91 +5395,18 @@ input[type="range"] { min-height: 48px; height: 48px; padding: 0 16px; }
 
 		const frames = it.frames512.frames;
 
-		if (key === 'lottie') {
-			return _tgsLottieResult(it);
-		}
-
-		if (key === 'apng' || key === 'discord') {
-			const loops = key === 'apng' ? it.settings.apngLoops : it.settings.dcLoops;
-			const size = key === 'apng' ? CS : _tgs320Size();
-			const resizedByFps = new Map();
-			const encode = async (f, { fps, colors }) => {
-				/* apng needs no resize (frames are already rendered at the 512 canvas the
-				   Signal output uses) so it runs in the shared APNG encode worker pool.
-				   discord downscales first via a real <canvas> (smoothing reintroduces
-				   colours if quantized before resizing) — that step stays on the main
-				   thread until an OffscreenCanvas-based worker path exists for it. */
-				if (key === 'apng') return _apngEncodeInWorker(f, { width: CS, height: CS, scale: 1, canvasSize: CS, loops, colors, fit3s: false });
-				let r = resizedByFps.get(fps);
-				if (!r) { r = _resizeTgsFrames(f, size); resizedByFps.set(fps, r); }
-				return C.encodeApng(quantizeFrames(r, colors), size, size, loops, { onFrame: (done, total) => _setOutputState(it, key, 'processing', { framesDone: done, framesTotal: total }) });
-			};
-			let res;
-			if (autoFit) {
-				res = await _encodeUnderBudget({ frames, srcFps, budget, encode, baseColors: 256, baseQuality: null, stage2: TGS_COLOR_LADDER.map(c => ({ colors: c })), onRung });
-			} else {
-				const fps = _tgsFps(it, key);
-				const colors = clamp(Math.round(+it.settings[TGS_COLORS_KEY[key]]) || 256, 2, 256);
-				const data = await encode(resampleFramesToFps(frames, srcFps, fps), { fps, colors });
-				res = { data, fps, colors, underBudget: !budget || data.length <= budget };
-			}
-			return res;
-		}
-
-		if (key === 'line') {
-			const loops = it.settings.lineLoops;
-			const size = 270;
-			const resizedByFps = new Map();
-			const encode = async (f, { fps, colors }) => {
-				let r = resizedByFps.get(fps);
-				if (!r) { r = _normalizeLineFrameCount(fitDurationDelays(_resizeTgsFrames(f, size), 4000)); resizedByFps.set(fps, r); }
-				return C.encodeApng(quantizeFrames(r, colors), size, size, loops, { coalesce: false, onFrame: (done, total) => _setOutputState(it, 'line', 'processing', { framesDone: done, framesTotal: total }) });
-			};
-			let res;
-			if (autoFit) {
-				res = await _encodeUnderBudget({ frames, srcFps, budget, encode, baseColors: 256, baseQuality: null, stage2: TGS_COLOR_LADDER.map(c => ({ colors: c })), onRung });
-			} else {
-				const fps = _tgsFps(it, key);
-				const colors = clamp(Math.round(+it.settings[TGS_COLORS_KEY[key]]) || 256, 2, 256);
-				const data = await encode(resampleFramesToFps(frames, srcFps, fps), { fps, colors });
-				res = { data, fps, colors, underBudget: !budget || data.length <= budget };
-			}
-			return res;
-		}
-
-		if (key === 'imessage') {
-			// TGS frames are already rendered at the native 512 canvas by lottie-web, so
-			// unlike GIF's pixel-art source (needs integer upscaling via scaleAndCenter)
-			// this needs a real smoothed downscale — the same _resizeTgsFrames() Discord uses.
-			const loops = it.settings.imessageLoops;
-			const size = clamp(Math.round(+it.settings.imessageSize) || 408, 300, 618);
-			const resized = _resizeTgsFrames(frames, size);
-			const data = await C.encodeApng(resized, size, size, loops);
-			return { data, fps: srcFps, colors: 256, underBudget: !budget || data.length <= budget };
-		}
-
-		// webp
-		const lossless = it.settings.webpLossless;
-		const loops = it.settings.webpLoops;
-		const baseQuality = clamp(Math.round(+it.settings.webpQuality) || 90, 1, 100);
-		const encode = async (f, { colors, quality }) =>
-			_buildTgsWebp(quantizeFrames(f, colors), lossless, quality, loops, (done, total) => _setOutputState(it, 'webp', 'processing', { framesDone: done, framesTotal: total }));
+		// apng — frames are already rendered at the 512 canvas, so it runs in the shared encode worker pool
+		const loops = it.settings.apngLoops;
+		const encode = (f, { colors }) => _apngEncodeInWorker(f, { width: CS, height: CS, scale: 1, canvasSize: CS, loops, colors, fit3s: false });
 		if (autoFit) {
-			// palette reduction shrinks VP8L (fewer literals) but does nothing for lossy VP8
-			const stage2 = lossless ? TGS_COLOR_LADDER.map(c => ({ colors: c })) : TGS_QUALITY_LADDER.map(q => ({ quality: q }));
-			return _encodeUnderBudget({ frames, srcFps, budget, encode, baseColors: 256, baseQuality, stage2, onRung });
+			return _encodeUnderBudget({ frames, srcFps, budget, encode, baseColors: 256, baseQuality: null, stage2: TGS_COLOR_LADDER.map(c => ({ colors: c })), onRung });
 		}
-		const fps = _tgsFps(it, 'webp');
-		const colors = clamp(Math.round(+it.settings.webpMaxColors) || 256, 2, 256);
-		const data = await encode(resampleFramesToFps(frames, srcFps, fps), { colors, quality: baseQuality });
-		return { data, fps, colors, quality: baseQuality, underBudget: !budget || data.length <= budget };
+		const fps = _tgsFps(it, key);
+		const colors = clamp(Math.round(+it.settings[TGS_COLORS_KEY[key]]) || 256, 2, 256);
+		const data = await encode(resampleFramesToFps(frames, srcFps, fps), { fps, colors });
+		return { data, fps, colors, underBudget: !budget || data.length <= budget };
 	}
 
-	function _tgsLottieResult(it) {
-		const json = JSON.stringify(it.lottieData || {});
-		const data = new TextEncoder().encode(json);
-		return { data, fps: it.fps || 30, colors: 0, underBudget: true };
-	}
 
 	/** Reflect a finished build into the panel + stats. */
 	function _applyTgsBuild(it, key, res) {
@@ -6691,25 +5425,17 @@ input[type="range"] { min-height: 48px; height: 48px; padding: 0 16px; }
 		_syncTgsAutoFitReadout(it, key, res);
 	}
 
-	/** With AUTO-FIT on the ladder owns FPS / MAX COLORS (and, for lossy webp, QUALITY) —
+	/** With AUTO-FIT on the ladder owns FPS / MAX COLORS —
 	 *  echo its choice into the now-disabled inputs so the cell reads what was actually used. */
 	function _syncTgsAutoFitReadout(it, key, res) {
 		const r = it.refs || {};
 		if (!TGS_AUTOFIT_KEY[key]) return;
 		const on = !!it.settings[TGS_AUTOFIT_KEY[key]];
-		const lossyWebp = key === 'webp' && !it.settings.webpLossless;
 		const fpsEl = r[key + 'FpsNum'], colEl = r[key + 'ColorsNum'];
 		if (fpsEl) { fpsEl.disabled = on; if (on && res) fpsEl.value = res.fps; }
 		if (colEl) {
-			colEl.disabled = on || lossyWebp; // a palette is meaningless for lossy VP8
-			if (on && res && !lossyWebp) colEl.value = res.colors;
-			colEl.title = lossyWebp ? 'Palette has no effect on lossy WebP' : '';
-		}
-		if (key === 'webp' && r.webpQNum) {
-			const showQuality = !on && !it.settings.webpLossless;
-			if (r.webpQualityRow) r.webpQualityRow.classList.toggle('off', !showQuality);
-			r.webpQNum.disabled = !showQuality;
-			if (on && res && lossyWebp && res.quality != null) r.webpQNum.value = res.quality;
+			colEl.disabled = on;
+			if (on && res) colEl.value = res.colors;
 		}
 	}
 
@@ -6741,16 +5467,16 @@ input[type="range"] { min-height: 48px; height: 48px; padding: 0 16px; }
 		return entries;
 	}
 
+	/* same naming rule as the GIF side's tagged(): plain base name, frame number only with FRAME TAG */
+	function _tgsTagged(it, n, suffix) {
+		if (!G.frameTag) return `${it.base}${suffix}.png`;
+		return G.frameTagPos === 'prefix' ? `frame${n}_${it.base}${suffix}.png` : `${it.base}_frame${n}${suffix}.png`;
+	}
 	function _tgsEntryName(it, key) {
 		const n = _tgsFrameIndex(it) + 1;
 		if (key === 'apng') return `${_tgsFolder('apng')}${it.base}.png`;
-		if (key === 'discord') return `${_tgsFolder('discord')}${it.base}_320.png`;
-		if (key === 'webp') return `${_tgsFolder('webp')}${it.base}.webp`;
-		if (key === 'frame') return `${_tgsFolder('frame')}${it.base}_frame${n}.png`;
-		if (key === 'line') return `${_tgsFolder('line')}${it.base}_line.png`;
-		if (key === 'lottie') return `${_tgsFolder('lottie')}${it.base}.json`;
-		if (key === 'imessage') return `${_tgsFolder('imessage')}${it.base}_imessage.png`;
-		return `${_tgsFolder('pad')}${it.base}_frame${n}_nopadding.png`;
+		if (key === 'frame') return `${_tgsFolder('frame')}${_tgsTagged(it, n, '')}`;
+		return `${_tgsFolder('pad')}${_tgsTagged(it, n, '')}`;
 	}
 
 	/** Immediate enqueue + monotonic token, mirroring the GIF side's scheduleApng. The cache is
@@ -6798,8 +5524,7 @@ input[type="range"] { min-height: 48px; height: 48px; padding: 0 16px; }
 		/* The uploaded TGS is already Lottie JSON after decompression. Publish that
 		   result immediately; every raster output then reuses the single frames512
 		   render and only performs its own resize / palette / container encode. */
-		if (G.tgsCells.lottie) _applyTgsBuild(it, 'lottie', _tgsLottieResult(it));
-		for (const key of TGS_ALL_KEYS.filter(k => k !== 'lottie' && G.tgsCells[k])) scheduleTgsBuild(it, key);
+		for (const key of TGS_ALL_KEYS.filter(k => G.tgsCells[k])) scheduleTgsBuild(it, key);
 		updateStats();
 	}
 
@@ -6845,36 +5570,16 @@ input[type="range"] { min-height: 48px; height: 48px; padding: 0 16px; }
 						apngAutoFit: G.tgsSettings.apng512.autoFit,
 						apngFps: G.tgsSettings.apng512.fps,
 						apngMaxColors: G.tgsSettings.apng512.maxColors,
-						dcLoops: G.tgsSettings.discord.loops,
-						dcAutoFit: G.tgsSettings.discord.autoFit,
-						dcFps: G.tgsSettings.discord.fps,
-						dcMaxColors: G.tgsSettings.discord.maxColors,
-						webpLossless: G.tgsSettings.webp.lossless,
-						webpQuality: G.tgsSettings.webp.quality,
-						webpLoops: G.tgsSettings.webp.loops,
-						webpAutoFit: G.tgsSettings.webp.autoFit,
-						webpFps: G.tgsSettings.webp.fps,
-						webpMaxColors: G.tgsSettings.webp.maxColors,
-						lineLoops: G.tgsSettings.line.loops,
-						lineAutoFit: G.tgsSettings.line.autoFit,
-						lineFps: G.tgsSettings.line.fps,
-						lineMaxColors: G.tgsSettings.line.maxColors,
-						imessageLoops: G.tgsSettings.imessage.loops,
-						imessageSize: G.tgsSettings.imessage.size,
 					},
 					refs: {},
 					animStart: performance.now(),
 					lastAnimIdx: -1,
 					lastApng: null,
-					lastDc: null,
-					lastWebp: null,
 					lastFramePng: null,
 					lastPadPng: null,
-					lastLine: null,
 					lastLottieJson: null,
-					lastIMessage: null,
 					timers: {},
-					tokens: { apng: 0, discord: 0, webp: 0, frame: 0, pad: 0, line: 0, lottie: 0, imessage: 0 },
+					tokens: { apng: 0, frame: 0, pad: 0 },
 					stats: {},
 				};
 				tgsItems.push(it);
@@ -6904,87 +5609,7 @@ input[type="range"] { min-height: 48px; height: 48px; padding: 0 16px; }
 		_tgsFileInput.addEventListener('change', () => { if (_tgsFileInput.files.length) _addTgsFiles(Array.from(_tgsFileInput.files)); _tgsFileInput.value = ''; });
 	}
 
-	/* ── v9: Tool Box TGS cards ── */
-	toolCard({
-		key: 'tgs2apng', no: '09', title: 'TGS → APNG 512', accept: '.tgs', match: /\.tgs$/i,
-		hint: 'DROP TGS · CLICK TO BROWSE', button: 'Export APNG 512',
-		body: '<div class="row"><span>LOOP · 0 = ∞</span><input class="bf-field" type="number" min="0" max="99" step="1" value="0" data-t="loops" /></div>',
-		process: async (file, div) => {
-			const bytes = new Uint8Array(await file.arrayBuffer());
-			const lottieData = await _decompressTgs(bytes);
-			const { frames } = await _renderLottieFrames(lottieData, CS);
-			const loops = parseInt(div.querySelector('[data-t="loops"]').value) || 0;
-			const data = await C.encodeApng(frames, CS, CS, loops);
-			return [{ name: file.name.replace(/\.tgs$/i, '.png'), data, type: 'image/png' }];
-		},
-	});
-	toolCard({
-		key: 'tgs2png', no: '10', title: 'TGS → PNG 512', accept: '.tgs', match: /\.tgs$/i,
-		hint: 'DROP TGS · CLICK TO BROWSE', button: 'Export PNG (Frame 1)',
-		body: '',
-		process: async (file, _div) => {
-			const bytes = new Uint8Array(await file.arrayBuffer());
-			const lottieData = await _decompressTgs(bytes);
-			const { frames } = await _renderLottieFrames(lottieData, CS);
-			const data = await C.encodePng(frames[0].rgba, CS, CS);
-			return [{ name: file.name.replace(/\.tgs$/i, '.png'), data, type: 'image/png' }];
-		},
-	});
-	toolCard({
-		key: 'tgs2pack', no: '11', title: 'TGS → RASTER PACK', accept: '.tgs', match: /\.tgs$/i,
-		hint: 'DROP TGS · CLICK TO BROWSE', button: 'Export Pack · ZIP',
-		body: '',
-		process: async (file, _div) => {
-			const bytes = new Uint8Array(await file.arrayBuffer());
-			const lottieData = await _decompressTgs(bytes);
-			const r512 = await _renderLottieFrames(lottieData, CS);
-			const r320 = await _renderLottieFrames(lottieData, 320);
-			const base = file.name.replace(/\.tgs$/i, '');
-			const apng512 = await C.encodeApng(r512.frames, CS, CS, 0);
-			const apng320 = await C.encodeApng(r320.frames, 320, 320, 0);
-			const webp = await _buildTgsWebp(r512.frames, true, 90, 0);
-			const png512 = await C.encodePng(r512.frames[0].rgba, CS, CS);
-			const box = C.boundingBox(r512.frames[0].rgba, CS, CS);
-			const pngCrop = box ? await C.encodePng(C.cropRgba(r512.frames[0].rgba, CS, CS, box), box.w, box.h) : png512;
-			return [
-					{ name: '512APNG/' + base + '.png', data: apng512, type: 'image/png' },
-					{ name: '320APNG/' + base + '_320.png', data: apng320, type: 'image/png' },
-				{ name: 'WEBP/' + base + '.webp', data: webp, type: 'image/webp' },
-				{ name: '512PNG/' + base + '.png', data: png512, type: 'image/png' },
-				{ name: '512PNGNOPADDING/' + base + '_crop.png', data: pngCrop, type: 'image/png' },
-			];
-		},
-	});
-
-
 	/* ── v12 helper functions ── */
-	function canvasResize(rgba, w, h, ow, oh, mode) {
-		const src = document.createElement('canvas'); src.width = w; src.height = h;
-		src.getContext('2d').putImageData(new ImageData(new Uint8ClampedArray(rgba instanceof Uint8ClampedArray ? rgba : new Uint8ClampedArray(rgba.buffer || rgba)), w, h), 0, 0);
-		const dst = document.createElement('canvas'); dst.width = ow; dst.height = oh;
-		const ctx = dst.getContext('2d', { willReadFrequently: true });
-		if (mode === 'nearest') { ctx.imageSmoothingEnabled = false; }
-		else { ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = mode === 'high' ? 'high' : 'medium'; }
-		ctx.drawImage(src, 0, 0, w, h, 0, 0, ow, oh);
-		return new Uint8Array(ctx.getImageData(0, 0, ow, oh).data);
-	}
-	function removeBg(rgba, w, h, tol) {
-		const out = new Uint8Array(rgba);
-		const tr = rgba[0], tg = rgba[1], tb = rgba[2], thresh = (tol / 100) * 441.67;
-		const vis = new Uint8Array(w * h);
-		const q = [0, w - 1, (h - 1) * w, h * w - 1].filter(v => v >= 0 && v < w * h);
-		while (q.length) {
-			const idx = q.pop(); if (idx < 0 || idx >= w * h || vis[idx]) continue;
-			vis[idx] = 1; const pi = idx * 4;
-			const dr = out[pi]-tr, dg = out[pi+1]-tg, db = out[pi+2]-tb;
-			if (Math.sqrt(dr*dr+dg*dg+db*db) > thresh) continue;
-			out[pi+3] = 0;
-			const col = idx % w;
-			if (col < w-1) q.push(idx+1); if (col > 0) q.push(idx-1);
-			q.push(idx+w, idx-w);
-		}
-		return out;
-	}
 	async function _compressTgs(text) {
 		const cs = new CompressionStream('gzip'); const w = cs.writable.getWriter();
 		w.write(new TextEncoder().encode(text)); w.close();
@@ -6994,72 +5619,7 @@ input[type="range"] { min-height: 48px; height: 48px; padding: 0 16px; }
 		const out = new Uint8Array(tot); let off = 0;
 		for (const c of chunks) { out.set(c, off); off += c.length; } return out;
 	}
-	function decodePngFile(f) {
-		return new Promise((res, rej) => {
-			const url = URL.createObjectURL(f); const img = new Image();
-			img.onload = () => {
-				const cv = document.createElement('canvas'); cv.width = img.width; cv.height = img.height;
-				const ctx = cv.getContext('2d', { willReadFrequently: true }); ctx.drawImage(img, 0, 0);
-				const id = ctx.getImageData(0, 0, img.width, img.height);
-				URL.revokeObjectURL(url); res({ rgba: new Uint8Array(id.data.buffer), w: img.width, h: img.height });
-			}; img.onerror = rej; img.src = url;
-		});
-	}
 
-	/* ── v12 Tool Cards ── */
-	/* 12 · PNG SEQUENCE → APNG */
-	toolCard({ key:'pngseq_apng', no:'12', title:'PNG SEQUENCE → APNG', accept:'.png,image/png', match:/\.png$/i,
-		hint:'DROP PNGs IN ORDER · CLICK TO BROWSE', button:'Export APNG', multi: true,
-		body:'<div class="row"><span>DELAY · MS</span><input class="bf-field" type="number" min="1" max="9999" step="1" value="100" data-t="delay" /></div><div class="row"><span>LOOPS (0=∞)</span><input class="bf-field" type="number" min="0" max="999" step="1" value="0" data-t="loops" /></div>',
-		processAll: async (files, div) => {
-			const delay = intVal(div.querySelector('[data-t="delay"]'), 1, 9999, 100);
-			const loops = intVal(div.querySelector('[data-t="loops"]'), 0, 999, 0);
-			const frames = [];
-			for (const f of files) { const { rgba, w, h } = await decodePngFile(f); frames.push({ rgba, w, h, delay }); }
-			return [{ name: files[0].name.replace(/\.png$/i,'') + '_seq.png', data: await C.encodeApng(frames, frames[0].w, frames[0].h, loops), type: 'image/png' }];
-		},
-	});
-	/* 13 · PNG SEQUENCE → WEBP */
-	toolCard({ key:'pngseq_webp', no:'13', title:'PNG SEQUENCE → WEBP', accept:'.png,image/png', match:/\.png$/i,
-		hint:'DROP PNGs IN ORDER · CLICK TO BROWSE', button:'Export WEBP', multi: true,
-		body:'<div class="row"><span>DELAY · MS</span><input class="bf-field" type="number" min="1" max="9999" step="1" value="100" data-t="delay" /></div><div class="row"><span>LOOPS (0=∞)</span><input class="bf-field" type="number" min="0" max="999" step="1" value="0" data-t="loops" /></div><div class="row"><span>QUALITY</span><input class="bf-field" type="number" min="1" max="100" step="1" value="90" data-t="quality" /></div>',
-		processAll: async (files, div) => {
-			const delay = intVal(div.querySelector('[data-t="delay"]'), 1, 9999, 100);
-			const loops = intVal(div.querySelector('[data-t="loops"]'), 0, 999, 0);
-			const quality = intVal(div.querySelector('[data-t="quality"]'), 1, 100, 90);
-			const frames = [];
-			for (const f of files) { const { rgba, w, h } = await decodePngFile(f); frames.push({ rgba, w, h, delay }); }
-			return [{ name: files[0].name.replace(/\.png$/i,'') + '_seq.webp', data: await C.muxAnimatedWebp(frames, loops, quality, true), type: 'image/webp' }];
-		},
-	});
-	/* 14 · SPRITE SHEET → APNG / FRAMES */
-	toolCard({ key:'spritesheet', no:'14', title:'SPRITE SHEET → APNG / FRAMES', accept:'.png,image/png', match:/\.png$/i,
-		hint:'DROP SPRITE SHEET PNG · CLICK TO BROWSE', button:'Export',
-		body:'<div class="row"><span>COLS</span><input class="bf-field" type="number" min="1" max="64" step="1" value="4" data-t="cols" /><span>ROWS</span><input class="bf-field" type="number" min="1" max="64" step="1" value="4" data-t="rows" /></div><div class="row"><span>DELAY · MS</span><input class="bf-field" type="number" min="1" max="9999" step="1" value="100" data-t="delay" /></div><div class="row"><span>FORMAT</span><span class="bf-seg" data-t="fmt"><button class="bf-seg-btn bf-on" data-v="apng">APNG</button><button class="bf-seg-btn" data-v="webp">WEBP</button><button class="bf-seg-btn" data-v="frames">Frames·ZIP</button></span></div>',
-		process: async (f, div) => {
-			const { rgba, w, h } = await decodePngFile(f);
-			const cols = intVal(div.querySelector('[data-t="cols"]'), 1, 64, 4);
-			const rows = intVal(div.querySelector('[data-t="rows"]'), 1, 64, 4);
-			const delay = intVal(div.querySelector('[data-t="delay"]'), 1, 9999, 100);
-			const fmt = (div.querySelector('[data-t="fmt"] .bf-on') || {}).dataset?.v || 'apng';
-			const cw = Math.floor(w / cols), ch = Math.floor(h / rows);
-			if (cw < 1 || ch < 1) throw new Error('CELL TOO SMALL');
-			const base = f.name.replace(/\.png$/i, ''), frames = [];
-			for (let r2 = 0; r2 < rows; r2++) for (let c = 0; c < cols; c++)
-				frames.push({ rgba: C.cropRgba(rgba, w, h, { x: c*cw, y: r2*ch, w: cw, h: ch }), w: cw, h: ch, delay });
-			if (fmt === 'frames') return Promise.all(frames.map((fr, i) => C.encodePng(fr.rgba, fr.w, fr.h).then(data => ({ name: base + '/' + pad2(i+1) + '.png', data, type: 'image/png' }))));
-			if (fmt === 'webp') return [{ name: base + '_sheet.webp', data: await C.muxAnimatedWebp(frames, 0, 90, true), type: 'image/webp' }];
-			return [{ name: base + '_sheet.png', data: await C.encodeApng(frames, cw, ch, 0), type: 'image/png' }];
-		},
-	});
-	/* 15 · TGS → JSON */
-	toolCard({ key:'tgs2json', no:'15', title:'TGS → JSON (LOTTIE)', accept:'.tgs', match:/\.tgs$/i,
-		hint:'DROP TGS · EXPORTS JSON', button:'Export JSON',
-		process: async f => {
-			const json = await _decompressTgs(new Uint8Array(await f.arrayBuffer()));
-			return [{ name: f.name.replace(/\.tgs$/i, '.json'), data: new TextEncoder().encode(JSON.stringify(json, null, 2)), type: 'application/json' }];
-		},
-	});
 	/* ── JSON (Lottie) → TGS — standalone uploader + export panel ──
 	   Drag-drop area feeds an export list where each file shows its status, size
 	   (input → gzipped .tgs), a per-row download + remove, plus a bulk ZIP. */
@@ -7170,53 +5730,8 @@ input[type="range"] { min-height: 48px; height: 48px; padding: 0 16px; }
 		render();
 	})();
 	/* 17 · GIF → SPRITE SHEET */
-	toolCard({ key:'gif2sheet', no:'17', title:'GIF → SPRITE SHEET', accept:'.gif,image/gif', match:/\.gif$/i,
-		hint:'DROP GIF · CLICK TO BROWSE', button:'Export PNG Sheet',
-		body:'<div class="row"><span>SCALE ×</span><input class="bf-field" type="number" min="1" max="16" step="1" value="1" data-t="scale" /></div><div class="row"><span>COLS (0=auto)</span><input class="bf-field" type="number" min="0" max="64" step="1" value="0" data-t="cols" /></div>',
-		process: async (f, div) => {
-			const gif = C.decodeGif(await readBuf(f));
-			const sc = intVal(div.querySelector('[data-t="scale"]'), 1, 16, 1);
-			let cols = intVal(div.querySelector('[data-t="cols"]'), 0, 64, 0) || Math.ceil(Math.sqrt(gif.frames.length));
-			const rows = Math.ceil(gif.frames.length / cols);
-			const fw = gif.width * sc, fh = gif.height * sc;
-			const cv = document.createElement('canvas'); cv.width = fw * cols; cv.height = fh * rows;
-			const ctx = cv.getContext('2d', { willReadFrequently: true });
-			for (let i = 0; i < gif.frames.length; i++) {
-				const col = i % cols, row = Math.floor(i / cols);
-				const rgba = sc === 1 ? gif.frames[i].rgba : nnResize(gif.frames[i].rgba, gif.width, gif.height, fw, fh);
-				ctx.putImageData(new ImageData(new Uint8ClampedArray(rgba instanceof Uint8ClampedArray ? rgba : new Uint8ClampedArray(rgba.buffer || rgba)), fw, fh), col * fw, row * fh);
-			}
-			const sheet = new Uint8Array(ctx.getImageData(0, 0, fw*cols, fh*rows).data.buffer);
-			return [{ name: gifBase(f.name) + '_sheet.png', data: await C.encodePng(sheet, fw*cols, fh*rows), type: 'image/png' }];
-		},
-	});
 	/* 18 · IMAGE RESIZE */
-	toolCard({ key:'imgresize', no:'18', title:'IMAGE RESIZE', accept:'.png,.gif,image/png,image/gif,image/jpeg', match:/\.(png|gif|jpe?g)$/i,
-		hint:'DROP IMAGE · CLICK TO BROWSE', button:'Export PNG',
-		body:'<div class="row"><span>W × H · PX</span><input class="bf-field" type="number" min="1" max="8192" step="1" value="512" data-t="ow" style="width:64px"/> × <input class="bf-field" type="number" min="1" max="8192" step="1" value="512" data-t="oh" style="width:64px"/></div><div class="row"><label style="display:flex;gap:6px;align-items:center"><input type="checkbox" checked data-t="aspect"/> Keep aspect</label></div><div class="row"><span>INTERP</span><span class="bf-seg" data-t="interp"><button class="bf-seg-btn" data-v="nearest">Nearest</button><button class="bf-seg-btn bf-on" data-v="high">Smooth</button><button class="bf-seg-btn" data-v="medium">Bilinear</button></span></div>',
-		process: async (f, div) => {
-			let ow = intVal(div.querySelector('[data-t="ow"]'), 1, 8192, 512);
-			let oh = intVal(div.querySelector('[data-t="oh"]'), 1, 8192, 512);
-			const keepAspect = div.querySelector('[data-t="aspect"]').checked;
-			const interp = (div.querySelector('[data-t="interp"] .bf-on') || {}).dataset?.v || 'high';
-			let rgba, w, h;
-			if (/\.gif$/i.test(f.name)) { const gif = C.decodeGif(await readBuf(f)); rgba = gif.frames[0].rgba; w = gif.width; h = gif.height; }
-			else { const d = await decodePngFile(f); rgba = d.rgba; w = d.w; h = d.h; }
-			if (keepAspect) { const ratio = Math.min(ow/w, oh/h); ow = Math.max(1, Math.round(w*ratio)); oh = Math.max(1, Math.round(h*ratio)); }
-			const out = interp === 'nearest' ? nnResize(rgba, w, h, ow, oh) : canvasResize(rgba, w, h, ow, oh, interp);
-			return [{ name: f.name.replace(/\.[^.]+$/, '') + '_' + ow + 'x' + oh + '.png', data: await C.encodePng(out, ow, oh), type: 'image/png' }];
-		},
-	});
 	/* 19 · BG REMOVER */
-	toolCard({ key:'bgremove', no:'19', title:'BG REMOVER', accept:'.png,image/png', match:/\.png$/i,
-		hint:'DROP PNG · FLOOD FILL FROM CORNERS', button:'Export Transparent PNG',
-		body:'<div class="row"><span>TOLERANCE</span><input class="bf-field" type="number" min="0" max="100" step="1" value="20" data-t="tol" /> %</div>',
-		process: async (f, div) => {
-			const { rgba, w, h } = await decodePngFile(f);
-			const tol = intVal(div.querySelector('[data-t="tol"]'), 0, 100, 20);
-			return [{ name: f.name.replace(/\.png$/i, '_nobg.png'), data: await C.encodePng(removeBg(rgba, w, h, tol), w, h), type: 'image/png' }];
-		},
-	});
 
 	function updateToc() {
 		const toc = document.getElementById('toc');
@@ -7277,31 +5792,20 @@ input[type="range"] { min-height: 48px; height: 48px; padding: 0 16px; }
 
 	const STATS_FORMAT_META = {
 		apng: { label: 'SIGNAL・512APNG', limit: 300 * 1024 },
-		discord: { label: 'DISCORD・320APNG', limit: 512 * 1024 },
 		tgs: { label: 'TELEGRAM・TGS', limit: 64 * 1024 },
-		lottie: { label: 'TELEGRAM・LOTTIE JSON', limit: 0 },
-		webp: { label: 'WHATSAPP・WEBP', limit: 100 * 1024 },
 		frame: { label: 'STATIC・512PNG', limit: 0 },
 		pad: { label: 'STATIC・NO PADDING', limit: 0 },
-		line: { label: 'LINE・APNG 270', limit: 1024 * 1024 },
-		imessage: { label: 'IMESSAGE・APNG', limit: 500 * 1024 },
 	};
-	const GIF_STATS_KEYS = ['discord', 'line', 'apng', 'imessage', 'tgs', 'lottie', 'webp', 'frame', 'pad'];
-	const TGS_STATS_KEYS = ['lottie', 'frame', 'pad', 'apng', 'discord', 'line', 'imessage', 'webp'];
+	const GIF_STATS_KEYS = ['apng', 'tgs', 'frame', 'pad'];
+	const TGS_STATS_KEYS = ['frame', 'pad', 'apng'];
 
 	function _cachedOutputSize(scope, key, it) {
 		const statSize = it.stats?.[key]?.size;
 		if (statSize != null) return statSize;
 		if (key === 'apng') return it.lastApng?.length || null;
-		if (key === 'discord') return it.lastDc?.length || null;
-		if (key === 'webp') return it.lastWebp?.length || null;
 		if (scope === 'gif' && key === 'tgs') return it.lastTgs?.tgs?.length || null;
-		if (scope === 'gif' && key === 'lottie') return it.lastLottieJson?.length || null;
-		if (scope === 'tgs' && key === 'lottie') return it.lastLottieJson?.length || null;
 		if (key === 'frame') return it.lastFramePng?.length || null;
 		if (key === 'pad') return it.lastPadPng?.length || null;
-		if (key === 'line') return it.lastLine?.length || null;
-		if (key === 'imessage') return it.lastIMessage?.length || null;
 		return null;
 	}
 
@@ -7496,44 +6000,10 @@ input[type="range"] { min-height: 48px; height: 48px; padding: 0 16px; }
 				_setOutputState(it, key, 'built', { size: data.length });
 				return [{ name: `${fd('apng')}${it.base}.png`, data }];
 			}
-			if (key === 'discord') {
-				_setOutputState(it, key, it.lastDc ? 'built' : 'processing', it.lastDc ? { size: it.lastDc.length } : null);
-				const data = it.lastDc || await buildApng320(it);
-				it.lastDc = data;
-				_setOutputState(it, key, 'built', { size: data.length });
-				return [{ name: `${fd('discord')}${it.base}_320.png`, data }];
-			}
-			if (key === 'line') {
-				_setOutputState(it, key, it.lastLine ? 'built' : 'processing', it.lastLine ? { size: it.lastLine.length } : null);
-				const data = it.lastLine || await buildApngLine(it);
-				it.lastLine = data;
-				_setOutputState(it, key, 'built', { size: data.length });
-				return [{ name: `${fd('line')}${it.base}_line.png`, data }];
-			}
-			if (key === 'imessage') {
-				_setOutputState(it, key, it.lastIMessage ? 'built' : 'processing', it.lastIMessage ? { size: it.lastIMessage.length } : null);
-				const data = it.lastIMessage || await buildImessage(it);
-				it.lastIMessage = data;
-				_setOutputState(it, key, 'built', { size: data.length });
-				return [{ name: `${fd('imessage')}${it.base}_imessage.png`, data }];
-			}
-			if (key === 'webp') {
-				_setOutputState(it, key, it.lastWebp ? 'built' : 'processing', it.lastWebp ? { size: it.lastWebp.length } : null);
-				const data = it.lastWebp || await buildWebp(it);
-				it.lastWebp = data;
-				_setOutputState(it, key, 'built', { size: data.length });
-				return [{ name: `${fd('webp')}${it.base}.webp`, data }];
-			}
 			if (key === 'tgs') {
 				const enc = it.lastTgs || await buildGifTgs(it);
 				return [{ name: `${fd('tgs')}${it.base}.tgs`, data: enc.tgs }];
 			}
-			if (key === 'lottie') {
-					_setOutputState(it, key, it.lastLottieJson ? 'built' : 'processing', it.lastLottieJson ? { size: it.lastLottieJson.length } : null);
-					const data = it.lastLottieJson || buildGifLottie(it).data;
-					_setOutputState(it, key, 'built', { size: data.length });
-					return [{ name: `${fd('lottie')}${it.base}.json`, data }];
-				}
 			if (key === 'frame' || key === 'pad') {
 				_setOutputState(it, key, 'processing');
 				const f = currentFrame(it);
@@ -7728,17 +6198,9 @@ input[type="range"] { min-height: 48px; height: 48px; padding: 0 16px; }
 			s.querySelectorAll('.bf-seg-btn').forEach(b => b.classList.toggle('bf-on', b.dataset.v === v));
 		};
 		set('gtApng512Loops', S.apng512.loops);
-		set('gtApng320Size', S.discord.size);
-		set('gtApng320Loops', S.discord.loops);
-		seg('gtWebpSeg', S.webp.lossless ? 'lossless' : 'lossy');
-		set('gtWebpQ', S.webp.quality);
-		set('gtWebpLoops', S.webp.loops);
 		seg('gtFrameSeg', S.frame.mode);
 		set('gtFrameNum', S.frame.num);
 		seg('gtPadSeg', S.pad.mode);
-		set('gtLineLoops', S.line.loops);
-		seg('gtImessageSizeSeg', String(S.imessage.size));
-		set('gtImessageLoops', S.imessage.loops);
 	}
 
 	function updateTgsSettingsSections() {
@@ -7767,18 +6229,6 @@ input[type="range"] { min-height: 48px; height: 48px; padding: 0 16px; }
 		});
 		[
 			['gtApng512Loops', v => { G.tgsSettings.apng512.loops = clamp(Math.round(+v) || 0, 0, 99); }],
-			['gtApng320Size', v => {
-				const sz = clamp(Math.round(+v) || 320, 64, 512);
-				if (G.tgsSettings.discord.size !== sz) {
-					G.tgsSettings.discord.size = sz;
-					tgsItems.forEach(it => scheduleTgsBuild(it, 'discord'));
-				}
-			}],
-			['gtApng320Loops', v => { G.tgsSettings.discord.loops = clamp(Math.round(+v) || 0, 0, 99); }],
-			['gtWebpQ', v => { G.tgsSettings.webp.quality = clamp(Math.round(+v) || 90, 1, 100); }],
-			['gtWebpLoops', v => { G.tgsSettings.webp.loops = clamp(Math.round(+v) || 0, 0, 99); }],
-			['gtLineLoops', v => { G.tgsSettings.line.loops = clamp(Math.round(+v) || 1, 1, 4); }],
-			['gtImessageLoops', v => { G.tgsSettings.imessage.loops = clamp(Math.round(+v) || 0, 0, 99); }],
 			['gtFrameNum', v => {
 				G.tgsSettings.frame.num = Math.max(1, Math.round(+v) || 1);
 				tgsItems.forEach(it => _onTgsFrameModeChanged(it));
@@ -7798,8 +6248,6 @@ input[type="range"] { min-height: 48px; height: 48px; padding: 0 16px; }
 				saveSettings();
 			});
 		};
-		onSeg('gtWebpSeg', v => { G.tgsSettings.webp.lossless = v === 'lossless'; });
-		onSeg('gtImessageSizeSeg', v => { G.tgsSettings.imessage.size = +v; });
 		onSeg('gtFrameSeg', v => { G.tgsSettings.frame.mode = v; tgsItems.forEach(it => _onTgsFrameModeChanged(it)); });
 		onSeg('gtPadSeg', v => { G.tgsSettings.pad.mode = v; tgsItems.forEach(it => _onTgsFrameModeChanged(it)); });
 		const clearOld = document.getElementById('clearAllTgs');
@@ -7808,7 +6256,6 @@ input[type="range"] { min-height: 48px; height: 48px; padding: 0 16px; }
 			clearOld.replaceWith(clearBtn);
 			clearBtn.addEventListener('click', () => {
 				tgsItems.splice(0).forEach(it => {
-					if (it._webpBlobUrl) URL.revokeObjectURL(it._webpBlobUrl);
 					it.el?.remove();
 				});
 				_refreshTgsUI();
@@ -7843,18 +6290,6 @@ input[type="range"] { min-height: 48px; height: 48px; padding: 0 16px; }
 			const f = it.frames512.frames[idx];
 			_drawTgsPreview(it.refs.srcCv, f.rgba, CS, false);
 			_drawTgsPreview(it.refs.apngCv, f.rgba, CS, false);
-			_drawTgsPreview(it.refs.lottieCv, f.rgba, CS, false);
-			_drawTgsPreview(it.refs.webpCv, f.rgba, CS, false);
-			const size = _tgs320Size();
-			const tiny = _resizeTgsFrames([f], size)[0];
-			_drawTgsPreview(it.refs.dcCv, tiny.rgba, size, true);
-			const lineTiny = _resizeTgsFrames([f], 270)[0];
-			_drawTgsPreview(it.refs.lineCv, lineTiny.rgba, 270, true);
-			if (it.refs.imCv) {
-				const imSize = clamp(Math.round(+it.settings.imessageSize) || 408, 300, 618);
-				const imTiny = _resizeTgsFrames([f], imSize)[0];
-				_drawTgsPreview(it.refs.imCv, imTiny.rgba, imSize, true);
-			}
 		}
 		requestAnimationFrame(_tickStableTgs);
 	}

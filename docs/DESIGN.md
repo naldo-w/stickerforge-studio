@@ -251,7 +251,7 @@ Dark mode is a straight inversion toggled by adding the `.theme-dark` class to `
 
 ## Elevation & Depth
 
-There is effectively **one elevation level**: flat surface + 1px hairline border. The only depth cue beyond that is the Settings/About modal's `box-shadow: 0 12px 28px rgba(10,10,10,.12)` plus a `backdrop-filter: blur` scrim — reserved for true overlays (modal, drag-and-drop full-screen overlay, toolbox modal). Nothing else in the system uses shadow.
+There is effectively **one elevation level**: flat surface + 1px hairline border. The only depth cue beyond that is the Settings/About modal's `box-shadow: 0 12px 28px rgba(10,10,10,.12)` plus a `backdrop-filter: blur` scrim — reserved for true overlays (modal, drag-and-drop full-screen overlay). Nothing else in the system uses shadow.
 
 ## Shapes
 
@@ -276,14 +276,14 @@ There is effectively **one elevation level**: flat surface + 1px hairline border
 - **`.item` / `.item-head`** — one collapsible section per uploaded file; the collapsed header shows a compact per-format completion summary (`.item-status .st`) as small accent-progress tiles.
 - **`.cell` / `.cell-h` / `.cell-b`** — one output-format card per cell inside a file's panel; cell header is a progress-gradient bar that fills as that format builds, switches to a striped "processing" animation mid-build, and turns `{colors.fail}` orange on failure.
 - **`.stats-card` / `.stats-row`** — the Output Stats view's per-format summary card, same progress-gradient language as `.cell-h`.
-- **`.ws-tab`** — workspace-view format tabs (Tool Box results), same progress-fill idiom again — this repetition across three unrelated components (`.cell-h`, `.stats-card-h`, `.ws-tab`) is a deliberate, explicitly-commented pattern: progress is always "this element's background fills toward accent," never a separate bar.
+- **`.ws-tab`** — workspace-view format tabs (one per output inside an expanded file panel), same progress-fill idiom again — this repetition across three unrelated components (`.cell-h`, `.stats-card-h`, `.ws-tab`) is a deliberate, explicitly-commented pattern: progress is always "this element's background fills toward accent," never a separate bar.
 
 ### Cards & tables
 - **`.info-card`** — used for About/License content blocks: hairline border, `{colors.field}`-filled header bar, same visual language as `.s-card` in Settings (explicitly cross-referenced in the CSS).
 - **`.spec-table`** — the platform-spec comparison table: hairline cell borders, `{colors.field}` header row, format names shown as small accent-filled tags (`.fmt`).
 
 ### Modals
-- **`.modal` / `.modal-panel`** — Settings / About / License live in one tabbed modal (`.tab-page`); the toolbox has its own separate modal (`#toolboxModal`) reusing the same panel styling.
+- **`.modal` / `.modal-panel`** — Settings / FAQ / License live in one tabbed modal (`.tab-page`). The JSON → TGS converter has its own modal (`.modal-panel--j2t`): header with a full-width divider, file results as `.stats-card`-style cards (field header that fills accent when ready, `{colors.fail}` on error, borderless split action row), and a full-screen Faculty Glyphic drop cue while dragging.
 
 ### Navigation
 - **`.toc`** (scroll table of contents) — a slim rail of dots pinned to the left edge that expands to show labels on hover/focus; the active section's dot fills accent and, on hover-expansion, morphs from a circle into a short vertical bar via transitioning `border-radius`/`width`/`height` — one of the only non-trivial motion sequences in the system.
@@ -313,4 +313,4 @@ There is effectively **one elevation level**: flat surface + 1px hairline border
 
 - There is no formal spacing token scale (no `{spacing.xs}/{spacing.sm}/...` ramp) — component padding/gap values are set ad hoc per rule rather than drawn from a shared scale. Anyone extending the system should match the nearest existing component's literal values rather than inventing a new token tier.
 - ~~The failure-state orange and danger red were hardcoded hex literals repeated across 9 call sites, with no dark-theme variant for the danger red.~~ Fixed: both are now `{colors.fail}`/`{colors.danger}` tokens in `:root`/`.theme-dark`. This also fixed a dead `[data-theme="dark"] .bf-btn--danger` selector that never matched anything (dark mode toggles via the `.theme-dark` body class, not a `data-theme` attribute) — the danger button silently kept its light-theme red in dark mode until now.
-- This document was reverse-engineered from the CSS in `index.html`'s `<style>` block (lines ~27–1504) rather than authored ahead of the implementation — component names above (`bf-btn`, `s-card`, etc.) are the actual CSS class names, not abstracted design-tool tokens, so cross-check against `index.html` directly for any pixel-level detail not called out here.
+- This document was reverse-engineered from the CSS in `index.html`'s `<style>` block (lines ~27–1540) rather than authored ahead of the implementation — component names above (`bf-btn`, `s-card`, etc.) are the actual CSS class names, not abstracted design-tool tokens, so cross-check against `index.html` directly for any pixel-level detail not called out here.
