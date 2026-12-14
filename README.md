@@ -21,23 +21,30 @@ preserved.
 
 ## What it does
 
-**GIF converter** — drop pixel-art GIFs, get one independent processing panel per
-file, with live animated previews for every output format:
+**GIF converter** — drop pixel-art GIFs; each file gets its own panel with live
+previews of every output:
 
-| Output | Target | Canvas |
+| Output | Target | Canvas | File |
+| --- | --- | --- | --- |
+| `TGS` | Telegram | 512 × 512 | `name.tgs` |
+| `512APNG` | Signal (and any APNG sticker platform) | 512 × 512 | `name.png` |
+| `512PNG` | static sticker / thumbnail | 512 × 512 | `name_frame.png` |
+| `512PNG NO PADDING` | static sticker, cropped to content | content bounds | `name_frame_nopadding.png` |
+
+**TGS converter** — drop Telegram `.tgs` stickers to get the raster versions:
+
+| Output | Canvas | File |
 | --- | --- | --- |
-| `APNG` | Signal, LINE, iMessage | 512 × 512 |
-| `320APNG` | Discord | 320 × 320 (configurable) |
-| `TGS` | Telegram | 512 × 512 |
-| `WEBP` | WhatsApp | 512 × 512 |
-| `PNG` | static sticker / thumbnail | 512 × 512, padded or cropped |
+| `512APNG` | 512 × 512 | `name.png` |
+| `512PNG` | 512 × 512 (pick first / middle / last / any frame) | `name_frame{n}.png` |
+| `512PNG NO PADDING` | content bounds | `name_frame{n}_nopadding.png` |
 
-**TGS converter** — drop Telegram `.tgs` stickers, get raster outputs for every
-other platform: 512APNG, 320APNG, WEBP, and single-frame PNG (first / last / mid
-/ custom, padded or cropped).
+APNG is exported with a `.png` extension — it is a valid PNG, and sticker
+platforms accept it under that name.
 
-**Tool Box** — one-shot mini converters for single-format jobs, without opening a
-full panel.
+**JSON → TGS** — the button in the top bar opens a converter: drag Lottie `.json`
+files onto the window, get gzipped Telegram `.tgs` files back (per-file download,
+or all as a ZIP).
 
 ## Platform specs
 
@@ -45,20 +52,14 @@ full panel.
 | --- | --- | --- | --- |
 | [Telegram](https://core.telegram.org/animated_stickers) | TGS (Lottie) | 512 × 512 | ≤ 64 KB |
 | [Signal](https://support.signal.org/hc/en-us/articles/360031836512-Stickers) | APNG | 512 × 512 | ≤ 300 KB (max 3 s) |
-| [Discord](https://support.discord.com/hc/en-us/articles/4402687377815-Tips-for-Sticker-Creators-FAQ) | APNG | 320 × 320 | ≤ 512 KB |
-| [WhatsApp](https://github.com/WhatsApp/stickers/wiki/Animation) | Animated WebP | 512 × 512 | ≈ ≤ 100 KB |
-| [LINE](https://creator.line.me/en/guideline/animationsticker/) | APNG | ≤ 320 × 270 | ≤ 1 MB — 5–20 frames, 1–4 loops, ≤ 4 s total |
-| [iMessage](https://developer.apple.com/design/human-interface-guidelines/imessage-apps-and-stickers) | APNG | 300–618 px (@3×) | ≤ 500 KB — shipped as an Xcode sticker pack |
 
 ## Usage
 
-1. **Add** — drop GIFs or `.tgs` files anywhere on the page, or use the Add
-   buttons. One panel per file.
-2. **Review** — each panel shows source info and live animated previews for every
-   output format.
-3. **Tune** — set defaults in Settings; override scale, FPS, frame range, loops or
-   quality inside any panel.
-4. **Export** — per format, per file, or all at once as a ZIP.
+1. **Add** — drop GIFs or `.tgs` files anywhere on the page. One panel per file.
+2. **Review** — each panel shows source info and live previews of every output.
+3. **Tune** — set defaults in Settings; override scale, FPS, frame range, loops
+   or the PNG frame inside any panel.
+4. **Export** — per output, per file, or all at once as a ZIP.
 
 ## Privacy
 
@@ -85,11 +86,9 @@ python3 -m http.server 4173
 - **TGS** — pixels emitted as vector rects, one precomp reused across 2 layers.
   The second copy is nudged by 0.4 px so the overlap fills the hairline seams
   that anti-aliased Lottie renderers show between adjacent rectangles.
-- **WEBP** — lossless VP8L delta frames with duplicate-frame dedup (lossy VP8
-  optional).
 - **PNG** — palette + adaptive filter, transparent background.
 - **TGS input** — `lottie-web` renders each frame to an off-screen canvas at
-  target size; frames are then assembled into the raster formats above.
+  512 × 512; frames are then assembled into the raster outputs above.
 
 ## Tools & acknowledgements
 
@@ -99,8 +98,6 @@ Built on the methods of:
   vector-rect approach
 - [apngasm](https://github.com/apngasm/apngasm) — APNG delta frames
 - [oxipng](https://github.com/shssoichiro/oxipng) — PNG adaptive filtering
-- [libwebp](https://github.com/webmproject/libwebp) — lossless VP8L, via the
-  browser's own encoder
 - [Lottie](https://airbnb.io/lottie/) — the animation format behind TGS
 
 Type: [Faculty Glyphic](https://fonts.google.com/specimen/Faculty+Glyphic) and

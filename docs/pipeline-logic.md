@@ -1,6 +1,16 @@
 # StickerForge Studio — 處理邏輯說明
 
-> 對應 `index.html`，HEAD `6d87286`。行號為撰寫時的位置，之後可能漂移；每項聲明皆經抽驗核對原始碼。
+> ## ⚠️ 目前狀態（2026-12 更新）
+>
+> **輸出格式已收斂**，目前只提供：
+> - **GIF →** TGS、512APNG、512PNG、512PNG No Padding
+> - **TGS →** 512APNG、512PNG、512PNG No Padding
+>
+> Discord 320APNG、LINE、iMessage、WebP、Lottie JSON 的編碼器仍在程式碼中，但**休眠**：由 `GIF_FORMATS` / `TGS_FORMATS` 白名單擋下，不排程、不顯示、不匯出（細節見 `CLAUDE.md`「Output formats (current scope)」）。下文凡提到這些格式的段落，描述的都是休眠中的程式碼路徑。
+>
+> 其他自本文撰寫以來的變動：APNG 以 `.png` 副檔名輸出；512APNG 編碼移到 Worker pool（無法啟動時自動退回主執行緒）；第 4 節多數問題已修，逐項狀態標在各條標題後。行號已大幅漂移，請以 `grep -n` 定位。
+
+> 原始撰寫：對應 `index.html`，HEAD `6d87286`。行號為撰寫時的位置，之後可能漂移；每項聲明皆經抽驗核對原始碼。
 > 本文由三個子代理平行萃取（GIF pipeline / TGS pipeline / 平台規格），再經交叉審核。子代理報告產出時安全分類器一度離線，故所有載入判斷（尤其 WebP 無損）皆由我在瀏覽器實測覆核，見各節註記。
 
 ---
@@ -53,7 +63,9 @@ App 是**單一 HTML 檔、單一 IIFE**（約 1720–5048 行），內含兩條
 - `dcScale`（1828）：Discord 320 畫布**永遠**用 `fit = maxFitScale(w,h,320)` 封頂；非 manual 模式下否則沿用 `effScale`。
 - `scaleAndCenter`（1195）：nearest-neighbor 整數放大（`(y/scale)|0`），floor 置中（`ox = floor((size-fw)/2)`，奇數餘量偏左上），透明底。
 
-### 1.4 六種輸出（input → bytes）
+### 1.4 輸出（input → bytes）
+
+> 現行範圍只有 **512APNG、TGS、PNG frame、PNG pad**；320APNG／WEBP／Lottie JSON 為休眠路徑。
 
 | 輸出 | 函式 | 鏈路 | 預設 / 上限 |
 |---|---|---|---|
@@ -135,6 +147,7 @@ App 是**單一 HTML 檔、單一 IIFE**（約 1720–5048 行），內含兩條
 
 ### 2.5 各輸出（`_buildTgsOutput` 4111）
 
+- （現行範圍：apng、frame、pad；discord／webp 為休眠路徑）
 - **apng/discord**：`quantizeFrames(src, colors)` → `encodeApng`。discord 特別之處：**先降尺寸再減色**（`_resizeTgsFrames` 在 quantize 前，因為平滑縮放會重新引入顏色），並以 `resizedByFps` Map 快取各 fps 的縮放結果。discord 尺寸 `_tgs320Size()` 64–512、預設 320。
 - **webp**：`_buildTgsWebp(quantizeFrames(f,colors), lossless, quality, loops)`。lossy 的 stage2 只走 quality，`colors` 恆 256 → `quantizeFrames` 為 no-op（見問題 §4-6）。
 - **frame/pad**：`_tgsSelectedFrame` → `encodePng`；pad 先 `boundingBox` 裁切，空幀回 `{skipped:true}`。
@@ -169,7 +182,7 @@ App 是**單一 HTML 檔、單一 IIFE**（約 1720–5048 行），內含兩條
 
 ### 🔴 高：影響正確性或使用者可感知
 
-**4-1. Export/Import 設定會靜默丟失全部 TGS 設定** ✅ 已核對（3465–3504）
+**4-1. Export/Import 設定會靜默丟失全部 TGS 設定** — ✅ **已修**（export 含 `tgsSettings`/`tgsCells`，import 逐子鍵合併並重新同步 TGS 開關與面板）
 localStorage 自動存檔（`saveSettings`/`loadSettings`）**有**完整 round-trip `tgsSettings`；但使用者手動的 **Export/Import JSON 完全不含任何 TGS 狀態**：
 - Export blob（3471）**既無 `tgsSettings` 也無 `tgsCells`**。
 - Import（3491）有一條 `if (s.tgsCells)` 分支，但因 export 從不寫 `tgsCells`，**這條分支是死的**；`s.tgsSettings` 則連讀都沒讀。
@@ -178,47 +191,49 @@ localStorage 自動存檔（`saveSettings`/`loadSettings`）**有**完整 round-
 > **後果**：使用者匯出設定備份／分享再匯入，會靜默丟掉全部 TGS 調校（AUTO-FIT、每格 FPS/MAX COLORS、discord 尺寸、webp 品質、frame/pad 模式、5 個資料夾名）。
 > **建議**：export blob 補上 `tgsSettings`/`tgsCells`；import 比照 `loadSettings` 加 `if (s.tgsSettings){...}` 的 per-subkey merge。
 
-**4-2. 「還原預設」不會重置已載入的 TGS 項目** ✅ 已核對（3435–3450 vs 3411–3428）
+**4-2. 「還原預設」不會重置已載入的 TGS 項目** — ✅ **已修**（TGS 側已有 per-item 重置迴圈並重新排程）
 GIF 側 reset 迴圈直接改寫每個已載入 item 的 `it.settings`；TGS 側只呼 `_refreshTgsPanel`（僅切換 cell 顯隱），**不動已開面板的 per-item 設定**。
 > **後果**：兩條管線行為不一致 —— 「還原預設」對 GIF 立即生效、對已開的 TGS 面板無效（只影響未來上傳）。
 > **建議**：TGS reset 也加 per-item 迴圈重置 `it.settings` 並重排建置，或明確在 UI 說明其只影響新上傳。
 
-**4-3. `pad` 空幀跳過時未清快取，可能吐出過期裁切** ⚠️ 未完全追完全部呼叫點
+**4-3. `pad` 空幀跳過時未清快取，可能吐出過期裁切** — ✅ **已修**（`_applyTgsBuild` 的 skipped 分支清空快取與尺寸）
 `_buildTgsOutput` 對空選幀回 `{skipped:true}`，`_applyTgsBuild` 早退、**不動 `it.lastPadPng`**；快取清空只發生在 `scheduleTgsBuild`。若先前非空幀留下 `lastPadPng`，之後 slider 切到空幀，`_collectTgsEntries` 的 cache-first 可能沿用**上一幀的裁切 PNG**。
 > **建議**：skip 分支明確 `it.lastPadPng = null` + `_clearOutputSize`。此項我未逐一追完呼叫點，建議實測確認再修。
 
 ### 🟡 中：一致性 / 潛在維護風險
 
-**4-4. 512APNG 與 320APNG 共用 `apngLoops`/`apngMaxColors`**（GIF 側，2338/2345）
+**4-4. 512APNG 與 320APNG 共用 `apngLoops`/`apngMaxColors`** — ⏸ **不適用**（320APNG 休眠）
 GIF 管線沒有 Discord 專屬的迴圈數／色數，但 TGS 管線**有**獨立的 `apng512` vs `discord`（1740）。同 app 兩側不對稱。
 
-**4-5. GIF 側 Discord 縮放無全域預設**（2775）
+**4-5. GIF 側 Discord 縮放無全域預設** — ⏸ **不適用**（Discord 休眠）
 `dcScaleMode:"fit"/dcManual:6` 硬編碼、無 `G` 對應，全域面板無法預設。
 
-**4-6. lossy WebP 的 AUTO-FIT 靜默停用 MAX COLORS**（TGS，4160–4166）
+**4-6. lossy WebP 的 AUTO-FIT 靜默停用 MAX COLORS** — ⏸ **不適用**（WebP 休眠）
 lossy webp 的 ladder 只走 quality、`colors` 恆 256 → `quantizeFrames` no-op。設計上正確（調色盤對 VP8 無意義），但 AUTO-FIT 開啟時 MAX COLORS 輸入完全失效；手動模式則仍會 quantize。屬「刻意但隱晦」，建議 UI 註記。
 
-**4-7. APNG 無重複幀 dedup，WebP 有**（1428 vs 2422）
+**4-7. APNG 無重複幀 dedup，WebP 有** — ✅ **已修**（`encodeApng` 先合併連續相同幀）
 `encodeApng` 對相同幀退回 1×1 dummy 仍發完整 fcTL/fdAT；WebP 直接併延遲。→ 近靜態 GIF 的 APNG 輸出比 WebP 多帶每幀 overhead。
 
-**4-8. `collectEntries`（2598）與 `_collectGifFormatEntries`（4736）近乎重複**
+**4-8. `collectEntries` 與 `_collectGifFormatEntries` 近乎重複** — ✅ **已修**（`collectEntries` 改為逐格式委派給 `_collectGifFormatEntries`）
 同一套 per-format 建置/快取邏輯維護在兩處，且錯誤處理不一致（前者 webp 有 try/catch 吞例外，後者沒有）—— 未來易漂移。
 
 ### 🟢 低：死碼 / vestigial
 
-- **4-9.** `skip` 輸入 UI 夾 0–30，但 `activeFrames` 內部支援 0–60（2698 vs 1881）—— 一半範圍面板無法輸入。
-- **4-10.** `saveSettings` 持久化以第二個 late-bound listener 陣列（3506）附掛，非集中在 `applyGlobal` —— 新增全域控制若忘了加進陣列會靜默不存檔。
-- **4-11.** `G.filePrefix`/`fileSuffix`（1728）GIF 管線未使用，也不在持久化清單 —— 疑似 vestigial。
-- **4-12.** `_normalizeRenderedTgsFrames` 全透明分支未更新 `totalFrames`（3654）—— frame slider max / 標籤 / 時長計算會與實際 1 幀不符（極端邊界）。
-- **4-13.** `normalized`/`normalizeScale`/`frameTransform`（3664）恆為 `false`/`1`/固定字串，無人讀取 —— 未實作功能的殘留 scaffold，命名誤導。
-- **4-14.** `_renderLottieFrames` 內空 `if(){}` 區塊（3618）—— 剝除後留下的空 guard。
-- **4-15.** `durationWarn`（Signal >3s）在面板建構時算一次、不隨 FPS 變更重算（3888）。因時長是來源屬性、resample 不改總時長，實務上無誤，但與其他 warn 皆 build-driven 的模式不一致。
+- **4-9.** ✅ **已修**（UI 上限改 60）——原述：`skip` 輸入 UI 夾 0–30，但 `activeFrames` 內部支援 0–60（2698 vs 1881）—— 一半範圍面板無法輸入。
+- **4-10.** ⚠️ **仍存在**——`saveSettings` 持久化以第二個 late-bound listener 陣列（3506）附掛，非集中在 `applyGlobal` —— 新增全域控制若忘了加進陣列會靜默不存檔。
+- **4-11.** ✅ **已移除**——`G.filePrefix`/`fileSuffix`（1728）GIF 管線未使用，也不在持久化清單 —— 疑似 vestigial。
+- **4-12.** ✅ **已修**（先依實際幀數更新 `totalFrames`）——原述：`_normalizeRenderedTgsFrames` 全透明分支未更新 `totalFrames`（3654）—— frame slider max / 標籤 / 時長計算會與實際 1 幀不符（極端邊界）。
+- **4-13.** ⚠️ **仍存在**——`normalized`/`normalizeScale`/`frameTransform`（3664）恆為 `false`/`1`/固定字串，無人讀取 —— 未實作功能的殘留 scaffold，命名誤導。
+- **4-14.** ✅ **已清除**——`_renderLottieFrames` 內空 `if(){}` 區塊（3618）—— 剝除後留下的空 guard。
+- **4-15.** ⚠️ **仍存在**（無實害）——`durationWarn`（Signal >3s）在面板建構時算一次、不隨 FPS 變更重算（3888）。因時長是來源屬性、resample 不改總時長，實務上無誤，但與其他 warn 皆 build-driven 的模式不一致。
 
 > **子代理 B 的 SUSPECT 5（WebP lossless 可能非真無損）已推翻** —— 我實測 `toBlob(...,1)` 產出 VP8L + 逐 byte round-trip 一致，工具的無損聲明成立。
 
 ---
 
 ## 5. 平台支援缺口
+
+> ⏸ **暫停**：格式已收斂到 TGS／512APNG／512PNG。本節為收斂前的研究紀錄（LINE 與 iMessage 的專屬輸出後來已實作，現與其他格式一同休眠），保留作為日後擴充的參考。
 
 > 每項數字附來源，標明一手（官方頁直接取得）或二手（第三方／論壇轉述）。查不到者明說，不杜撰。
 
