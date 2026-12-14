@@ -609,12 +609,7 @@ input[type="range"] { width: 100%; height: 22px; accent-color: var(--accent); cu
 #panelActions,
 #tgsActions { display: none !important; }
 .empty { cursor: pointer; }
-.toolgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 16px; padding: 24px 0 0; }
-/* toolbox overlay */
-#toolboxModal { display:none; position:fixed; inset:0; background:rgba(0,0,0,.55); z-index:200; align-items:flex-start; justify-content:center; overflow-y:auto; padding:40px 16px; }
-#toolboxModal.on { display:flex; }
-.modal-panel--toolbox { background:var(--paper); border:1px solid var(--line); border-radius:0; width:100%; max-width:960px; padding:0 0 24px; }
-/* JSON → TGS uploader + export panel — mirrors the toolbox modal's structure + .stats-card language */
+/* JSON → TGS uploader + export panel — uses the .stats-card language */
 .modal-panel--j2t { max-width: 560px; padding: 0 0 20px; gap: 0; }
 #json2tgsModal .modal-h { padding: 16px 20px; border-bottom: 1px solid var(--line); margin-bottom: 16px; min-height: 0; }
 .out-of-scope { display: none !important; }
@@ -659,19 +654,6 @@ input[type="range"] { width: 100%; height: 22px; accent-color: var(--accent); cu
 .j2t-card-actions { display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid var(--line); }
 .j2t-card-actions .bf-btn { border: 0; width: 100%; min-width: 0; }
 .j2t-card-actions .bf-btn + .bf-btn { border-left: 1px solid var(--line); }
-#toolboxModal .modal-h { display:flex; align-items:center; justify-content:space-between; padding:16px 20px; border-bottom:1px solid var(--line); margin-bottom:16px; }
-#toolboxModal .modal-title { font-weight:700; font-size:1.1em; letter-spacing:.04em; }
-#toolbox.toolgrid { padding:0 20px; }
-#toolboxBtn, #toolboxModal { display: none !important; }
-.tool { border: 1px solid var(--line); display: flex; flex-direction: column; background: var(--paper); }
-.tool-h { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 8px 10px; border-bottom: 1px solid var(--line); font-size: var(--text-note); letter-spacing: var(--label-track-lg); text-transform: uppercase; }
-.tool-h .no { opacity: .45; }
-.tool-b { display: flex; flex-direction: column; gap: 8px; padding: 10px; flex: 1; }
-.tool-drop { border: 1px dashed var(--line-strong); padding: 16px 10px; text-align: center; font-size: var(--text-note); letter-spacing: var(--label-track-sm); cursor: pointer; opacity: .75; }
-.tool-drop:hover, .tool-drop.over { background: var(--field); opacity: 1; }
-.tool .files { font-size: var(--text-note); letter-spacing: var(--label-track-sm); opacity: .6; line-height: 1.7; word-break: break-all; }
-.tool .spacer { flex: 1; }
-.tool .bf-btn { width: 100%; }
 
 /* v9 — settings sections, section divider, danger button */
 .gb-section.off { opacity: .66; }
@@ -1548,10 +1530,10 @@ input[type="range"] { min-height: 48px; height: 48px; padding: 0 16px; }
 	font-weight: 700;
 }
 /* Close reads as a plain ghost action, distinct from the tab strip beside it */
-#infoClose, #toolboxClose {
+#infoClose {
 	border: 0; background: transparent; padding: 0 4px;
 }
-#infoClose:hover, #toolboxClose:hover { background: transparent; transform: none; text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 2px; }
+#infoClose:hover { background: transparent; transform: none; text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 2px; }
 .modal-h-actions { gap: 20px; }
 
 @media (max-width: 900px) {
@@ -1960,7 +1942,6 @@ input[type="range"] { min-height: 48px; height: 48px; padding: 0 16px; }
 			<div class="mast-meta">GIF · TGS → STICKER · APNG · PNG · TGS · WEBP — PROCESSED LOCALLY · NO UPLOAD SERVER</div>
 		</div>
 		<div class="mast-actions">
-			<button type="button" class="bf-btn bf-btn--sm" id="toolboxBtn">Tool Box</button>
 			<button type="button" class="bf-btn bf-btn--sm" id="json2tgsBtn">JSON → TGS</button>
 			<div class="bf-seg" id="themeSeg" role="group" aria-label="theme">
 				<button type="button" class="bf-seg-btn bf-on" data-theme="light">Light</button>
@@ -2023,16 +2004,6 @@ input[type="range"] { min-height: 48px; height: 48px; padding: 0 16px; }
 
 <main id="tgsItems"></main>
 
-<!-- Tool Box Overlay -->
-<div id="toolboxModal">
-	<div class="modal-panel--toolbox">
-		<div class="modal-h">
-			<span class="modal-title">Tool Box<span class="dot">.</span></span>
-			<button type="button" class="bf-btn bf-btn--sm" id="toolboxClose">Close</button>
-		</div>
-		<main id="toolbox" class="toolgrid"></main>
-	</div>
-</div>
 
 <!-- JSON (Lottie) → TGS converter -->
 <div class="modal" id="json2tgsModal" role="dialog" aria-modal="true" aria-label="json to tgs converter">
@@ -5081,7 +5052,7 @@ input[type="range"] { min-height: 48px; height: 48px; padding: 0 16px; }
 	let dragDepth = 0;
 	/* A tool modal (e.g. JSON→TGS) owns its own drop area, so the fullscreen GIF/TGS
 	   dropzone overlay must not appear or hijack the drop while one is open. */
-	const _toolModalOpen = () => document.querySelector('.modal.on, #toolboxModal.on') != null;
+	const _toolModalOpen = () => document.querySelector('.modal.on') != null;
 	window.addEventListener("dragenter", e => { if (_toolModalOpen()) return; e.preventDefault(); dragDepth++; el.dropzone.classList.add("on"); });
 	window.addEventListener("dragover", e => { if (_toolModalOpen()) return; e.preventDefault(); });
 	window.addEventListener("dragleave", () => { if (_toolModalOpen()) return; if (--dragDepth <= 0) { dragDepth = 0; el.dropzone.classList.remove("on"); } });
@@ -5363,238 +5334,12 @@ input[type="range"] { min-height: 48px; height: 48px; padding: 0 16px; }
 		document.body.classList.toggle("theme-dark", b.dataset.theme === "dark");
 	});
 
-	/* ── v12: Tool Box overlay ── */
-	const toolboxEl = document.getElementById("toolbox");
-	const toolboxModal = document.getElementById('toolboxModal');
-	function openToolBox() { toolboxModal.classList.add('on'); document.body.style.overflow = 'hidden'; }
-	function closeToolBox() { toolboxModal.classList.remove('on'); document.body.style.overflow = ''; }
-	const _tbBtn = document.getElementById('toolboxBtn');
-	if (_tbBtn) _tbBtn.addEventListener('click', openToolBox);
-	document.getElementById('toolboxClose').addEventListener('click', closeToolBox);
-	toolboxModal.addEventListener('click', e => { if (e.target === toolboxModal) closeToolBox(); });
-	document.addEventListener('keydown', e => { if (e.key === 'Escape' && toolboxModal.classList.contains('on')) closeToolBox(); });
 
 
-	/* ── v7: tool box — mini tools, drop → export ── */
-	const readBuf = f => f.arrayBuffer().then(b => new Uint8Array(b));
-	const intVal = (node, lo, hi, dflt) => { const n = Math.round(+node.value); return Number.isFinite(n) ? clamp(n, lo, hi) : dflt; };
-	const gifBase = n => n.replace(/\.gif$/i, "");
-	/* decodePngFile lives with the v12 tool cards below — a second declaration here was
-	   shadowed by it (same-scope function declarations: the later one wins) and never ran. */
-	function nnResize(rgba, w, h, ow, oh) {
-		const out = new Uint8Array(ow * oh * 4);
-		for (let y = 0; y < oh; y++) {
-			const sy = Math.min(h - 1, (y * h / oh) | 0);
-			for (let x = 0; x < ow; x++) {
-				const sx = Math.min(w - 1, (x * w / ow) | 0);
-				const si = (sy * w + sx) * 4, di = (y * ow + x) * 4;
-				out[di] = rgba[si]; out[di + 1] = rgba[si + 1]; out[di + 2] = rgba[si + 2]; out[di + 3] = rgba[si + 3];
-			}
-		}
-		return out;
-	}
-	function padCanvas(rgba, w, h, size) {
-		const out = new Uint8Array(size * size * 4);
-		const ox = (size - w) >> 1, oy = (size - h) >> 1;
-		for (let y = 0; y < h; y++) out.set(rgba.subarray(y * w * 4, (y + 1) * w * 4), ((oy + y) * size + ox) * 4);
-		return out;
-	}
-	async function webpFromGif(gif, sc, lossless, quality, loops) {
-		const w = gif.width, h = gif.height, fw = w * sc, fh = h * sc;
-		const off = document.createElement("canvas");
-		off.width = w; off.height = h;
-		const cv = document.createElement("canvas");
-		cv.width = fw; cv.height = fh;
-		const ctx = cv.getContext("2d", { willReadFrequently: true });
-		const encoded = [];
-		for (const f of gif.frames) {
-			off.getContext("2d").putImageData(new ImageData(f.rgba, w, h), 0, 0);
-			ctx.clearRect(0, 0, fw, fh);
-			ctx.imageSmoothingEnabled = false;
-			ctx.drawImage(off, 0, 0, w, h, 0, 0, fw, fh);
-			const blob = await new Promise(res => cv.toBlob(res, "image/webp", lossless ? 1 : Math.min(99, quality) / 100));
-			if (!blob || blob.type !== "image/webp") throw new Error("WEBP ENCODE UNSUPPORTED IN THIS BROWSER");
-			encoded.push({ bytes: new Uint8Array(await blob.arrayBuffer()), delayMs: f.delayMs, x: 0, y: 0, w: fw, h: fh });
-		}
-		return C.muxAnimatedWebp(encoded, fw, fh, loops);
-	}
-	function toolCard(cfg) {
-		const div = document.createElement("div");
-		div.className = "tool";
-		div.dataset.tool = cfg.key;
-		div.innerHTML = [
-			`<div class="tool-h"><span>${cfg.title}</span><span class="no">${cfg.no}</span></div>`,
-			`<div class="tool-b">`,
-			`<div class="tool-drop">${cfg.hint}</div>`,
-			`<input type="file" accept="${cfg.accept}" multiple hidden />`,
-			cfg.body || "",
-			`<div class="files" data-t="list">NO FILES</div>`,
-			`<div class="spacer"></div>`,
-			`<button type="button" class="bf-btn bf-btn--accent" data-t="run" disabled>${cfg.button}</button>`,
-			`</div>`,
-		].join("");
-		(cfg.container || toolboxEl).appendChild(div);
-		const dropEl = div.querySelector(".tool-drop"), input = div.querySelector('input[type="file"]');
-		const list = div.querySelector('[data-t="list"]'), run = div.querySelector('[data-t="run"]');
-		let files = [];
-		const runNow = () => busy(run, async () => {
-			if (!files.length) return;
-			const outs = [];
-			if (cfg.processAll) {
-				try { outs.push(...(await cfg.processAll(files, div))); }
-				catch (err) { alert(`${cfg.title}: ${(err && err.message) || err}`); }
-			} else {
-				for (const f of files) {
-					try { outs.push(...(await cfg.process(f, div))); }
-					catch (err) { alert(`${cfg.title} — ${f.name}: ${(err && err.message) || err}`); }
-				}
-			}
-			if (!outs.length) return;
-			if (outs.length === 1) download(outs[0].data, outs[0].name, outs[0].type || "application/octet-stream");
-			else download(makeZip(outs.map(o => ({ name: o.name, data: o.data }))), `${cfg.key}_pack.zip`, "application/zip");
-		});
-		const setFiles = fl => {
-			files = Array.from(fl || []).filter(f => cfg.match.test(f.name));
-			list.textContent = files.length ? files.map(f => f.name).join(" · ") : "NO FILES";
-			run.disabled = !files.length;
-			if (files.length && cfg.instant) runNow();
-		};
-		div.addEventListener("click", e => {
-			const b = e.target.closest('.bf-seg[data-t] .bf-seg-btn');
-			if (b) b.parentElement.querySelectorAll(".bf-seg-btn").forEach(x => x.classList.toggle("bf-on", x === b));
-		});
-		dropEl.addEventListener("click", () => input.click());
-		input.addEventListener("change", () => { setFiles(input.files); input.value = ""; });
-		dropEl.addEventListener("dragover", e => { e.preventDefault(); e.stopPropagation(); dropEl.classList.add("over"); });
-		dropEl.addEventListener("dragleave", () => dropEl.classList.remove("over"));
-		dropEl.addEventListener("drop", e => {
-			e.preventDefault(); e.stopPropagation();
-			dragDepth = 0;
-			el.dropzone.classList.remove("on");
-			dropEl.classList.remove("over");
-			if (e.dataTransfer) setFiles(e.dataTransfer.files);
-		});
-		run.addEventListener("click", runNow);
-	}
 
-	toolCard({
-		key: "gif2apng", no: "01", title: "GIF → APNG", accept: ".gif,image/gif", match: /\.gif$/i,
-		hint: "DROP GIF · CLICK TO BROWSE", button: "Export APNG",
-		body: `<div class="row"><span>SCALE ×</span><input class="bf-field" type="number" min="1" max="32" step="1" value="1" data-t="scale" /></div>
-			<div class="row"><span>LOOP · 0 = ∞</span><input class="bf-field" type="number" min="0" max="99" step="1" value="0" data-t="loops" /></div>`,
-		process: async (f, div) => {
-			const gif = C.decodeGif(await readBuf(f));
-			const sc = intVal(div.querySelector('[data-t="scale"]'), 1, 32, 1);
-			const loops = intVal(div.querySelector('[data-t="loops"]'), 0, 99, 0);
-			const w = gif.width * sc, h = gif.height * sc;
-			const frames = gif.frames.map(fr => ({ rgba: sc === 1 ? fr.rgba : nnResize(fr.rgba, gif.width, gif.height, w, h), delayMs: fr.delayMs }));
-			return [{ name: gifBase(f.name) + ".png", data: await C.encodeApng(frames, w, h, loops), type: "image/png" }];
-		},
-	});
 
-	toolCard({
-		key: "gif2webp", no: "02", title: "GIF → WEBP", accept: ".gif,image/gif", match: /\.gif$/i,
-		hint: "DROP GIF · CLICK TO BROWSE", button: "Export WEBP",
-		body: `<div class="row"><span>SCALE ×</span><input class="bf-field" type="number" min="1" max="32" step="1" value="1" data-t="scale" /></div>
-			<div class="row"><span>QUALITY · 100 = LOSSLESS</span><input class="bf-field" type="number" min="1" max="100" step="1" value="100" data-t="q" /></div>
-			<div class="row"><span>LOOP · 0 = ∞</span><input class="bf-field" type="number" min="0" max="99" step="1" value="0" data-t="loops" /></div>`,
-		process: async (f, div) => {
-			const gif = C.decodeGif(await readBuf(f));
-			const sc = intVal(div.querySelector('[data-t="scale"]'), 1, 32, 1);
-			const q = intVal(div.querySelector('[data-t="q"]'), 1, 100, 100);
-			const loops = intVal(div.querySelector('[data-t="loops"]'), 0, 99, 0);
-			return [{ name: gifBase(f.name) + ".webp", data: await webpFromGif(gif, sc, q >= 100, q, loops), type: "image/webp" }];
-		},
-	});
 
-	toolCard({
-		key: "gif2tgs", no: "03", title: "GIF → TGS", accept: ".gif,image/gif", match: /\.gif$/i,
-		hint: "DROP GIF · CLICK TO BROWSE", button: "Export TGS",
-		body: `<div class="row"><span>OFFSET · PX</span><input class="bf-field" type="number" min="0" max="2" step="0.1" value="0.4" data-t="offset" /></div>
-			<label class="row"><span>+ EXPORT TELEGRAM・LOTTIE JSON</span><span class="bf-switch"><input type="checkbox" data-t="json" /><span class="track"></span></span></label>`,
-		process: async (f, div) => {
-			const gif = C.decodeGif(await readBuf(f));
-			const off = clamp(+div.querySelector('[data-t="offset"]').value || 0, 0, 2);
-			const wantJson = div.querySelector('[data-t="json"]').checked;
-			const sc = Math.max(1, Math.floor(CS / Math.max(gif.width, gif.height)));
-			const lottie = C.buildLottie(gif.frames.map((fr, i) => ({ rgba: fr.rgba, delayMs: fr.delayMs, srcIndex: i })), {
-				srcW: gif.width, srcH: gif.height, scale: sc,
-				offsetEnabled: off > 0, offsetPx: off,
-				rectMerge: true, sameColorMerge: true, removeEmpty: true,
-				removeDup: true, floatPrecision: true, removeDefaults: true,
-				precompReuse: true, name: gifBase(f.name),
-			});
-			const enc = await C.encodeTgs(lottie);
-			const outs = [{ name: gifBase(f.name) + ".tgs", data: enc.tgs, type: "application/gzip" }];
-			if (wantJson) outs.push({ name: "lottie/" + gifBase(f.name) + ".json", data: new TextEncoder().encode(enc.json), type: "application/json" });
-			return outs;
-		},
-	});
 
-	toolCard({
-		key: "splitframes", no: "04", title: "GIF · SPLIT FRAMES", accept: ".gif,image/gif", match: /\.gif$/i,
-		hint: "DROP GIF · CLICK TO BROWSE", button: "Export PNG · ZIP",
-		body: `<div class="row"><span>SCALE ×</span><input class="bf-field" type="number" min="1" max="32" step="1" value="1" data-t="scale" /></div>`,
-		process: async (f, div) => {
-			const gif = C.decodeGif(await readBuf(f));
-			const sc = intVal(div.querySelector('[data-t="scale"]'), 1, 32, 1);
-			const w = gif.width * sc, h = gif.height * sc;
-			const outs = [];
-			for (let i = 0; i < gif.frames.length; i++) {
-				const rgba = sc === 1 ? gif.frames[i].rgba : nnResize(gif.frames[i].rgba, gif.width, gif.height, w, h);
-				const name = gif.frames.length > 1 ? `${gifBase(f.name)}/${pad2(i + 1)}.png` : `${gifBase(f.name)}.png`;
-				outs.push({ name, data: await C.encodePng(rgba, w, h), type: "image/png" });
-			}
-			return outs;
-		},
-	});
-
-	toolCard({
-		key: "pngcompress", no: "05", title: "PNG · COMPRESS", accept: ".png,image/png", match: /\.png$/i, instant: true,
-		hint: "DROP PNG · AUTO EXPORT", button: "Export PNG",
-		process: async f => {
-			const { rgba, w, h } = await decodePngFile(f);
-			return [{ name: f.name, data: await C.encodePng(rgba, w, h), type: "image/png" }];
-		},
-	});
-
-	toolCard({
-		key: "pngscale", no: "06", title: "PNG · SCALE", accept: ".png,image/png", match: /\.png$/i,
-		hint: "DROP PNG · CLICK TO BROWSE", button: "Export PNG",
-		body: `<div class="row"><span>MODE</span><span class="bf-seg" data-t="dir"><button type="button" class="bf-seg-btn bf-on" data-v="up">Up</button><button type="button" class="bf-seg-btn" data-v="down">Down</button></span></div>
-			<div class="row"><span>FACTOR ×</span><input class="bf-field" type="number" min="2" max="32" step="1" value="2" data-t="factor" /></div>`,
-		process: async (f, div) => {
-			const { rgba, w, h } = await decodePngFile(f);
-			const fac = intVal(div.querySelector('[data-t="factor"]'), 2, 32, 2);
-			const up = div.querySelector('[data-t="dir"] .bf-on').dataset.v === "up";
-			const ow = up ? w * fac : Math.max(1, Math.round(w / fac));
-			const oh = up ? h * fac : Math.max(1, Math.round(h / fac));
-			return [{ name: f.name, data: await C.encodePng(nnResize(rgba, w, h, ow, oh), ow, oh), type: "image/png" }];
-		},
-	});
-
-	toolCard({
-		key: "croppad", no: "07", title: "PNG · CROP PADDING", accept: ".png,image/png", match: /\.png$/i, instant: true,
-		hint: "DROP PNG · AUTO EXPORT", button: "Export PNG",
-		process: async f => {
-			const { rgba, w, h } = await decodePngFile(f);
-			const box = C.boundingBox(rgba, w, h);
-			const data = box ? await C.encodePng(C.cropRgba(rgba, w, h, box), box.w, box.h) : await C.encodePng(rgba, w, h);
-			return [{ name: f.name, data, type: "image/png" }];
-		},
-	});
-
-	toolCard({
-		key: "addpad", no: "08", title: "PNG · ADD PADDING", accept: ".png,image/png", match: /\.png$/i,
-		hint: "DROP PNG · CLICK TO BROWSE", button: "Export PNG",
-		body: `<div class="row"><span>CANVAS · PX</span><input class="bf-field" type="number" min="16" max="4096" step="1" value="512" data-t="size" /></div>`,
-		process: async (f, div) => {
-			const { rgba, w, h } = await decodePngFile(f);
-			const size = intVal(div.querySelector('[data-t="size"]'), 16, 4096, 512);
-			if (w > size || h > size) throw new Error(`IMAGE ${w}×${h} EXCEEDS CANVAS ${size}`);
-			return [{ name: f.name, data: await C.encodePng(padCanvas(rgba, w, h, size), size, size), type: "image/png" }];
-		},
-	});
 
 	/* ── v9: syncFolderInputs ── */
 	const syncFolderInputs = () => {
@@ -6910,87 +6655,7 @@ input[type="range"] { min-height: 48px; height: 48px; padding: 0 16px; }
 		_tgsFileInput.addEventListener('change', () => { if (_tgsFileInput.files.length) _addTgsFiles(Array.from(_tgsFileInput.files)); _tgsFileInput.value = ''; });
 	}
 
-	/* ── v9: Tool Box TGS cards ── */
-	toolCard({
-		key: 'tgs2apng', no: '09', title: 'TGS → APNG 512', accept: '.tgs', match: /\.tgs$/i,
-		hint: 'DROP TGS · CLICK TO BROWSE', button: 'Export APNG 512',
-		body: '<div class="row"><span>LOOP · 0 = ∞</span><input class="bf-field" type="number" min="0" max="99" step="1" value="0" data-t="loops" /></div>',
-		process: async (file, div) => {
-			const bytes = new Uint8Array(await file.arrayBuffer());
-			const lottieData = await _decompressTgs(bytes);
-			const { frames } = await _renderLottieFrames(lottieData, CS);
-			const loops = parseInt(div.querySelector('[data-t="loops"]').value) || 0;
-			const data = await C.encodeApng(frames, CS, CS, loops);
-			return [{ name: file.name.replace(/\.tgs$/i, '.png'), data, type: 'image/png' }];
-		},
-	});
-	toolCard({
-		key: 'tgs2png', no: '10', title: 'TGS → PNG 512', accept: '.tgs', match: /\.tgs$/i,
-		hint: 'DROP TGS · CLICK TO BROWSE', button: 'Export PNG (Frame 1)',
-		body: '',
-		process: async (file, _div) => {
-			const bytes = new Uint8Array(await file.arrayBuffer());
-			const lottieData = await _decompressTgs(bytes);
-			const { frames } = await _renderLottieFrames(lottieData, CS);
-			const data = await C.encodePng(frames[0].rgba, CS, CS);
-			return [{ name: file.name.replace(/\.tgs$/i, '.png'), data, type: 'image/png' }];
-		},
-	});
-	toolCard({
-		key: 'tgs2pack', no: '11', title: 'TGS → RASTER PACK', accept: '.tgs', match: /\.tgs$/i,
-		hint: 'DROP TGS · CLICK TO BROWSE', button: 'Export Pack · ZIP',
-		body: '',
-		process: async (file, _div) => {
-			const bytes = new Uint8Array(await file.arrayBuffer());
-			const lottieData = await _decompressTgs(bytes);
-			const r512 = await _renderLottieFrames(lottieData, CS);
-			const r320 = await _renderLottieFrames(lottieData, 320);
-			const base = file.name.replace(/\.tgs$/i, '');
-			const apng512 = await C.encodeApng(r512.frames, CS, CS, 0);
-			const apng320 = await C.encodeApng(r320.frames, 320, 320, 0);
-			const webp = await _buildTgsWebp(r512.frames, true, 90, 0);
-			const png512 = await C.encodePng(r512.frames[0].rgba, CS, CS);
-			const box = C.boundingBox(r512.frames[0].rgba, CS, CS);
-			const pngCrop = box ? await C.encodePng(C.cropRgba(r512.frames[0].rgba, CS, CS, box), box.w, box.h) : png512;
-			return [
-					{ name: '512APNG/' + base + '.png', data: apng512, type: 'image/png' },
-					{ name: '320APNG/' + base + '_320.png', data: apng320, type: 'image/png' },
-				{ name: 'WEBP/' + base + '.webp', data: webp, type: 'image/webp' },
-				{ name: '512PNG/' + base + '.png', data: png512, type: 'image/png' },
-				{ name: '512PNGNOPADDING/' + base + '_crop.png', data: pngCrop, type: 'image/png' },
-			];
-		},
-	});
-
-
 	/* ── v12 helper functions ── */
-	function canvasResize(rgba, w, h, ow, oh, mode) {
-		const src = document.createElement('canvas'); src.width = w; src.height = h;
-		src.getContext('2d').putImageData(new ImageData(new Uint8ClampedArray(rgba instanceof Uint8ClampedArray ? rgba : new Uint8ClampedArray(rgba.buffer || rgba)), w, h), 0, 0);
-		const dst = document.createElement('canvas'); dst.width = ow; dst.height = oh;
-		const ctx = dst.getContext('2d', { willReadFrequently: true });
-		if (mode === 'nearest') { ctx.imageSmoothingEnabled = false; }
-		else { ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = mode === 'high' ? 'high' : 'medium'; }
-		ctx.drawImage(src, 0, 0, w, h, 0, 0, ow, oh);
-		return new Uint8Array(ctx.getImageData(0, 0, ow, oh).data);
-	}
-	function removeBg(rgba, w, h, tol) {
-		const out = new Uint8Array(rgba);
-		const tr = rgba[0], tg = rgba[1], tb = rgba[2], thresh = (tol / 100) * 441.67;
-		const vis = new Uint8Array(w * h);
-		const q = [0, w - 1, (h - 1) * w, h * w - 1].filter(v => v >= 0 && v < w * h);
-		while (q.length) {
-			const idx = q.pop(); if (idx < 0 || idx >= w * h || vis[idx]) continue;
-			vis[idx] = 1; const pi = idx * 4;
-			const dr = out[pi]-tr, dg = out[pi+1]-tg, db = out[pi+2]-tb;
-			if (Math.sqrt(dr*dr+dg*dg+db*db) > thresh) continue;
-			out[pi+3] = 0;
-			const col = idx % w;
-			if (col < w-1) q.push(idx+1); if (col > 0) q.push(idx-1);
-			q.push(idx+w, idx-w);
-		}
-		return out;
-	}
 	async function _compressTgs(text) {
 		const cs = new CompressionStream('gzip'); const w = cs.writable.getWriter();
 		w.write(new TextEncoder().encode(text)); w.close();
@@ -7000,72 +6665,12 @@ input[type="range"] { min-height: 48px; height: 48px; padding: 0 16px; }
 		const out = new Uint8Array(tot); let off = 0;
 		for (const c of chunks) { out.set(c, off); off += c.length; } return out;
 	}
-	function decodePngFile(f) {
-		return new Promise((res, rej) => {
-			const url = URL.createObjectURL(f); const img = new Image();
-			img.onload = () => {
-				const cv = document.createElement('canvas'); cv.width = img.width; cv.height = img.height;
-				const ctx = cv.getContext('2d', { willReadFrequently: true }); ctx.drawImage(img, 0, 0);
-				const id = ctx.getImageData(0, 0, img.width, img.height);
-				URL.revokeObjectURL(url); res({ rgba: new Uint8Array(id.data.buffer), w: img.width, h: img.height });
-			}; img.onerror = rej; img.src = url;
-		});
-	}
 
 	/* ── v12 Tool Cards ── */
 	/* 12 · PNG SEQUENCE → APNG */
-	toolCard({ key:'pngseq_apng', no:'12', title:'PNG SEQUENCE → APNG', accept:'.png,image/png', match:/\.png$/i,
-		hint:'DROP PNGs IN ORDER · CLICK TO BROWSE', button:'Export APNG', multi: true,
-		body:'<div class="row"><span>DELAY · MS</span><input class="bf-field" type="number" min="1" max="9999" step="1" value="100" data-t="delay" /></div><div class="row"><span>LOOPS (0=∞)</span><input class="bf-field" type="number" min="0" max="999" step="1" value="0" data-t="loops" /></div>',
-		processAll: async (files, div) => {
-			const delay = intVal(div.querySelector('[data-t="delay"]'), 1, 9999, 100);
-			const loops = intVal(div.querySelector('[data-t="loops"]'), 0, 999, 0);
-			const frames = [];
-			for (const f of files) { const { rgba, w, h } = await decodePngFile(f); frames.push({ rgba, w, h, delay }); }
-			return [{ name: files[0].name.replace(/\.png$/i,'') + '_seq.png', data: await C.encodeApng(frames, frames[0].w, frames[0].h, loops), type: 'image/png' }];
-		},
-	});
 	/* 13 · PNG SEQUENCE → WEBP */
-	toolCard({ key:'pngseq_webp', no:'13', title:'PNG SEQUENCE → WEBP', accept:'.png,image/png', match:/\.png$/i,
-		hint:'DROP PNGs IN ORDER · CLICK TO BROWSE', button:'Export WEBP', multi: true,
-		body:'<div class="row"><span>DELAY · MS</span><input class="bf-field" type="number" min="1" max="9999" step="1" value="100" data-t="delay" /></div><div class="row"><span>LOOPS (0=∞)</span><input class="bf-field" type="number" min="0" max="999" step="1" value="0" data-t="loops" /></div><div class="row"><span>QUALITY</span><input class="bf-field" type="number" min="1" max="100" step="1" value="90" data-t="quality" /></div>',
-		processAll: async (files, div) => {
-			const delay = intVal(div.querySelector('[data-t="delay"]'), 1, 9999, 100);
-			const loops = intVal(div.querySelector('[data-t="loops"]'), 0, 999, 0);
-			const quality = intVal(div.querySelector('[data-t="quality"]'), 1, 100, 90);
-			const frames = [];
-			for (const f of files) { const { rgba, w, h } = await decodePngFile(f); frames.push({ rgba, w, h, delay }); }
-			return [{ name: files[0].name.replace(/\.png$/i,'') + '_seq.webp', data: await C.muxAnimatedWebp(frames, loops, quality, true), type: 'image/webp' }];
-		},
-	});
 	/* 14 · SPRITE SHEET → APNG / FRAMES */
-	toolCard({ key:'spritesheet', no:'14', title:'SPRITE SHEET → APNG / FRAMES', accept:'.png,image/png', match:/\.png$/i,
-		hint:'DROP SPRITE SHEET PNG · CLICK TO BROWSE', button:'Export',
-		body:'<div class="row"><span>COLS</span><input class="bf-field" type="number" min="1" max="64" step="1" value="4" data-t="cols" /><span>ROWS</span><input class="bf-field" type="number" min="1" max="64" step="1" value="4" data-t="rows" /></div><div class="row"><span>DELAY · MS</span><input class="bf-field" type="number" min="1" max="9999" step="1" value="100" data-t="delay" /></div><div class="row"><span>FORMAT</span><span class="bf-seg" data-t="fmt"><button class="bf-seg-btn bf-on" data-v="apng">APNG</button><button class="bf-seg-btn" data-v="webp">WEBP</button><button class="bf-seg-btn" data-v="frames">Frames·ZIP</button></span></div>',
-		process: async (f, div) => {
-			const { rgba, w, h } = await decodePngFile(f);
-			const cols = intVal(div.querySelector('[data-t="cols"]'), 1, 64, 4);
-			const rows = intVal(div.querySelector('[data-t="rows"]'), 1, 64, 4);
-			const delay = intVal(div.querySelector('[data-t="delay"]'), 1, 9999, 100);
-			const fmt = (div.querySelector('[data-t="fmt"] .bf-on') || {}).dataset?.v || 'apng';
-			const cw = Math.floor(w / cols), ch = Math.floor(h / rows);
-			if (cw < 1 || ch < 1) throw new Error('CELL TOO SMALL');
-			const base = f.name.replace(/\.png$/i, ''), frames = [];
-			for (let r2 = 0; r2 < rows; r2++) for (let c = 0; c < cols; c++)
-				frames.push({ rgba: C.cropRgba(rgba, w, h, { x: c*cw, y: r2*ch, w: cw, h: ch }), w: cw, h: ch, delay });
-			if (fmt === 'frames') return Promise.all(frames.map((fr, i) => C.encodePng(fr.rgba, fr.w, fr.h).then(data => ({ name: base + '/' + pad2(i+1) + '.png', data, type: 'image/png' }))));
-			if (fmt === 'webp') return [{ name: base + '_sheet.webp', data: await C.muxAnimatedWebp(frames, 0, 90, true), type: 'image/webp' }];
-			return [{ name: base + '_sheet.png', data: await C.encodeApng(frames, cw, ch, 0), type: 'image/png' }];
-		},
-	});
 	/* 15 · TGS → JSON */
-	toolCard({ key:'tgs2json', no:'15', title:'TGS → JSON (LOTTIE)', accept:'.tgs', match:/\.tgs$/i,
-		hint:'DROP TGS · EXPORTS JSON', button:'Export JSON',
-		process: async f => {
-			const json = await _decompressTgs(new Uint8Array(await f.arrayBuffer()));
-			return [{ name: f.name.replace(/\.tgs$/i, '.json'), data: new TextEncoder().encode(JSON.stringify(json, null, 2)), type: 'application/json' }];
-		},
-	});
 	/* ── JSON (Lottie) → TGS — standalone uploader + export panel ──
 	   Drag-drop area feeds an export list where each file shows its status, size
 	   (input → gzipped .tgs), a per-row download + remove, plus a bulk ZIP. */
@@ -7176,53 +6781,8 @@ input[type="range"] { min-height: 48px; height: 48px; padding: 0 16px; }
 		render();
 	})();
 	/* 17 · GIF → SPRITE SHEET */
-	toolCard({ key:'gif2sheet', no:'17', title:'GIF → SPRITE SHEET', accept:'.gif,image/gif', match:/\.gif$/i,
-		hint:'DROP GIF · CLICK TO BROWSE', button:'Export PNG Sheet',
-		body:'<div class="row"><span>SCALE ×</span><input class="bf-field" type="number" min="1" max="16" step="1" value="1" data-t="scale" /></div><div class="row"><span>COLS (0=auto)</span><input class="bf-field" type="number" min="0" max="64" step="1" value="0" data-t="cols" /></div>',
-		process: async (f, div) => {
-			const gif = C.decodeGif(await readBuf(f));
-			const sc = intVal(div.querySelector('[data-t="scale"]'), 1, 16, 1);
-			let cols = intVal(div.querySelector('[data-t="cols"]'), 0, 64, 0) || Math.ceil(Math.sqrt(gif.frames.length));
-			const rows = Math.ceil(gif.frames.length / cols);
-			const fw = gif.width * sc, fh = gif.height * sc;
-			const cv = document.createElement('canvas'); cv.width = fw * cols; cv.height = fh * rows;
-			const ctx = cv.getContext('2d', { willReadFrequently: true });
-			for (let i = 0; i < gif.frames.length; i++) {
-				const col = i % cols, row = Math.floor(i / cols);
-				const rgba = sc === 1 ? gif.frames[i].rgba : nnResize(gif.frames[i].rgba, gif.width, gif.height, fw, fh);
-				ctx.putImageData(new ImageData(new Uint8ClampedArray(rgba instanceof Uint8ClampedArray ? rgba : new Uint8ClampedArray(rgba.buffer || rgba)), fw, fh), col * fw, row * fh);
-			}
-			const sheet = new Uint8Array(ctx.getImageData(0, 0, fw*cols, fh*rows).data.buffer);
-			return [{ name: gifBase(f.name) + '_sheet.png', data: await C.encodePng(sheet, fw*cols, fh*rows), type: 'image/png' }];
-		},
-	});
 	/* 18 · IMAGE RESIZE */
-	toolCard({ key:'imgresize', no:'18', title:'IMAGE RESIZE', accept:'.png,.gif,image/png,image/gif,image/jpeg', match:/\.(png|gif|jpe?g)$/i,
-		hint:'DROP IMAGE · CLICK TO BROWSE', button:'Export PNG',
-		body:'<div class="row"><span>W × H · PX</span><input class="bf-field" type="number" min="1" max="8192" step="1" value="512" data-t="ow" style="width:64px"/> × <input class="bf-field" type="number" min="1" max="8192" step="1" value="512" data-t="oh" style="width:64px"/></div><div class="row"><label style="display:flex;gap:6px;align-items:center"><input type="checkbox" checked data-t="aspect"/> Keep aspect</label></div><div class="row"><span>INTERP</span><span class="bf-seg" data-t="interp"><button class="bf-seg-btn" data-v="nearest">Nearest</button><button class="bf-seg-btn bf-on" data-v="high">Smooth</button><button class="bf-seg-btn" data-v="medium">Bilinear</button></span></div>',
-		process: async (f, div) => {
-			let ow = intVal(div.querySelector('[data-t="ow"]'), 1, 8192, 512);
-			let oh = intVal(div.querySelector('[data-t="oh"]'), 1, 8192, 512);
-			const keepAspect = div.querySelector('[data-t="aspect"]').checked;
-			const interp = (div.querySelector('[data-t="interp"] .bf-on') || {}).dataset?.v || 'high';
-			let rgba, w, h;
-			if (/\.gif$/i.test(f.name)) { const gif = C.decodeGif(await readBuf(f)); rgba = gif.frames[0].rgba; w = gif.width; h = gif.height; }
-			else { const d = await decodePngFile(f); rgba = d.rgba; w = d.w; h = d.h; }
-			if (keepAspect) { const ratio = Math.min(ow/w, oh/h); ow = Math.max(1, Math.round(w*ratio)); oh = Math.max(1, Math.round(h*ratio)); }
-			const out = interp === 'nearest' ? nnResize(rgba, w, h, ow, oh) : canvasResize(rgba, w, h, ow, oh, interp);
-			return [{ name: f.name.replace(/\.[^.]+$/, '') + '_' + ow + 'x' + oh + '.png', data: await C.encodePng(out, ow, oh), type: 'image/png' }];
-		},
-	});
 	/* 19 · BG REMOVER */
-	toolCard({ key:'bgremove', no:'19', title:'BG REMOVER', accept:'.png,image/png', match:/\.png$/i,
-		hint:'DROP PNG · FLOOD FILL FROM CORNERS', button:'Export Transparent PNG',
-		body:'<div class="row"><span>TOLERANCE</span><input class="bf-field" type="number" min="0" max="100" step="1" value="20" data-t="tol" /> %</div>',
-		process: async (f, div) => {
-			const { rgba, w, h } = await decodePngFile(f);
-			const tol = intVal(div.querySelector('[data-t="tol"]'), 0, 100, 20);
-			return [{ name: f.name.replace(/\.png$/i, '_nobg.png'), data: await C.encodePng(removeBg(rgba, w, h, tol), w, h), type: 'image/png' }];
-		},
-	});
 
 	function updateToc() {
 		const toc = document.getElementById('toc');
