@@ -6,7 +6,7 @@
 > - **GIF →** TGS、512APNG、512PNG、512PNG No Padding
 > - **TGS →** 512APNG、512PNG、512PNG No Padding
 >
-> Discord 320APNG、LINE、iMessage、WebP、Lottie JSON 的編碼器仍在程式碼中，但**休眠**：由 `GIF_FORMATS` / `TGS_FORMATS` 白名單擋下，不排程、不顯示、不匯出（細節見 `CLAUDE.md`「Output formats (current scope)」）。下文凡提到這些格式的段落，描述的都是休眠中的程式碼路徑。
+> Discord 320APNG、LINE、iMessage、WebP、Lottie JSON 輸出與隱藏的 Tool Box **已從程式碼中刪除**（含 `muxAnimatedWebp`、`_normalizeLineFrameCount`、`fitDurationDelays` 等專用函式）。下文凡提到這些格式的段落，僅為歷史紀錄，現行程式碼已無對應路徑（現況見 `CLAUDE.md`「Output formats」）。
 >
 > 其他自本文撰寫以來的變動：APNG 以 `.png` 副檔名輸出；512APNG 編碼移到 Worker pool（無法啟動時自動退回主執行緒）；第 4 節多數問題已修，逐項狀態標在各條標題後。行號已大幅漂移，請以 `grep -n` 定位。
 
@@ -24,7 +24,7 @@ App 是**單一 HTML 檔、單一 IIFE**（約 1720–5048 行），內含兩條
 | **GIF 管線** | pixel-art GIF | `items[]` | `panelHtml` / `addFiles` |
 | **TGS 管線** | Telegram `.tgs`（gzip Lottie） | `tgsItems[]` | `_tgsPanelHtml` / `_addTgsFiles` |
 
-**共用底層**：`encodeApng`（APNG 編碼）、`muxAnimatedWebp`（WebP 封裝）、`quantizeFrames`（減色）、`resampleFramesToFps`（降幀）、`fit3sDelays`（壓時長）、`C.boundingBox` / `C.cropRgba` / `C.diffBox`（區域運算）、`CompressionStream`（deflate / gzip）。
+**共用底層**：`encodeApng`（APNG 編碼）、`quantizeFrames`（減色）、`resampleFramesToFps`（降幀）、`fit3sDelays`（壓時長）、`C.boundingBox` / `C.cropRgba` / `C.diffBox`（區域運算）、`CompressionStream`（deflate / gzip）。
 
 底層畫布常數 `CANVAS_SIZE = 512`（1182），UI 內別名 `CS`（1710）。
 
@@ -121,7 +121,7 @@ App 是**單一 HTML 檔、單一 IIFE**（約 1720–5048 行），內含兩條
 ### 2.1 載入（`_decompressTgs` 3568、`_loadLottieLib` 3545）
 
 - gunzip：`DecompressionStream('gzip')` → 串接 → UTF-8 decode → `JSON.parse`。
-- lottie-web **延遲載入**：注入 `<script src="https://cdnjs.cloudflare.com/ajax/libs/bodymovin/5.12.2/lottie_canvas.min.js">`，快取於 `window._lottieLib`（跨上傳、跨 Tool Box 共用）。首次需網路，失敗擲明確錯誤。
+- lottie-web **延遲載入**：注入 `<script src="https://cdnjs.cloudflare.com/ajax/libs/bodymovin/5.12.2/lottie_canvas.min.js">`，快取於 `window._lottieLib`（跨上傳共用）。首次需網路，失敗擲明確錯誤。
 
 ### 2.2 幀渲染（`_renderLottieFrames` 3584、`_normalizeRenderedTgsFrames` 3646）
 
