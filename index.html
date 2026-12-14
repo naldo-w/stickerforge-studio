@@ -1609,7 +1609,7 @@ input[type="range"] { min-height: 48px; height: 48px; padding: 0 16px; }
 					<div class="s-card s-card--wide">
 						<div class="s-card-h"><span class="s-card-title">FOLDER</span></div>
 						<div class="s-card-body">
-							<div class="s-item"><span class="s-item-lbl">PRESET</span><span class="s-item-ctl"><span class="bf-seg" id="gFolderSeg"><button type="button" class="bf-seg-btn bf-on" data-v="platform">Platform</button><button type="button" class="bf-seg-btn" data-v="format">Format</button><button type="button" class="bf-seg-btn" data-v="custom">Custom</button></span></span></div>
+							<div class="s-item"><span class="s-item-lbl">PRESET</span><span class="s-item-ctl"><span class="bf-seg" id="gFolderSeg"><button type="button" class="bf-seg-btn bf-on" data-v="format">Format</button><button type="button" class="bf-seg-btn" data-v="custom">Custom</button></span></span></div>
 							<div id="gFolderCustomRows" hidden>
 								<div class="s-item"><span class="s-item-lbl">TELEGRAM・TGS</span><span class="s-item-ctl"><input class="bf-field" type="text" id="gFdTgs" /></span></div>
 								<div class="s-item"><span class="s-item-lbl">SIGNAL・512APNG</span><span class="s-item-ctl"><input class="bf-field" type="text" id="gFdApng" /></span></div>
@@ -2866,7 +2866,7 @@ input[type="range"] { min-height: 48px; height: 48px; padding: 0 16px; }
 		/* autoFit: shrink until under the format's byte budget (fps ladder, then colours).
 		   fps: null = the lottie's native rate. Both are per-file overridable in the panel. */
 		tgsSettings: {
-			apng512: { loops: 0, folder: '512APNG', autoFit: true, fps: null, maxColors: 256 },
+			apng512: { loops: 0, folder: 'APNG', autoFit: true, fps: null, maxColors: 256 },
 			discord: { size: 320, loops: 0, folder: '320APNG', autoFit: true, fps: null, maxColors: 256 },
 			webp: { lossless: true, quality: 90, loops: 0, folder: 'WEBP', autoFit: true, fps: null, maxColors: 256 },
 			frame: { mode: 'first', num: 1, folder: '512PNG' },
@@ -2997,14 +2997,14 @@ input[type="range"] { min-height: 48px; height: 48px; padding: 0 16px; }
 
 	/* zip folder presets — unified in Settings, editable per cell */
 	const FOLDER_PRESETS = {
-		platform: { apng: "SIGNAL", discord: "DISCORD", frame: "512PNG", pad: "512PNGNOPADDING", tgs: "TELEGRAM", lottie: "LOTTIE", webp: "WEBP", line: "LINE", imessage: "IMESSAGE" },
-		format: { apng: "512APNG", discord: "320APNG", frame: "512PNG", pad: "512PNGNOPADDING", tgs: "TGS", lottie: "LOTTIE", webp: "WEBP", line: "LINE", imessage: "IMESSAGE" },
+		format: { apng: "APNG", discord: "320APNG", frame: "512PNG", pad: "512PNGNOPADDING", tgs: "TGS", lottie: "LOTTIE", webp: "WEBP", line: "LINE", imessage: "IMESSAGE" },
 	};
+	FOLDER_PRESETS.platform = FOLDER_PRESETS.format; // platform-named folders (SIGNAL/TELEGRAM) retired: exports use format folders
 	const FOLDER_KEYS = ["apng", "discord", "frame", "pad", "tgs", "lottie", "webp", "line", "imessage"];
 	/* one custom folder name per platform/format now drives both converters — GIF's own key names differ slightly from G.tgsSettings' */
 	const FOLDER_KEY_TO_TGS = { apng: "apng512", discord: "discord", frame: "frame", pad: "pad", lottie: "lottie", webp: "webp", line: "line", imessage: "imessage" };
-	G.folderMode = "platform";
-	G.folderNames = { ...FOLDER_PRESETS.platform };
+	G.folderMode = "format";
+	G.folderNames = { ...FOLDER_PRESETS.format };
 
 	function applyTgsFolderPreset(mode) {
 		const preset = FOLDER_PRESETS[mode] || FOLDER_PRESETS.platform;
@@ -3025,11 +3025,11 @@ input[type="range"] { min-height: 48px; height: 48px; padding: 0 16px; }
 	}
 	/* v7 — exports keep the original filename; optional frameN tag for single-frame pngs */
 	/* Static PNG filename (512PNG / 512PNGNOPADDING). Always distinct from the APNG
-	   (which is also .png): `_frame`, plus `_nopadding` for the cropped one. FRAME TAG
+	   (which is also .png) and from each other only by folder. FRAME TAG
 	   adds the 1-based frame number shown in the UI (matching the TGS side's `_frame{n}`). */
 	function tagged(it, ext, noPad) {
-		const np = noPad ? '_nopadding' : '';
-		if (!G.frameTag) return `${it.base}_frame${np}.${ext}`;
+		const np = ''; // no suffix: 512PNG / 512PNGNOPADDING are told apart by folder
+		if (!G.frameTag) return `${it.base}${np}.${ext}`;
 		const t = `frame${it.settings.frameIndex + 1}`;
 		return G.frameTagPos === "prefix" ? `${t}_${it.base}${np}.${ext}` : `${it.base}_${t}${np}.${ext}`;
 	}
@@ -5234,7 +5234,7 @@ input[type="range"] { min-height: 48px; height: 48px; padding: 0 16px; }
 			apngLoops: 0, apngMaxColors: 256, fit3s: false,
 			webpLossless: true, webpQuality: 90, webpLoops: 0,
 			frameTag: false, frameTagPos: "suffix", jobPanelsExpanded: false,
-			folderMode: "platform",
+			folderMode: "format",
 		});
 		Object.keys(G.cells).forEach(k => { G.cells[k] = GIF_FORMATS.includes(k); });
 		g.toggles.querySelectorAll("input[data-cell]").forEach(cb => { cb.checked = GIF_FORMATS.includes(cb.dataset.cell); });
@@ -5658,7 +5658,8 @@ input[type="range"] { min-height: 48px; height: 48px; padding: 0 16px; }
 	_enforceFormatScope(); // saved settings from before the scope cut may still have Discord/WebP/… on
 	// the folder preset (Platform/Format) drives BOTH converters, but was only pushed into
 	// G.tgsSettings on a click — so on load TGS zips used format names under a Platform preset
-	if (G.folderMode !== 'custom') applyTgsFolderPreset(G.folderMode);
+	if (G.folderMode === 'platform') { G.folderMode = 'format'; G.folderNames = { ...FOLDER_PRESETS.format }; }
+	if (G.folderMode !== 'custom') { G.folderNames = { ...FOLDER_PRESETS[G.folderMode] }; applyTgsFolderPreset(G.folderMode); }
 	/* One-time migration: settings saved before the format scope (formatScopeV) typically had
 	   GIF 512PNG / NO PADDING off (the old default). They're core outputs now, so switch every
 	   in-scope format on once; after that the user's own toggles are respected. */
@@ -5719,7 +5720,7 @@ input[type="range"] { min-height: 48px; height: 48px; padding: 0 16px; }
 					dcAutoFit: true,
 					webpLossless: true, webpQuality: 90, webpLoops: 0, webpAutoFit: true,
 					imessageLoops: 0, imessageSize: 408,
-					frameTag: false, frameTagPos: 'suffix', jobPanelsExpanded: false, folderMode: 'platform',
+					frameTag: false, frameTagPos: 'suffix', jobPanelsExpanded: false, folderMode: 'format',
 				});
 				Object.keys(G.cells).forEach(k => { G.cells[k] = GIF_FORMATS.includes(k); });
 				if (g.toggles) g.toggles.querySelectorAll('input[data-cell]').forEach(cb => { cb.checked = !!G.cells[cb.dataset.cell]; });
@@ -6087,7 +6088,7 @@ input[type="range"] { min-height: 48px; height: 48px; padding: 0 16px; }
 
 
 	/* ── stable TGS controller: final override for main converter ── */
-	const STABLE_TGS_DIRS = { apng: '512APNG', discord: '320APNG', webp: 'WEBP', frame: '512PNG', pad: '512PNGNOPADDING', line: 'LINE', lottie: 'LOTTIE', imessage: 'IMESSAGE' };
+	const STABLE_TGS_DIRS = { apng: 'APNG', discord: '320APNG', webp: 'WEBP', frame: '512PNG', pad: '512PNGNOPADDING', line: 'LINE', lottie: 'LOTTIE', imessage: 'IMESSAGE' };
 
 	function _tgsFolder(key) {
 		const map = {
@@ -6493,11 +6494,11 @@ input[type="range"] { min-height: 48px; height: 48px; padding: 0 16px; }
 		}));
 		it.refs.expFrame.addEventListener('click', () => busy(it.refs.expFrame, async () => {
 			const entries = await _collectTgsEntries(it, ['frame']);
-			if (entries[0]) download(entries[0].data, `${it.base}_frame${_tgsFrameIndex(it) + 1}.png`, 'image/png');
+			if (entries[0]) download(entries[0].data, entries[0].name.split('/').pop(), 'image/png');
 		}));
 		it.refs.expPad.addEventListener('click', () => busy(it.refs.expPad, async () => {
 			const entries = await _collectTgsEntries(it, ['pad']);
-			if (entries[0]) download(entries[0].data, `${it.base}_frame${_tgsFrameIndex(it) + 1}_nopadding.png`, 'image/png');
+			if (entries[0]) download(entries[0].data, entries[0].name.split('/').pop(), 'image/png');
 		}));
 		it.refs.expAll.addEventListener('click', () => busy(it.refs.expAll, async () => {
 			const entries = await _collectTgsEntries(it);
@@ -6741,16 +6742,21 @@ input[type="range"] { min-height: 48px; height: 48px; padding: 0 16px; }
 		return entries;
 	}
 
+	/* same naming rule as the GIF side's tagged(): plain base name, frame number only with FRAME TAG */
+	function _tgsTagged(it, n, suffix) {
+		if (!G.frameTag) return `${it.base}${suffix}.png`;
+		return G.frameTagPos === 'prefix' ? `frame${n}_${it.base}${suffix}.png` : `${it.base}_frame${n}${suffix}.png`;
+	}
 	function _tgsEntryName(it, key) {
 		const n = _tgsFrameIndex(it) + 1;
 		if (key === 'apng') return `${_tgsFolder('apng')}${it.base}.png`;
 		if (key === 'discord') return `${_tgsFolder('discord')}${it.base}_320.png`;
 		if (key === 'webp') return `${_tgsFolder('webp')}${it.base}.webp`;
-		if (key === 'frame') return `${_tgsFolder('frame')}${it.base}_frame${n}.png`;
+		if (key === 'frame') return `${_tgsFolder('frame')}${_tgsTagged(it, n, '')}`;
 		if (key === 'line') return `${_tgsFolder('line')}${it.base}_line.png`;
 		if (key === 'lottie') return `${_tgsFolder('lottie')}${it.base}.json`;
 		if (key === 'imessage') return `${_tgsFolder('imessage')}${it.base}_imessage.png`;
-		return `${_tgsFolder('pad')}${it.base}_frame${n}_nopadding.png`;
+		return `${_tgsFolder('pad')}${_tgsTagged(it, n, '')}`;
 	}
 
 	/** Immediate enqueue + monotonic token, mirroring the GIF side's scheduleApng. The cache is

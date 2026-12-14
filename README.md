@@ -28,19 +28,20 @@ previews of every output:
 | --- | --- | --- | --- |
 | `TGS` | Telegram | 512 × 512 | `name.tgs` |
 | `512APNG` | Signal (and any APNG sticker platform) | 512 × 512 | `name.png` |
-| `512PNG` | static sticker / thumbnail | 512 × 512 | `name_frame.png` |
-| `512PNG NO PADDING` | static sticker, cropped to content | content bounds | `name_frame_nopadding.png` |
+| `512PNG` | static sticker / thumbnail | 512 × 512 | `name.png` |
+| `512PNG NO PADDING` | static sticker, cropped to content | content bounds | `name.png` |
 
 **TGS converter** — drop Telegram `.tgs` stickers to get the raster versions:
 
 | Output | Canvas | File |
 | --- | --- | --- |
 | `512APNG` | 512 × 512 | `name.png` |
-| `512PNG` | 512 × 512 (pick first / middle / last / any frame) | `name_frame{n}.png` |
-| `512PNG NO PADDING` | content bounds | `name_frame{n}_nopadding.png` |
+| `512PNG` | 512 × 512 (pick first / middle / last / any frame) | `name.png` |
+| `512PNG NO PADDING` | content bounds | `name.png` |
 
 APNG is exported with a `.png` extension — it is a valid PNG, and sticker
-platforms accept it under that name.
+platforms accept it under that name. Every file keeps the source name; outputs
+are separated by ZIP folder: `APNG/`, `512PNG/`, `512PNGNOPADDING/`, `TGS/`.
 
 **JSON → TGS** — the button in the top bar opens a converter: drag Lottie `.json`
 files onto the window, get gzipped Telegram `.tgs` files back (per-file download,

@@ -51,17 +51,17 @@ The app currently ships only these outputs:
 |---|---|---|---|---|
 | GIF | `tgs` | Telegram TGS | 512×512, ≤64 KB (post-gzip), pixels as vector rects | `base.tgs` |
 | GIF | `apng` | Signal 512APNG | 512×512, ≤300 KB, AUTO-FIT | `base.png` |
-| GIF | `frame` | 512PNG (static) | 512×512 | `base_frame.png` (FRAME TAG → `base_frame{n}.png`) |
-| GIF | `pad` | 512PNG no padding | cropped to content bounds | `base_frame_nopadding.png` |
+| GIF | `frame` | 512PNG (static) | 512×512 | `base.png` |
+| GIF | `pad` | 512PNG no padding | cropped to content bounds | `base.png` |
 | TGS | `apng` | Signal 512APNG | 512×512, ≤300 KB, AUTO-FIT | `base.png` |
-| TGS | `frame` | 512PNG (static) | 512×512, frame by FRAME MODE or slider | `base_frame{n}.png` |
-| TGS | `pad` | 512PNG no padding | cropped | `base_frame{n}_nopadding.png` |
+| TGS | `frame` | 512PNG (static) | 512×512, frame by FRAME MODE or slider | `base.png` |
+| TGS | `pad` | 512PNG no padding | cropped | `base.png` |
 
 **Scope is an allowlist, not deleted code.** `GIF_FORMATS` / `TGS_FORMATS` (defined right after `G`) are the single source of truth. `_enforceFormatScope()` pins every other key in `G.cells` / `G.tgsCells` to `false` wherever those can change — defaults, `loadSettings`, settings import, Restore Defaults, and `applyCellToggles`. Out-of-scope Settings sections, custom-folder rows, and workspace tabs get the `.out-of-scope` class (`display:none`). The encoders for **Discord 320APNG, LINE 270, iMessage, WebP and Lottie JSON are still in the file but dormant**. To bring one back, add its key to the allowlist; its scheduling, cell, Settings section, and ZIP export are all still wired. GIF scheduling (`_scheduleAllGifOutputs`) gates every format on its cell flag, so a dormant format never builds. The static PNG cell defaults are also driven by the toggle checkboxes' `checked` attribute in the Settings markup — `applyCellToggles()` reads the DOM before `loadSettings` runs — so keep that markup in sync with the allowlist.
 
 A one-time migration (`formatScopeV: 1` in saved settings) switches every in-scope format on for settings saved before the scope cut, because the old defaults had GIF 512PNG / no padding off.
 
-**APNG is exported with a `.png` extension** (`image/png`); APNG is a valid PNG and sticker platforms accept it under that name. Static PNGs always carry `_frame` (plus `_nopadding`) so they never share a name with the APNG; FRAME TAG adds the 1-based frame number shown in the UI.
+**APNG is exported with a `.png` extension** (`image/png`); APNG is a valid PNG and sticker platforms accept it under that name. Every output is a plain `base.ext`; outputs are told apart **only by their ZIP folder**: `APNG/`, `512PNG/`, `512PNGNOPADDING/`, `TGS/` (format-named; the old Platform preset with SIGNAL/TELEGRAM folders is retired and migrated to Format on load). FRAME TAG, when enabled, adds the 1-based frame number to the static PNG names. Single-file downloads of APNG / 512PNG / no-padding therefore share a name, and the browser de-duplicates them.
 
 **JSON → TGS** (top-bar button, `initJson2Tgs`) is a separate utility, not part of either pipeline: drop Lottie `.json` on the window, it gzips each to `.tgs` (`_compressTgs`), with per-file download/remove and a ZIP. While any `.modal.on` is open, the global GIF/TGS drop overlay is suppressed so that modal owns the drop.
 
